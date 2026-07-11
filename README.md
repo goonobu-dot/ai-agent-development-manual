@@ -30,15 +30,21 @@ GitHub Pagesでは、`docs/index.html` を公開トップとして使ってい�
 
 ## 主な資料
 
-- `docs/index.html`: 全体目次
-- `docs/ai-agent-common-operations.html`: Claude Code / Codex / Cursor共通のAIエージェント運用
-- `docs/non-engineer-minimum-knowledge.html`: 非エンジニア向けの最低限知識
-- `docs/ai-agent-practical-learning-map.html`: AIエージェント開発の追加学習ロードマップ
-- `docs/ai-agent-beginner-approval-guide.html`: コード承認判断マニュアル
-- `docs/git-github-manual.html`: Git / GitHub詳細マニュアル
-- `docs/ai-security-claude-code-manual.html`: Claude Code向けセキュリティ手順書
-- `docs/ai-cloud-security-learning-plan.html`: クラウド・セキュリティ学習計画
-- `docs/publication-checklist.html`: GitHub公開前チェックリスト
+GitHub Pagesで直接HTMLとして開けるリンクです。
+
+- [全体目次](https://goonobu-dot.github.io/ai-agent-development-manual/)
+- [AI開発からセキュリティまでの統合学習ロードマップ](https://goonobu-dot.github.io/ai-agent-development-manual/learning-path-ai-to-security.html)
+- [非エンジニア向けの最低限知識](https://goonobu-dot.github.io/ai-agent-development-manual/non-engineer-minimum-knowledge.html)
+- [Claude Code / Codex / Cursor共通のAIエージェント運用](https://goonobu-dot.github.io/ai-agent-development-manual/ai-agent-common-operations.html)
+- [Git / GitHub詳細マニュアル](https://goonobu-dot.github.io/ai-agent-development-manual/git-github-manual.html)
+- [コード承認判断マニュアル](https://goonobu-dot.github.io/ai-agent-development-manual/ai-agent-beginner-approval-guide.html)
+- [AIエージェント開発の実務学習ロードマップ](https://goonobu-dot.github.io/ai-agent-development-manual/ai-agent-practical-learning-map.html)
+- [Claude Code向けセキュリティ手順書](https://goonobu-dot.github.io/ai-agent-development-manual/ai-security-claude-code-manual.html)
+- [クラウド・セキュリティ学習計画](https://goonobu-dot.github.io/ai-agent-development-manual/ai-cloud-security-learning-plan.html)
+- [上級セキュリティ別冊](https://goonobu-dot.github.io/ai-agent-development-manual/ai-cloud-security-advanced-index.html)
+- [GitHub公開前チェックリスト](https://goonobu-dot.github.io/ai-agent-development-manual/publication-checklist.html)
+
+リポジトリ内のファイルとしては、すべて `docs/` 以下にあります。
 
 ## 想定読者
 
@@ -70,3 +76,9 @@ AIエージェントは、コードを読み、編集し、コマンドを実行
 ## 注意
 
 この教材は学習資料です。法務、監査、セキュリティ診断、個人情報保護、業界規制に関わる最終判断は、所属組織のルールや専門家の確認に従ってください。
+
+## GitHub Pagesでの公開について
+
+この教材はHTML、CSS、JavaScriptだけで構成された静的サイトです。GitHub Pagesは、GitHubリポジトリ内のHTML、CSS、JavaScriptを公開できる静的サイトホスティング機能として提供されています。そのため、このような公開教材やプロジェクトドキュメントの入口として使う構成は適しています。
+
+ただし、GitHub Pagesは公開サイトです。秘密情報、個人情報、社内URL、未公開の顧客情報、商用SaaSの本体機能、サーバー側処理やデータベースが必要な機能は置かないでください。
