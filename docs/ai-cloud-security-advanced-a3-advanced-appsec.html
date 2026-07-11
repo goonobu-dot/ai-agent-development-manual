@@ -15,7 +15,7 @@
         <a href="ai-cloud-security-advanced-index.html">上級目次</a>
         <a href="#concepts">概念</a>
         <a href="#lab">演習</a>
-        <a href="#quiz">ミニテスト</a>
+        <a href="#deep-dive">深掘り</a>
         <a href="ai-cloud-security-advanced-a2-identity-crypto-protocols.html">前へ</a>
         <a href="ai-cloud-security-advanced-a4-advanced-cloud-architecture.html">次へ</a>
       </nav>
@@ -94,44 +94,29 @@
         </div>
         <p>成果物は、構成図、判断メモ、証拠リスト、AIへの質問、採用しなかったAI提案、最終説明の6点で残します。実務がなくても、この6点を積み上げることで判断経験に近い学習ログを作れます。</p>
       </section>
-      <section class="section" id="quiz">
-        <h2>5. 章末ミニテスト</h2>
-        <form class="grid" data-answers='{&quot;q1&quot;:&quot;a&quot;,&quot;q2&quot;:&quot;a&quot;,&quot;q3&quot;:&quot;a&quot;}' data-explanations='{&quot;q1&quot;:&quot;認証は誰か、認可は何をしてよいかです。&quot;,&quot;q2&quot;:&quot;業務ルールの抜け道は業務ロジック不備です。&quot;,&quot;q3&quot;:&quot;要求、確認、証拠を対応づけると実務に近づきます。&quot;}'>
-    <div class="quiz-card">
-      <h3>Q1. 認証と認可の違いとして近いものはどれですか。</h3>
-      <div class="quiz-options">
-        <label><input type="radio" name="q1" value="a"> 認証は本人確認、認可は操作権限</label>
-<label><input type="radio" name="q1" value="b"> どちらも画像処理</label>
-<label><input type="radio" name="q1" value="c"> 認可はDNSだけ</label>
-      </div>
-    </div>
-<div class="quiz-card">
-      <h3>Q2. 業務ロジック不備の例はどれですか。</h3>
-      <div class="quiz-options">
-        <label><input type="radio" name="q2" value="a"> 返金を何度も実行できる</label>
-<label><input type="radio" name="q2" value="b"> フォントが小さい</label>
-<label><input type="radio" name="q2" value="c"> 証明書の色が違う</label>
-      </div>
-    </div>
-<div class="quiz-card">
-      <h3>Q3. ASVS的な学び方としてよいものはどれですか。</h3>
-      <div class="quiz-options">
-        <label><input type="radio" name="q3" value="a"> 要求事項、確認方法、証拠を対応づける</label>
-<label><input type="radio" name="q3" value="b"> 脆弱性名だけ覚える</label>
-<label><input type="radio" name="q3" value="c"> 無許可で試す</label>
-      </div>
-    </div>
-    <div>
-      <button class="primary" type="button" data-grade-quiz>採点する</button>
-      <div class="quiz-result" data-quiz-result aria-live="polite">まだ採点していません。</div>
-    </div>
-  </form>
+      <section class="section" id="deep-dive">
+        <h2>深掘り解説: 高度なWeb/AppSec設計レビューを実務でどう見るか</h2>
+        <p>この章で大切なのは、用語を暗記することではありません。AIエージェントに作業を依頼したとき、どの設定、どのログ、どの権限、どのデータの流れを人間が確認すべきかを判断できるようになることです。</p>
+        <div class="grid three">
+          <div class="card">
+            <h3>1. まず構造を見る</h3>
+            <p>高度なWeb/AppSec設計レビューでは、個別の名前よりも「どこから入り、どこで処理され、どこへ保存・送信されるか」を追います。構造を追えると、AIの説明が正しいか、影響範囲が漏れていないかを確認しやすくなります。</p>
+          </div>
+          <div class="card">
+            <h3>2. 危険な変化を見つける</h3>
+            <p>新しい公開口、広い権限、長すぎる保存期間、外部送信、秘密情報、削除処理、依存関係追加は慎重に見ます。行数が少なくても、権限や公開範囲が変わる変更は大きなリスクになります。</p>
+          </div>
+          <div class="card">
+            <h3>3. 証拠で確認する</h3>
+            <p>AIの「問題ありません」という説明だけでは採用しません。設定ファイル、実行ログ、テスト結果、公式資料、Git差分、画面確認を根拠にします。根拠がない説明は、まだ判断材料ではありません。</p>
+          </div>
+        </div>
+        <div class="callout ok">
+          <h3>読み終えた後に持つべき判断軸</h3>
+          <p>この章を読み終えたら、「AIに何を任せてよいか」「どこから人間が確認すべきか」「専門家に相談すべき変更は何か」を説明できる状態を目指してください。完璧な知識より、危険な変更を見逃さない質問力が重要です。</p>
+        </div>
       </section>
-      <section class="section" id="explain">
-        <h2>6. 説明課題</h2>
-        <p>高度なWeb/AppSec設計レビューについて、初心者向け、エンジニア向け、経営者向けの3種類で説明を書き分けてください。</p>
-        <textarea class="review-box" aria-label="上級説明課題の回答欄"></textarea>
-      </section>
+
       <p class="footer">上級別冊は、深い知識を実務判断へ変換するための教材です。</p>
     </div>
       <!-- learning-nav:start -->
@@ -152,6 +137,5 @@
       </section>
       <!-- learning-nav:end -->
     </main>
-  <script src="ai-cloud-security-course.js"></script>
-</body>
+  </body>
 </html>

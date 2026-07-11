@@ -15,7 +15,7 @@
         <a href="ai-cloud-security-advanced-index.html">上級別冊</a>
         <a href="#map">追加領域</a>
         <a href="#sources">参照元</a>
-        <a href="#quiz">ミニテスト</a>
+        <a href="#deep-dive">深掘り</a>
       </nav>
     </div>
   </header>
@@ -179,47 +179,27 @@ AIアプリ固有リスク、国内脅威動向、倫理・法的境界に分け
           </tbody>
         </table>
       </section>
-
-      <section class="section" id="quiz">
-        <h2>7. ミニテスト</h2>
-        <form class="grid" data-answers='{"q1":"a","q2":"a","q3":"a","q4":"a"}' data-explanations='{"q1":"Secure by Designは安全性を後付けではなく設計と責任として扱います。","q2":"SREは信頼性、監視、インシデント対応、トイル削減などを扱います。","q3":"FinOpsはクラウド費用を技術価値と共同責任で扱います。","q4":"AI回答は根拠、秘密情報、コスト副作用、人間承認の観点で監査します。"}'>
-          <div class="quiz-card">
-            <h3>Q1. Secure by Designの考え方として近いものはどれですか。</h3>
-            <div class="quiz-options">
-              <label><input type="radio" name="q1" value="a"> 安全性を設計と責任として最初から組み込む</label>
-              <label><input type="radio" name="q1" value="b"> 事故後にだけ対策する</label>
-              <label><input type="radio" name="q1" value="c"> ユーザーにすべて責任を渡す</label>
-            </div>
+      <section class="section" id="deep-dive">
+        <h2>深掘り解説: AI時代の実務者ギャップを実務でどう見るか</h2>
+        <p>この章で大切なのは、用語を暗記することではありません。AIエージェントに作業を依頼したとき、どの設定、どのログ、どの権限、どのデータの流れを人間が確認すべきかを判断できるようになることです。</p>
+        <div class="grid three">
+          <div class="card">
+            <h3>1. まず構造を見る</h3>
+            <p>AI時代の実務者ギャップでは、個別の名前よりも「どこから入り、どこで処理され、どこへ保存・送信されるか」を追います。構造を追えると、AIの説明が正しいか、影響範囲が漏れていないかを確認しやすくなります。</p>
           </div>
-          <div class="quiz-card">
-            <h3>Q2. SREの学習がセキュリティにも役立つ理由はどれですか。</h3>
-            <div class="quiz-options">
-              <label><input type="radio" name="q2" value="a"> 可用性、監視、インシデント対応を扱うため</label>
-              <label><input type="radio" name="q2" value="b"> ログを不要にするため</label>
-              <label><input type="radio" name="q2" value="c"> 費用を必ずゼロにするため</label>
-            </div>
+          <div class="card">
+            <h3>2. 危険な変化を見つける</h3>
+            <p>新しい公開口、広い権限、長すぎる保存期間、外部送信、秘密情報、削除処理、依存関係追加は慎重に見ます。行数が少なくても、権限や公開範囲が変わる変更は大きなリスクになります。</p>
           </div>
-          <div class="quiz-card">
-            <h3>Q3. FinOpsの理解として近いものはどれですか。</h3>
-            <div class="quiz-options">
-              <label><input type="radio" name="q3" value="a"> クラウド費用を価値と共同責任で管理する</label>
-              <label><input type="radio" name="q3" value="b"> とにかく全サーバーを止める</label>
-              <label><input type="radio" name="q3" value="c"> セキュリティとは無関係なので無視する</label>
-            </div>
+          <div class="card">
+            <h3>3. 証拠で確認する</h3>
+            <p>AIの「問題ありません」という説明だけでは採用しません。設定ファイル、実行ログ、テスト結果、公式資料、Git差分、画面確認を根拠にします。根拠がない説明は、まだ判断材料ではありません。</p>
           </div>
-          <div class="quiz-card">
-            <h3>Q4. AI回答を採用する前に見るべきものはどれですか。</h3>
-            <div class="quiz-options">
-              <label><input type="radio" name="q4" value="a"> 根拠、秘密情報、コスト副作用、人間承認の必要性</label>
-              <label><input type="radio" name="q4" value="b"> 文章が長いかどうかだけ</label>
-              <label><input type="radio" name="q4" value="c"> 自信ありそうな口調だけ</label>
-            </div>
-          </div>
-          <div>
-            <button class="primary" type="button" data-grade-quiz>採点する</button>
-            <div class="quiz-result" data-quiz-result aria-live="polite">まだ採点していません。</div>
-          </div>
-        </form>
+        </div>
+        <div class="callout ok">
+          <h3>読み終えた後に持つべき判断軸</h3>
+          <p>この章を読み終えたら、「AIに何を任せてよいか」「どこから人間が確認すべきか」「専門家に相談すべき変更は何か」を説明できる状態を目指してください。完璧な知識より、危険な変更を見逃さない質問力が重要です。</p>
+        </div>
       </section>
 
       <p class="footer">この補講は、AI支援型クラウド・セキュリティ教材の不足領域を補う追加教材です。</p>
@@ -242,6 +222,5 @@ AIアプリ固有リスク、国内脅威動向、倫理・法的境界に分け
       </section>
       <!-- learning-nav:end -->
     </main>
-  <script src="ai-cloud-security-course.js"></script>
-</body>
+  </body>
 </html>
