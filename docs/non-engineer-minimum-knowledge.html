@@ -1,12 +1,19 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="非エンジニアのためのAI開発 最低限知識。非エンジニアとAI開発初学者が、安全な開発判断と実務知識を順序立てて学ぶための日本語教材です。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="非エンジニアのためのAI開発 最低限知識">
+  <meta property="og:description" content="非エンジニアのためのAI開発 最低限知識。非エンジニアとAI開発初学者が、安全な開発判断と実務知識を順序立てて学ぶための日本語教材です。">
+  <link rel="canonical" href="https://goonobu-dot.github.io/ai-agent-development-manual/non-engineer-minimum-knowledge.html">
   <title>非エンジニアのためのAI開発 最低限知識</title>
   <link rel="stylesheet" href="ai-security-docs.css">
+  <script src="site.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">本文へ移動</a>
   <div class="site-shell">
     <header class="topbar">
       <div class="topbar-inner">
@@ -21,7 +28,7 @@
       </div>
     </header>
 
-    <main>
+    <main id="main-content">
       <section class="hero">
         <div class="hero-inner">
           <div>
@@ -29,7 +36,7 @@
             <p>コードをすべて書けなくても、開発の会話に参加することはできます。必要なのは、細かな文法よりも、目的、データ、権限、テスト、公開判断を見分ける力です。</p>
           </div>
           <div class="hero-panel">
-            <h2 style="margin-top:0">到達目標</h2>
+            <h2 class="no-margin-top">到達目標</h2>
             <p>AIやエンジニアに丸投げせず、「何を作るのか」「何が危ないのか」「何を確認したら公開してよいのか」を自分の言葉で説明できる状態を目指します。</p>
           </div>
         </div>
@@ -55,16 +62,16 @@
         <section class="section" id="words">
           <h2>最小限の用語辞典</h2>
           <div class="grid two">
-            <div class="term"><dt>フロントエンド</dt><dd>ユーザーが見る画面側。ボタン、フォーム、一覧、表示など。</dd></div>
-            <div class="term"><dt>バックエンド</dt><dd>画面の裏で動く処理側。保存、認証、計算、外部連携など。</dd></div>
-            <div class="term"><dt>API</dt><dd>システム同士がやり取りする窓口。外部送信や権限確認が絡みやすい。</dd></div>
-            <div class="term"><dt>データベース</dt><dd>情報を保存する場所。顧客情報、注文、問い合わせなどが入る。</dd></div>
-            <div class="term"><dt>認証</dt><dd>あなたは誰かを確認すること。ログインが代表例。</dd></div>
-            <div class="term"><dt>認可</dt><dd>その人がその操作をしてよいか確認すること。管理者だけ編集可など。</dd></div>
-            <div class="term"><dt>環境変数</dt><dd>APIキーや接続先など、環境ごとに変える設定。コードに直接書かない。</dd></div>
-            <div class="term"><dt>CI</dt><dd>GitHubなどで自動テストを走らせる仕組み。人間の確認漏れを減らす。</dd></div>
-            <div class="term"><dt>デプロイ</dt><dd>作ったものを利用者が使える場所へ公開すること。</dd></div>
-            <div class="term"><dt>ロールバック</dt><dd>公開後に問題が起きたとき、前の状態へ戻すこと。</dd></div>
+            <div class="term"><h3>フロントエンド</h3><p>ユーザーが見る画面側。ボタン、フォーム、一覧、表示など。</p></div>
+            <div class="term"><h3>バックエンド</h3><p>画面の裏で動く処理側。保存、認証、計算、外部連携など。</p></div>
+            <div class="term"><h3>API</h3><p>システム同士がやり取りする窓口。外部送信や権限確認が絡みやすい。</p></div>
+            <div class="term"><h3>データベース</h3><p>情報を保存する場所。顧客情報、注文、問い合わせなどが入る。</p></div>
+            <div class="term"><h3>認証</h3><p>あなたは誰かを確認すること。ログインが代表例。</p></div>
+            <div class="term"><h3>認可</h3><p>その人がその操作をしてよいか確認すること。管理者だけ編集可など。</p></div>
+            <div class="term"><h3>環境変数</h3><p>APIキーや接続先など、環境ごとに変える設定。コードに直接書かない。</p></div>
+            <div class="term"><h3>CI</h3><p>GitHubなどで自動テストを走らせる仕組み。人間の確認漏れを減らす。</p></div>
+            <div class="term"><h3>デプロイ</h3><p>作ったものを利用者が使える場所へ公開すること。</p></div>
+            <div class="term"><h3>ロールバック</h3><p>公開後に問題が起きたとき、前の状態へ戻すこと。</p></div>
           </div>
         </section>
 
@@ -118,5 +125,17 @@
       <!-- learning-nav:end -->
     </main>
   </div>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p><strong>AIエージェント開発マニュアル</strong> | 構成・リンク確認日: 2026-07-11</p>
+      <p>本サイトは学習用資料です。製品仕様、法令、社内規程に関する最終判断では、必ず最新の公式情報と専門家の確認を優先してください。</p>
+      <nav class="site-footer-links" aria-label="サイト情報">
+        <a href="index.html">教材目次</a>
+        <a href="https://github.com/goonobu-dot/ai-agent-development-manual">GitHub</a>
+        <a href="https://github.com/goonobu-dot/ai-agent-development-manual/issues/new/choose">誤り・改善点を報告</a>
+        <a href="https://github.com/goonobu-dot/ai-agent-development-manual/blob/main/LICENSE">利用条件</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

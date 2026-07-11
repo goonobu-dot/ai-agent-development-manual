@@ -1,12 +1,19 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="上級別冊 A1 セキュリティ工学と脅威モデリング。非エンジニアとAI開発初学者が、安全な開発判断と実務知識を順序立てて学ぶための日本語教材です。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="上級別冊 A1 セキュリティ工学と脅威モデリング">
+  <meta property="og:description" content="上級別冊 A1 セキュリティ工学と脅威モデリング。非エンジニアとAI開発初学者が、安全な開発判断と実務知識を順序立てて学ぶための日本語教材です。">
+  <link rel="canonical" href="https://goonobu-dot.github.io/ai-agent-development-manual/ai-cloud-security-advanced-a1-security-engineering.html">
   <title>上級別冊 A1 セキュリティ工学と脅威モデリング</title>
   <link rel="stylesheet" href="ai-cloud-security-course.css">
+  <script src="site.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">本文へ移動</a>
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand"><span class="brand-mark">A1</span><span>上級別冊</span></div>
@@ -16,12 +23,12 @@
         <a href="#concepts">概念</a>
         <a href="#lab">演習</a>
         <a href="#deep-dive">深掘り</a>
-        
+
         <a href="ai-cloud-security-advanced-a2-identity-crypto-protocols.html">次へ</a>
       </nav>
     </div>
   </header>
-  <main>
+  <main id="main-content">
     <section class="hero">
       <div class="hero-inner">
         <div>
@@ -39,7 +46,7 @@
       <section class="section" id="mindset">
         <h2>1. 上級者としての読み方</h2>
         <p>設計図を見たら、まず守る資産を赤、信頼境界を線、外部入力を矢印、権限が変わる場所を太線で描きます。次に、入力が資産へ届くまでの経路を追い、予防策、検知策、復旧策がどこにあるかを確認します。</p>
-        <div class="diagram" aria-label="セキュリティ工学と脅威モデリングの深掘り学習図">
+        <div class="diagram">
   <svg viewBox="0 0 1180 330" role="img" aria-labelledby="advanced-diagram-title">
     <title id="advanced-diagram-title">セキュリティ工学と脅威モデリングの学習順序</title>
     <rect width="1180" height="330" fill="#fbfdff"/>
@@ -137,5 +144,17 @@
       </section>
       <!-- learning-nav:end -->
     </main>
-  </body>
+    <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p><strong>AIエージェント開発マニュアル</strong> | 構成・リンク確認日: 2026-07-11</p>
+      <p>本サイトは学習用資料です。製品仕様、法令、社内規程に関する最終判断では、必ず最新の公式情報と専門家の確認を優先してください。</p>
+      <nav class="site-footer-links" aria-label="サイト情報">
+        <a href="index.html">教材目次</a>
+        <a href="https://github.com/goonobu-dot/ai-agent-development-manual">GitHub</a>
+        <a href="https://github.com/goonobu-dot/ai-agent-development-manual/issues/new/choose">誤り・改善点を報告</a>
+        <a href="https://github.com/goonobu-dot/ai-agent-development-manual/blob/main/LICENSE">利用条件</a>
+      </nav>
+    </div>
+  </footer>
+</body>
 </html>

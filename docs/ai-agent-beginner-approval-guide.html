@@ -1,12 +1,19 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AIエージェント初心者のためのコード承認判断マニュアル。非エンジニアとAI開発初学者が、安全な開発判断と実務知識を順序立てて学ぶための日本語教材です。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="AIエージェント初心者のためのコード承認判断マニュアル">
+  <meta property="og:description" content="AIエージェント初心者のためのコード承認判断マニュアル。非エンジニアとAI開発初学者が、安全な開発判断と実務知識を順序立てて学ぶための日本語教材です。">
+  <link rel="canonical" href="https://goonobu-dot.github.io/ai-agent-development-manual/ai-agent-beginner-approval-guide.html">
   <title>AIエージェント初心者のためのコード承認判断マニュアル</title>
   <link rel="stylesheet" href="ai-security-docs.css">
+  <script src="site.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">本文へ移動</a>
   <div class="site-shell">
     <header class="topbar">
       <div class="topbar-inner">
@@ -21,7 +28,7 @@
       </div>
     </header>
 
-    <main>
+    <main id="main-content">
       <section class="hero">
         <div class="hero-inner">
           <div>
@@ -33,7 +40,7 @@
             </div>
           </div>
           <div class="hero-panel">
-            <h2 style="margin-top:0">この資料のゴール</h2>
+            <h2 class="no-margin-top">この資料のゴール</h2>
             <p>コードを一人で全部書けるようになることではありません。AIやプログラマーが出した変更に対して、何を確認し、何を質問し、どこで止めるべきかを判断できるようにすることです。</p>
           </div>
         </div>
@@ -333,7 +340,7 @@ workflow</code></pre>
 
         <section class="section" id="beginner-routine">
           <h2>初心者向けの毎回ルーティン</h2>
-          <div class="flow" aria-label="承認ルーティン図">
+          <div class="flow" role="group" aria-label="承認ルーティン図">
             <div class="flow-node"><span>1</span><strong>目的</strong><br>1文で言えるか</div>
             <div class="flow-node"><span>2</span><strong>差分</strong><br>何が変わったか</div>
             <div class="flow-node"><span>3</span><strong>危険</strong><br>DB/認証/外部/削除</div>
@@ -420,7 +427,7 @@ workflow</code></pre>
   if (!email || !email.includes("@")) {
     throw new Error("Invalid email");
   }
-  if (!password || password.length < 12) {
+  if (!password || password.length &lt; 12) {
     throw new Error("Password is too short");
   }
   return saveUser(email, hashPassword(password));
@@ -593,7 +600,7 @@ git diff --stat</code></pre>
 
         <section class="section" id="architecture">
           <h2>少し上のレベル: 仕組み全体の見方</h2>
-          <div class="flow" aria-label="一般的なWebアプリ構成図">
+          <div class="flow" role="group" aria-label="一般的なWebアプリ構成図">
             <div class="flow-node"><span>1</span><strong>画面</strong><br>ユーザーが操作する</div>
             <div class="flow-node"><span>2</span><strong>API</strong><br>画面とサーバーの窓口</div>
             <div class="flow-node"><span>3</span><strong>処理</strong><br>計算、検証、権限確認</div>
@@ -713,12 +720,18 @@ git diff --stat</code></pre>
       </section>
       <!-- learning-nav:end -->
     </main>
-
-    <footer class="footer">
-      <div class="footer-inner">
-        <p>この資料は、AIエージェント初心者がコードを完全に書けなくても、承認者として会話し、止め、確認できるようになるための実務資料です。</p>
-      </div>
-    </footer>
   </div>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p><strong>AIエージェント開発マニュアル</strong> | 構成・リンク確認日: 2026-07-11</p>
+      <p>本サイトは学習用資料です。製品仕様、法令、社内規程に関する最終判断では、必ず最新の公式情報と専門家の確認を優先してください。</p>
+      <nav class="site-footer-links" aria-label="サイト情報">
+        <a href="index.html">教材目次</a>
+        <a href="https://github.com/goonobu-dot/ai-agent-development-manual">GitHub</a>
+        <a href="https://github.com/goonobu-dot/ai-agent-development-manual/issues/new/choose">誤り・改善点を報告</a>
+        <a href="https://github.com/goonobu-dot/ai-agent-development-manual/blob/main/LICENSE">利用条件</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

@@ -1,12 +1,19 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AIエージェント開発からセキュリティまでの統合学習ロードマップ。非エンジニアとAI開発初学者が、安全な開発判断と実務知識を順序立てて学ぶための日本語教材です。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="AIエージェント開発からセキュリティまでの統合学習ロードマップ">
+  <meta property="og:description" content="AIエージェント開発からセキュリティまでの統合学習ロードマップ。非エンジニアとAI開発初学者が、安全な開発判断と実務知識を順序立てて学ぶための日本語教材です。">
+  <link rel="canonical" href="https://goonobu-dot.github.io/ai-agent-development-manual/learning-path-ai-to-security.html">
   <title>AIエージェント開発からセキュリティまでの統合学習ロードマップ</title>
   <link rel="stylesheet" href="ai-security-docs.css">
+  <script src="site.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">本文へ移動</a>
   <div class="site-shell">
     <header class="topbar">
       <div class="topbar-inner">
@@ -21,7 +28,7 @@
       </div>
     </header>
 
-    <main>
+    <main id="main-content">
       <section class="hero">
         <div class="hero-inner">
           <div>
@@ -33,7 +40,7 @@
             </div>
           </div>
           <div class="hero-panel">
-            <h2 style="margin-top:0">なぜセキュリティまで学ぶのか</h2>
+            <h2 class="no-margin-top">なぜセキュリティまで学ぶのか</h2>
             <p>AIエージェントでシステムを作れるようになるほど、扱うデータ、権限、外部連携、本番公開の責任も大きくなります。開発とセキュリティは別科目ではなく、同じ作業の前半と後半です。</p>
           </div>
         </div>
@@ -43,7 +50,7 @@
         <section class="section" id="overview">
           <h2>この教材の全体像</h2>
           <p class="lead">本教材は、AIに丸投げするための資料ではありません。AIと一緒に作る人間が、目的、差分、データ、権限、テスト、公開判断を理解し、必要なところで専門家に相談できるようになるための実務教材です。</p>
-          <div class="flow" aria-label="統合学習ロードマップ">
+          <div class="flow" role="group" aria-label="統合学習ロードマップ">
             <div class="flow-node"><span>1</span><strong>最低限知識</strong><br>目的・入力・保存・権限</div>
             <div class="flow-node"><span>2</span><strong>AI運用</strong><br>Claude Code / Codex / Cursor</div>
             <div class="flow-node"><span>3</span><strong>Git</strong><br>分岐・差分・戻し方</div>
@@ -186,5 +193,17 @@
       <!-- learning-nav:end -->
     </main>
   </div>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p><strong>AIエージェント開発マニュアル</strong> | 構成・リンク確認日: 2026-07-11</p>
+      <p>本サイトは学習用資料です。製品仕様、法令、社内規程に関する最終判断では、必ず最新の公式情報と専門家の確認を優先してください。</p>
+      <nav class="site-footer-links" aria-label="サイト情報">
+        <a href="index.html">教材目次</a>
+        <a href="https://github.com/goonobu-dot/ai-agent-development-manual">GitHub</a>
+        <a href="https://github.com/goonobu-dot/ai-agent-development-manual/issues/new/choose">誤り・改善点を報告</a>
+        <a href="https://github.com/goonobu-dot/ai-agent-development-manual/blob/main/LICENSE">利用条件</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

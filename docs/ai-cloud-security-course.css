@@ -25,6 +25,27 @@ html {
   scroll-behavior: smooth;
 }
 
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 10px 14px;
+  border-radius: 6px;
+  color: #fff;
+  background: var(--ink);
+  transform: translateY(-160%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+:focus-visible {
+  outline: 3px solid #f2b84b;
+  outline-offset: 3px;
+}
+
 body {
   margin: 0;
   color: var(--ink);
@@ -74,7 +95,7 @@ a {
   display: grid;
   place-items: center;
   color: #fff;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  background: var(--accent);
   font-weight: 900;
 }
 
@@ -112,10 +133,7 @@ button.primary {
 
 .hero {
   border-bottom: 1px solid var(--line);
-  background:
-    radial-gradient(circle at 16% 18%, rgba(17, 106, 123, 0.16), transparent 30%),
-    radial-gradient(circle at 84% 12%, rgba(114, 85, 160, 0.10), transparent 28%),
-    linear-gradient(135deg, #ffffff 0%, #eef6f7 54%, #f5f7fa 100%);
+  background: #eef6f7;
 }
 
 .hero-inner {
@@ -363,6 +381,34 @@ li {
   text-align: center;
 }
 
+.no-margin-top {
+  margin-top: 0 !important;
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  background: #fff;
+}
+
+.site-footer-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px;
+  font-size: 14px;
+}
+
+.site-footer p {
+  margin: 4px 0;
+}
+
+.site-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
 .learning-nav {
   border-top: 1px solid var(--line);
   background: #fff;
@@ -442,5 +488,11 @@ li {
 
   .section {
     padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }

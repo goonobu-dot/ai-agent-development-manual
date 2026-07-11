@@ -1,12 +1,19 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AIエージェント開発 実務学習ロードマップ。非エンジニアとAI開発初学者が、安全な開発判断と実務知識を順序立てて学ぶための日本語教材です。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="AIエージェント開発 実務学習ロードマップ">
+  <meta property="og:description" content="AIエージェント開発 実務学習ロードマップ。非エンジニアとAI開発初学者が、安全な開発判断と実務知識を順序立てて学ぶための日本語教材です。">
+  <link rel="canonical" href="https://goonobu-dot.github.io/ai-agent-development-manual/ai-agent-practical-learning-map.html">
   <title>AIエージェント開発 実務学習ロードマップ</title>
   <link rel="stylesheet" href="ai-security-docs.css">
+  <script src="site.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">本文へ移動</a>
   <div class="site-shell">
     <header class="topbar">
       <div class="topbar-inner">
@@ -21,7 +28,7 @@
       </div>
     </header>
 
-    <main>
+    <main id="main-content">
       <section class="hero">
         <div class="hero-inner">
           <div>
@@ -33,7 +40,7 @@
             </div>
           </div>
           <div class="hero-panel">
-            <h2 style="margin-top:0">この章の位置づけ</h2>
+            <h2 class="no-margin-top">この章の位置づけ</h2>
             <p>AI開発では、プロンプトを書く力だけでは足りません。作る前に決める力、作った後に確かめる力、公開後に守る力が必要です。</p>
             <p class="muted">本章では、非エンジニアや初学者がプログラマーと会話するための実務語彙と判断軸を身につけます。</p>
           </div>
@@ -70,7 +77,7 @@
         <section class="section" id="priority">
           <h2>学ぶべき優先順位</h2>
           <p class="lead">全部を一気に覚える必要はありません。AIエージェント開発では、まず「作る前に決める力」「壊れた時に戻る力」「外へ出す前に確認する力」を優先します。</p>
-          <div class="flow" aria-label="追加学習の優先順位">
+          <div class="flow" role="group" aria-label="追加学習の優先順位">
             <div class="flow-node"><span>1</span><strong>要件定義</strong><br>何を作るかを固定する</div>
             <div class="flow-node"><span>2</span><strong>設計の見方</strong><br>全体構造を把握する</div>
             <div class="flow-node"><span>3</span><strong>テスト</strong><br>動いた証拠を残す</div>
@@ -391,12 +398,18 @@
       </section>
       <!-- learning-nav:end -->
     </main>
-
-    <footer class="footer">
-      <div class="footer-inner">
-        <p>AIエージェント開発では、AIに作らせる力と同じくらい、人間が目的、差分、データ、テスト、公開判断を見る力が重要です。</p>
-      </div>
-    </footer>
   </div>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p><strong>AIエージェント開発マニュアル</strong> | 構成・リンク確認日: 2026-07-11</p>
+      <p>本サイトは学習用資料です。製品仕様、法令、社内規程に関する最終判断では、必ず最新の公式情報と専門家の確認を優先してください。</p>
+      <nav class="site-footer-links" aria-label="サイト情報">
+        <a href="index.html">教材目次</a>
+        <a href="https://github.com/goonobu-dot/ai-agent-development-manual">GitHub</a>
+        <a href="https://github.com/goonobu-dot/ai-agent-development-manual/issues/new/choose">誤り・改善点を報告</a>
+        <a href="https://github.com/goonobu-dot/ai-agent-development-manual/blob/main/LICENSE">利用条件</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

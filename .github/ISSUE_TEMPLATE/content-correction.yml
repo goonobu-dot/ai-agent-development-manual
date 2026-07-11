@@ -1,0 +1,47 @@
+name: 教材の訂正・改善
+description: 誤り、分かりにくい説明、リンク切れ、追加してほしい観点を報告します
+title: "[教材改善] "
+labels:
+  - documentation
+body:
+  - type: markdown
+    attributes:
+      value: |
+        報告ありがとうございます。秘密情報、個人情報、社内URLは書かないでください。
+  - type: input
+    id: page
+    attributes:
+      label: 対象ページ
+      description: ページ名またはURLを記入してください。
+      placeholder: 例: Git / GitHub 詳細マニュアル
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: 問題点
+      description: どこが誤っている、古い、または分かりにくいですか。
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 改善案または根拠
+      description: 望ましい説明や、確認に使った公式資料があれば記入してください。
+  - type: dropdown
+    id: impact
+    attributes:
+      label: 影響
+      options:
+        - 誤解すると危険な操作につながる
+        - 学習の進行を妨げる
+        - 誤字・表現・軽微な改善
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: 公開情報の確認
+      options:
+        - label: 秘密情報、個人情報、社内情報を含めていません
+          required: true

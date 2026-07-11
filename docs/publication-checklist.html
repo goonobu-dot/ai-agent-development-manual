@@ -1,12 +1,19 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="GitHub公開前チェックリスト。非エンジニアとAI開発初学者が、安全な開発判断と実務知識を順序立てて学ぶための日本語教材です。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="GitHub公開前チェックリスト">
+  <meta property="og:description" content="GitHub公開前チェックリスト。非エンジニアとAI開発初学者が、安全な開発判断と実務知識を順序立てて学ぶための日本語教材です。">
+  <link rel="canonical" href="https://goonobu-dot.github.io/ai-agent-development-manual/publication-checklist.html">
   <title>GitHub公開前チェックリスト</title>
   <link rel="stylesheet" href="ai-security-docs.css">
+  <script src="site.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">本文へ移動</a>
   <div class="site-shell">
     <header class="topbar">
       <div class="topbar-inner">
@@ -20,7 +27,7 @@
       </div>
     </header>
 
-    <main>
+    <main id="main-content">
       <section class="hero">
         <div class="hero-inner">
           <div>
@@ -28,7 +35,7 @@
             <p>外部の人に使ってもらう資料は、内容だけでなく、入口、ライセンス、リンク、表現、個人情報、更新方法まで整えてから公開します。</p>
           </div>
           <div class="hero-panel">
-            <h2 style="margin-top:0">公開の目的</h2>
+            <h2 class="no-margin-top">公開の目的</h2>
             <p>AIエージェントで開発を始める非エンジニアや初学者が、危険な丸投げを避け、学びながら安全にシステム作りへ参加できるようにすることです。</p>
           </div>
         </div>
@@ -38,16 +45,36 @@
         <section class="section" id="checklist">
           <h2>公開前チェックリスト</h2>
           <div class="checklist">
-            <label><span class="box"></span><span>READMEに教材の目的、対象読者、入口が書かれている</span></label>
-            <label><span class="box"></span><span>LICENSEがあり、再利用条件が明確になっている</span></label>
-            <label><span class="box"></span><span>docs/index.htmlから主要資料へ移動できる</span></label>
-            <label><span class="box"></span><span>Claude Code、Codex、Cursorなど複数ツールに共通する説明がある</span></label>
-            <label><span class="box"></span><span>非エンジニアが最低限知るべき項目が独立ページになっている</span></label>
-            <label><span class="box"></span><span>秘密情報、個人情報、内部URL、社内固有情報が含まれていない</span></label>
-            <label><span class="box"></span><span>外部リンクが有効である</span></label>
-            <label><span class="box"></span><span>未完成のTODO、TBD、仮置き表現が残っていない</span></label>
-            <label><span class="box"></span><span>GitHub Pagesで公開する場合の入口が決まっている</span></label>
-            <label><span class="box"></span><span>公開後に改善IssueやPull Requestを受ける方針がある</span></label>
+            <label><input type="checkbox"><span>READMEに教材の目的、対象読者、公開URLが書かれている</span></label>
+            <label><input type="checkbox"><span>文章・図と、HTML・CSS・JavaScriptの利用条件が明確になっている</span></label>
+            <label><input type="checkbox"><span>docs/index.htmlから全資料を検索し、学習順に移動できる</span></label>
+            <label><input type="checkbox"><span>Claude Code、Codex、Cursorなど複数ツールに共通する説明がある</span></label>
+            <label><input type="checkbox"><span>非エンジニアが最初に読む範囲と、専門学習の境界が明確である</span></label>
+            <label><input type="checkbox"><span>現在のファイルとGit履歴に、秘密情報、個人情報、内部URL、社内固有情報がない</span></label>
+            <label><input type="checkbox"><span>内部リンクと外部の参照先が有効である</span></label>
+            <label><input type="checkbox"><span>未完成のTODO、TBD、古い将来予定、仮置き表現が残っていない</span></label>
+            <label><input type="checkbox"><span>ページタイトル、説明文、canonical URL、404、sitemap、robots.txtがある</span></label>
+            <label><input type="checkbox"><span>キーボード操作、本文スキップ、見出し構造、スマートフォン表示を確認した</span></label>
+            <label><input type="checkbox"><span>ブラウザ保存やアクセス解析など、利用者データの扱いを説明している</span></label>
+            <label><input type="checkbox"><span>CONTRIBUTING、Issueテンプレート、Security Policyがある</span></label>
+            <label><input type="checkbox"><span>製品固有情報を公式資料で確認し、確認日と更新時の注意を示している</span></label>
+          </div>
+        </section>
+
+        <section class="section" id="maintenance">
+          <h2>公開後の保守ルール</h2>
+          <p class="lead">教材は公開した日ではなく、訂正できる仕組みが整った時点で公開品質になります。次の優先順位でIssueを処理します。</p>
+          <table>
+            <thead><tr><th>優先度</th><th>例</th><th>対応</th></tr></thead>
+            <tbody>
+              <tr><td>高</td><td>秘密情報、危険な手順、重大な事実誤認</td><td>公開範囲を止め、影響を確認して最優先で訂正する</td></tr>
+              <tr><td>中</td><td>製品仕様の変更、リンク切れ、学習順を妨げる説明不足</td><td>根拠を確認し、修正内容と確認日を記録する</td></tr>
+              <tr><td>低</td><td>誤字、表現、追加例、見た目の改善</td><td>他の変更とまとめず、小さなPull Requestで直す</td></tr>
+            </tbody>
+          </table>
+          <div class="callout warn">
+            <h3>「AIが確認した」は公開根拠にならない</h3>
+            <p>AIは監査の補助には使えますが、参照先、実行結果、差分、公開設定を人間が確認します。特に製品の権限仕様、料金、法令、セキュリティ推奨事項は変わるため、公開日ではなく最終確認日を管理してください。</p>
           </div>
         </section>
 
@@ -102,5 +129,17 @@ AIと一緒に安全に開発へ参加するための教材です。</code></pre
       <!-- learning-nav:end -->
     </main>
   </div>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p><strong>AIエージェント開発マニュアル</strong> | 構成・リンク確認日: 2026-07-11</p>
+      <p>本サイトは学習用資料です。製品仕様、法令、社内規程に関する最終判断では、必ず最新の公式情報と専門家の確認を優先してください。</p>
+      <nav class="site-footer-links" aria-label="サイト情報">
+        <a href="index.html">教材目次</a>
+        <a href="https://github.com/goonobu-dot/ai-agent-development-manual">GitHub</a>
+        <a href="https://github.com/goonobu-dot/ai-agent-development-manual/issues/new/choose">誤り・改善点を報告</a>
+        <a href="https://github.com/goonobu-dot/ai-agent-development-manual/blob/main/LICENSE">利用条件</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

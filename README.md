@@ -18,6 +18,8 @@ docs/index.html
 
 GitHub Pagesでは、`docs/index.html` を公開トップとして使っています。
 
+トップページには、全教材の検索、読了状況、前回の続き、次の未読を表示する学習ダッシュボードがあります。進捗は利用者のブラウザの`localStorage`だけに保存され、この教材の管理者へ送信されません。HTML本文はJavaScriptを無効にしても読めます。
+
 ## この教材で学べること
 
 - AIエージェントに作業を任せる前の準備
@@ -71,7 +73,15 @@ AIエージェントは、コードを読み、編集し、コマンドを実行
 
 この教材は、社内研修、個人学習、勉強会、GitHub Pagesでの公開に使えるように構成しています。
 
-文章や構成を改変して使う場合は、元資料へのクレジットを残してください。詳しくは `LICENSE` を参照してください。
+文章、図、教材構成は[Creative Commons Attribution 4.0 International](LICENSE)です。改変、再配布、社内研修での利用ができますが、出典表示と変更内容の明示が必要です。
+
+HTML、CSS、JavaScriptのコード部分は[MIT License](LICENSE-CODE)です。
+
+## 誤りの報告と改善への参加
+
+- 誤字、リンク切れ、古い仕様、分かりにくい説明は、[教材の訂正・改善](https://github.com/goonobu-dot/ai-agent-development-manual/issues/new/choose)から報告できます。
+- Pull Requestを送る前に[CONTRIBUTING.md](CONTRIBUTING.md)を確認してください。
+- 秘密情報や悪用可能な問題は公開Issueへ書かず、[SECURITY.md](SECURITY.md)に従ってください。
 
 ## 注意
 
@@ -82,3 +92,15 @@ AIエージェントは、コードを読み、編集し、コマンドを実行
 この教材はHTML、CSS、JavaScriptだけで構成された静的サイトです。GitHub Pagesは、GitHubリポジトリ内のHTML、CSS、JavaScriptを公開できる静的サイトホスティング機能として提供されています。そのため、このような公開教材やプロジェクトドキュメントの入口として使う構成は適しています。
 
 ただし、GitHub Pagesは公開サイトです。秘密情報、個人情報、社内URL、未公開の顧客情報、商用SaaSの本体機能、サーバー側処理やデータベースが必要な機能は置かないでください。
+
+このサイト自体はフォーム、広告、アクセス解析を設置しておらず、教材の進捗も外部へ送信しません。ただし、GitHub PagesへのアクセスはGitHubのサービス上で処理されます。詳細はGitHubのPrivacy StatementとPagesの公式説明を確認してください。
+
+## 保守方針
+
+製品固有の画面、設定名、料金、規約は変わる可能性があります。本教材では原則と判断方法を中心にし、製品仕様を扱う箇所では公式資料を参照します。各ページのフッターに構成・リンクの確認日を表示しています。
+
+Pull Requestと`main`へのpushでは、GitHub Actionsが内部リンク、見出し、メタ情報、学習ナビゲーション、教材カタログ、サイトマップを自動確認します。ローカルでも同じ検査を実行できます。
+
+```bash
+node scripts/check-site.mjs
+```

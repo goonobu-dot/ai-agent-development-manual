@@ -1,9 +1,15 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI支援型クラウド・セキュリティエンジニア学習計画書。非エンジニアとAI開発初学者が、安全な開発判断と実務知識を順序立てて学ぶための日本語教材です。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="AI支援型クラウド・セキュリティエンジニア学習計画書">
+  <meta property="og:description" content="AI支援型クラウド・セキュリティエンジニア学習計画書。非エンジニアとAI開発初学者が、安全な開発判断と実務知識を順序立てて学ぶための日本語教材です。">
+  <link rel="canonical" href="https://goonobu-dot.github.io/ai-agent-development-manual/ai-cloud-security-learning-plan.html">
   <title>AI支援型クラウド・セキュリティエンジニア学習計画書</title>
+  <link rel="stylesheet" href="ai-cloud-security-course.css">
   <style>
     :root {
       --bg: #f5f7fa;
@@ -453,8 +459,10 @@
       }
     }
   </style>
+  <script src="site.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">本文へ移動</a>
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand"><span class="brand-mark">AI</span><span>クラウド・セキュリティ学習計画</span></div>
@@ -470,7 +478,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <section class="hero">
       <div class="hero-inner">
         <div>
@@ -502,7 +510,7 @@
           <h3>目指す到達点</h3>
           <p>小規模から中規模のWebサービスやクラウド環境に対して、危険な設定、過剰権限、公開ミス、無駄なコスト、監視不足を見つけ、AIを使いながら根拠付きの改善レポートを作成できる状態を目指します。</p>
         </div>
-        <div class="tag-row" aria-label="対象領域">
+        <div class="tag-row" role="group" aria-label="対象領域">
           <span class="tag">Web Security</span>
           <span class="tag">AWS</span>
           <span class="tag">Google Cloud</span>
@@ -544,7 +552,7 @@
       <section class="section" id="roadmap">
         <h2>3. 習得期間と段階設計</h2>
         <p>深い部分まで進める前提では、全体で18から24か月を想定します。ただし、3か月ごとに小さな成果物を作り、学習だけで終わらない形にします。</p>
-        <div class="diagram" aria-label="18から24か月の学習ロードマップ図">
+        <div class="diagram">
           <svg viewBox="0 0 1180 330" role="img" aria-labelledby="roadmap-title">
             <title id="roadmap-title">学習ロードマップ</title>
             <rect x="0" y="0" width="1180" height="330" fill="#fbfdff"/>
@@ -656,7 +664,7 @@
       <section class="section" id="learning-flow">
         <h2>5. 1章ごとの学習フロー</h2>
         <p>各章は読むだけで終わらせません。人間が理解し、AIが補助し、検証し、レポートに落とす流れを固定します。</p>
-        <div class="diagram" aria-label="章ごとの学習フロー図">
+        <div class="diagram">
           <svg viewBox="0 0 1180 310" role="img" aria-labelledby="flow-title">
             <title id="flow-title">章ごとの学習フロー</title>
             <rect width="1180" height="310" fill="#fbfdff"/>
@@ -818,7 +826,7 @@
         </div>
       </section>
 
-      <p class="footer">この計画書は教材本体を作る前の設計資料です。次工程では詳細目次を作り、各章をHTML教材として分割作成します。</p>
+      <p class="footer">この計画書は、公開済みの各章をどの順番と深さで学ぶかを示す全体設計です。迷ったときは目次へ戻り、現在の段階と次の章を確認してください。</p>
     </div>
       <!-- learning-nav:start -->
       <section class="learning-nav" aria-label="学習ナビゲーション">
@@ -838,5 +846,17 @@
       </section>
       <!-- learning-nav:end -->
     </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p><strong>AIエージェント開発マニュアル</strong> | 構成・リンク確認日: 2026-07-11</p>
+      <p>本サイトは学習用資料です。製品仕様、法令、社内規程に関する最終判断では、必ず最新の公式情報と専門家の確認を優先してください。</p>
+      <nav class="site-footer-links" aria-label="サイト情報">
+        <a href="index.html">教材目次</a>
+        <a href="https://github.com/goonobu-dot/ai-agent-development-manual">GitHub</a>
+        <a href="https://github.com/goonobu-dot/ai-agent-development-manual/issues/new/choose">誤り・改善点を報告</a>
+        <a href="https://github.com/goonobu-dot/ai-agent-development-manual/blob/main/LICENSE">利用条件</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

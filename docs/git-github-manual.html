@@ -1,12 +1,19 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Git / GitHub 詳細マニュアル。非エンジニアとAI開発初学者が、安全な開発判断と実務知識を順序立てて学ぶための日本語教材です。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Git / GitHub 詳細マニュアル">
+  <meta property="og:description" content="Git / GitHub 詳細マニュアル。非エンジニアとAI開発初学者が、安全な開発判断と実務知識を順序立てて学ぶための日本語教材です。">
+  <link rel="canonical" href="https://goonobu-dot.github.io/ai-agent-development-manual/git-github-manual.html">
   <title>Git / GitHub 詳細マニュアル</title>
   <link rel="stylesheet" href="ai-security-docs.css">
+  <script src="site.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">本文へ移動</a>
   <div class="site-shell">
     <header class="topbar">
       <div class="topbar-inner">
@@ -21,7 +28,7 @@
       </div>
     </header>
 
-    <main>
+    <main id="main-content">
       <section class="hero">
         <div class="hero-inner">
           <div>
@@ -32,7 +39,7 @@
               <a class="button" href="#github">GitHubの仕組みを見る</a>
             </div>
           </div>
-          <div class="hero-panel" aria-label="Git運用の目的">
+          <div class="hero-panel" role="group" aria-label="Git運用の目的">
             <div class="threat-card">
               <div class="threat-row"><strong>保存</strong><span>戻れる地点をcommitで作る</span></div>
               <div class="threat-row"><strong>分岐</strong><span>試作用branchで安全に変更する</span></div>
@@ -50,7 +57,7 @@
             <h3>GitとGitHubは役割が違います</h3>
             <p>Gitは履歴と分岐を作る道具です。GitHubは、その履歴をチームで見て、レビューし、自動テストし、証跡を残す場所です。1人の実験はGitだけでもできますが、職場で品質と安全性を上げるならGitHubの価値は大きいです。</p>
           </div>
-          <div class="flow" aria-label="Git実験フロー図">
+          <div class="flow" role="group" aria-label="Git実験フロー図">
             <div class="flow-node"><span>1</span><strong>現在地を保存</strong><br><code>git commit</code></div>
             <div class="flow-node"><span>2</span><strong>枝を作る</strong><br><code>git switch -c</code></div>
             <div class="flow-node"><span>3</span><strong>試作する</strong><br>Claude Codeや人間が変更</div>
@@ -273,7 +280,7 @@ git worktree remove ../my-project-ai-test --force
 git branch -D experiment/claude-001</code></pre>
             </div>
           </div>
-          <div class="flow" aria-label="worktree運用図">
+          <div class="flow" role="group" aria-label="worktree運用図">
             <div class="flow-node"><span>1</span><strong>元フォルダ</strong><br><code>my-project/</code><br>安定版</div>
             <div class="flow-node"><span>2</span><strong>別フォルダ</strong><br><code>my-project-ai-test/</code><br>AI実験用</div>
             <div class="flow-node"><span>3</span><strong>AI作業</strong><br>試作用だけ変更</div>
@@ -458,7 +465,7 @@ pytest</code></pre>
 
         <section class="section" id="github-map">
           <h2>GitHubの全体像</h2>
-          <div class="flow" aria-label="GitHub全体像">
+          <div class="flow" role="group" aria-label="GitHub全体像">
             <div class="flow-node"><span>1</span><strong>Issue</strong><br>やることを整理</div>
             <div class="flow-node"><span>2</span><strong>Branch</strong><br>作業を分ける</div>
             <div class="flow-node"><span>3</span><strong>Pull Request</strong><br>差分をレビュー</div>
@@ -920,12 +927,18 @@ git diff</code></pre>
       </section>
       <!-- learning-nav:end -->
     </main>
-
-    <footer class="footer">
-      <div class="footer-inner">
-        <p>この資料は、GitHub導入より先に「Gitで戻れる運用」を社内に定着させるためのマニュアルです。AI実験では、まずsafe point、次にbranchまたはworktree、最後にdiff確認、という順番を守ってください。</p>
-      </div>
-    </footer>
   </div>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p><strong>AIエージェント開発マニュアル</strong> | 構成・リンク確認日: 2026-07-11</p>
+      <p>本サイトは学習用資料です。製品仕様、法令、社内規程に関する最終判断では、必ず最新の公式情報と専門家の確認を優先してください。</p>
+      <nav class="site-footer-links" aria-label="サイト情報">
+        <a href="index.html">教材目次</a>
+        <a href="https://github.com/goonobu-dot/ai-agent-development-manual">GitHub</a>
+        <a href="https://github.com/goonobu-dot/ai-agent-development-manual/issues/new/choose">誤り・改善点を報告</a>
+        <a href="https://github.com/goonobu-dot/ai-agent-development-manual/blob/main/LICENSE">利用条件</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

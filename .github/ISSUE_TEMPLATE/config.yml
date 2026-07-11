@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: セキュリティ上の問題
+    url: https://github.com/goonobu-dot/ai-agent-development-manual/security/policy
+    about: 秘密情報や悪用可能な問題は公開Issueに書かず、Security Policyを確認してください

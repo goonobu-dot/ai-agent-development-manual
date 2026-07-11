@@ -1,12 +1,19 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Claude Code AIセキュリティ管理 詳細解説書。非エンジニアとAI開発初学者が、安全な開発判断と実務知識を順序立てて学ぶための日本語教材です。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Claude Code AIセキュリティ管理 詳細解説書">
+  <meta property="og:description" content="Claude Code AIセキュリティ管理 詳細解説書。非エンジニアとAI開発初学者が、安全な開発判断と実務知識を順序立てて学ぶための日本語教材です。">
+  <link rel="canonical" href="https://goonobu-dot.github.io/ai-agent-development-manual/ai-security-claude-code-guide.html">
   <title>Claude Code AIセキュリティ管理 詳細解説書</title>
   <link rel="stylesheet" href="ai-security-docs.css">
+  <script src="site.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">本文へ移動</a>
   <div class="site-shell">
     <header class="topbar">
       <div class="topbar-inner">
@@ -20,7 +27,7 @@
       </div>
     </header>
 
-    <main>
+    <main id="main-content">
       <section class="hero">
         <div class="hero-inner">
           <div>
@@ -32,7 +39,7 @@
             </div>
           </div>
           <div class="hero-panel">
-            <h2 style="margin-top:0">この解説書の結論</h2>
+            <h2 class="no-margin-top">この解説書の結論</h2>
             <p>Claude Code導入で一番重要なのは、<br>AIの賢さを信じることではなく、<br>AIに渡す情報、権限、実行範囲、<br>承認点を設計することです。</p>
             <p class="muted">AIに任せる範囲を狭く、<br>レビューは厚く、証拠は残す。<br>これが実務での基本です。</p>
           </div>
@@ -157,6 +164,10 @@
               <p>権限確認を回避するモードは、コンテナやVMなど壊れてもよい隔離環境に限定します。職場の通常リポジトリや本番関連作業では使わない方針にします。</p>
             </div>
           </div>
+          <div class="callout warn">
+            <h3>権限モードは製品更新で変わります</h3>
+            <p>2026年7月時点では、<code>default</code>（Manual）、<code>acceptEdits</code>、<code>plan</code>、<code>auto</code>、<code>dontAsk</code>、<code>bypassPermissions</code>が公式資料に記載されています。初心者は<code>plan</code>またはManualから始め、<code>auto</code>と<code>bypassPermissions</code>は管理者が利用条件を決めます。教材名だけを覚えず、実際の設定画面と公式資料を照合してください。</p>
+          </div>
           <h3>権限判断の図</h3>
           <div class="flow">
             <div class="flow-node"><span>1</span><strong>読み取りだけ?</strong><br>読み取りでも秘密情報なら止める</div>
@@ -255,7 +266,7 @@
             <h3>推奨する最初のルール</h3>
             <ul>
               <li>本番操作、デプロイ、Secret参照、個人情報の生データ利用は禁止。</li>
-              <li>初回は <code>plan</code> または <code>default</code> で開始。</li>
+              <li>初回は <code>plan</code> または <code>default</code>（Manual）で開始。</li>
               <li>依存関係追加、Docker、クラウドCLI、GitHub Actions、pushはAsk。</li>
               <li>AI生成コードは通常コードより厳しくレビュー。</li>
               <li>例外は管理者とセキュリティ担当の承認制。</li>
@@ -295,12 +306,18 @@
       </section>
       <!-- learning-nav:end -->
     </main>
-
-    <footer class="footer">
-      <div class="footer-inner">
-        <p>このページは手順書の背景理解用です。実際に導入するときは <a href="ai-security-claude-code-manual.html">手順書</a> のチェックリストから進めてください。</p>
-      </div>
-    </footer>
   </div>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p><strong>AIエージェント開発マニュアル</strong> | 構成・リンク確認日: 2026-07-11</p>
+      <p>本サイトは学習用資料です。製品仕様、法令、社内規程に関する最終判断では、必ず最新の公式情報と専門家の確認を優先してください。</p>
+      <nav class="site-footer-links" aria-label="サイト情報">
+        <a href="index.html">教材目次</a>
+        <a href="https://github.com/goonobu-dot/ai-agent-development-manual">GitHub</a>
+        <a href="https://github.com/goonobu-dot/ai-agent-development-manual/issues/new/choose">誤り・改善点を報告</a>
+        <a href="https://github.com/goonobu-dot/ai-agent-development-manual/blob/main/LICENSE">利用条件</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

@@ -1,12 +1,19 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Claude Code AIセキュリティ管理 手順書。非エンジニアとAI開発初学者が、安全な開発判断と実務知識を順序立てて学ぶための日本語教材です。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Claude Code AIセキュリティ管理 手順書">
+  <meta property="og:description" content="Claude Code AIセキュリティ管理 手順書。非エンジニアとAI開発初学者が、安全な開発判断と実務知識を順序立てて学ぶための日本語教材です。">
+  <link rel="canonical" href="https://goonobu-dot.github.io/ai-agent-development-manual/ai-security-claude-code-manual.html">
   <title>Claude Code AIセキュリティ管理 手順書</title>
   <link rel="stylesheet" href="ai-security-docs.css">
+  <script src="site.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">本文へ移動</a>
   <div class="site-shell">
     <header class="topbar">
       <div class="topbar-inner">
@@ -20,7 +27,7 @@
       </div>
     </header>
 
-    <main>
+    <main id="main-content">
       <section class="hero">
         <div class="hero-inner">
           <div>
@@ -31,7 +38,7 @@
               <a class="button" href="ai-security-claude-code-guide.html">用語と詳しい解説へ</a>
             </div>
           </div>
-          <div class="hero-panel" aria-label="安全原則">
+          <div class="hero-panel" role="group" aria-label="安全原則">
             <div class="threat-card">
               <div class="threat-row"><strong>見せる</strong><span>AIに見せてよい情報を先に決める</span></div>
               <div class="threat-row"><strong>許可する</strong><span>Claude Codeの操作権限を最小化する</span></div>
@@ -46,7 +53,7 @@
         <section class="section" id="overview">
           <h2>全体像</h2>
           <p class="lead">Claude Codeは「会話するAI」ではなく、権限を与えるとファイルを読み、編集し、コマンドを実行できる作業者として扱います。導入は、範囲決定、作業場分離、権限設定、日々の承認、レビュー、監査の順で進めます。</p>
-          <div class="flow" aria-label="導入フロー図">
+          <div class="flow" role="group" aria-label="導入フロー図">
             <div class="flow-node"><span>1</span><strong>範囲を決める</strong><br>目的、禁止用途、責任者を固定</div>
             <div class="flow-node"><span>2</span><strong>情報を分ける</strong><br>公開、社内、機密、禁止に分類</div>
             <div class="flow-node"><span>3</span><strong>権限を絞る</strong><br>Allow / Ask / Denyを設定</div>
@@ -130,7 +137,8 @@ git ls-files | rg '(\.env|id_rsa|id_ed25519|\.pem|\.p12|\.key|dump|backup|custom
               <div class="step-number">6</div>
               <div>
                 <h3>権限モードを保守的に始める</h3>
-                <p>初回調査は <code>plan</code>、通常作業は <code>default</code> を基本にします。<code>bypassPermissions</code> はコンテナやVMなど隔離環境に限定します。</p>
+                <p>初回調査は <code>plan</code>、通常作業は <code>default</code>（新しい画面ではManualと表示される場合があります）を基本にします。<code>auto</code>や<code>bypassPermissions</code>は、組織の許可と隔離環境なしに使い始めません。</p>
+                <p class="muted">2026年7月確認: Claude Codeの権限判定はDeny、Ask、Allowの順です。画面名や利用可能なモードは更新されるため、導入時に公式Permissionsを再確認してください。</p>
               </div>
             </article>
             <article class="step">
@@ -301,12 +309,18 @@ semgrep --config auto .</code></pre>
       </section>
       <!-- learning-nav:end -->
     </main>
-
-    <footer class="footer">
-      <div class="footer-inner">
-        <p>参考: Anthropic Claude Code Docs、NIST AI RMF、OWASP Top 10 for LLM Applications、CISA Secure by Design。詳細な用語と注意点は <a href="ai-security-claude-code-guide.html">解説書</a> を参照してください。</p>
-      </div>
-    </footer>
   </div>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p><strong>AIエージェント開発マニュアル</strong> | 構成・リンク確認日: 2026-07-11</p>
+      <p>本サイトは学習用資料です。製品仕様、法令、社内規程に関する最終判断では、必ず最新の公式情報と専門家の確認を優先してください。</p>
+      <nav class="site-footer-links" aria-label="サイト情報">
+        <a href="index.html">教材目次</a>
+        <a href="https://github.com/goonobu-dot/ai-agent-development-manual">GitHub</a>
+        <a href="https://github.com/goonobu-dot/ai-agent-development-manual/issues/new/choose">誤り・改善点を報告</a>
+        <a href="https://github.com/goonobu-dot/ai-agent-development-manual/blob/main/LICENSE">利用条件</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>
