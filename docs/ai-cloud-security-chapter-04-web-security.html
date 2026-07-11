@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第04章 Webセキュリティ基礎</title>
+  <link rel="stylesheet" href="ai-cloud-security-course.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-mark">04</span><span>Webセキュリティ基礎</span></div>
+      <nav aria-label="章ナビゲーション">
+        <a href="ai-cloud-security-learning-plan.html">トップ</a>
+        <a href="#terms">用語</a>
+        <a href="#scenario">演習</a>
+        <a href="#quiz">ミニテスト</a>
+        <a href="ai-cloud-security-chapter-03-web-mechanics.html">前へ</a>
+        <a href="ai-cloud-security-chapter-05-aws-basics.html">次へ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <h1>第04章 Webセキュリティ基礎</h1>
+          <p class="lead">XSS、SQL Injection、SSRF、CSRF、認証不備、アクセス制御など、Web診断でよく出る脆弱性を防御者目線で学びます。</p>
+          <a class="button primary" href="#quiz">章末ミニテストへ</a>
+        </div>
+        <aside class="hero-panel">
+          <h3>この章の到達目標</h3>
+          <ul><li>主要なWeb脆弱性を説明できる</li><li>攻撃手順より影響と修正案を重視できる</li><li>OWASPとPortSwiggerを参照できる</li><li>診断レポートの型を作れる</li></ul>
+        </aside>
+      </div>
+    </section>
+
+    <div class="container">
+      <section class="section" id="overview">
+        <h2>1. この章で身につける視点</h2>
+        <p>XSS、SQL Injection、SSRF、CSRF、認証不備、アクセス制御など、Web診断でよく出る脆弱性を防御者目線で学びます。 学習では、まず用語を押さえ、次に構成を読み、最後にセキュリティ、コスト、AI活用、報告の順へ進めます。</p>
+        <div class="callout">
+          <h3>学習の約束</h3>
+          <p>AIの回答は便利ですが、最終判断は人間が行います。公式資料、設定画面、ログ、コマンド結果で裏取りする習慣をこの章でも使います。</p>
+        </div>
+        <div class="diagram" aria-label="Webセキュリティ基礎の学習フロー図">
+  <svg viewBox="0 0 1180 300" role="img" aria-labelledby="diagram-title">
+    <title id="diagram-title">Webセキュリティ基礎の学習フロー</title>
+    <rect width="1180" height="300" fill="#fbfdff"/>
+    <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#617083"/></marker></defs>
+    <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+      <g transform="translate(42,92)"><rect width="142" height="86" rx="8" fill="#e4f3f5" stroke="#b7dce2"/><text x="71" y="38" text-anchor="middle" font-size="18" font-weight="800" fill="#142033">用語</text><text x="71" y="62" text-anchor="middle" font-size="13" fill="#617083">理解を深める</text></g><line x1="192" y1="135" x2="220" y2="135" stroke="#617083" stroke-width="2" marker-end="url(#arrow)"/><g transform="translate(232,92)"><rect width="142" height="86" rx="8" fill="#eef4f8" stroke="#d8e0ea"/><text x="71" y="38" text-anchor="middle" font-size="18" font-weight="800" fill="#142033">構成</text><text x="71" y="62" text-anchor="middle" font-size="13" fill="#617083">理解を深める</text></g><line x1="382" y1="135" x2="410" y2="135" stroke="#617083" stroke-width="2" marker-end="url(#arrow)"/><g transform="translate(422,92)"><rect width="142" height="86" rx="8" fill="#fde7e4" stroke="#edb4ae"/><text x="71" y="38" text-anchor="middle" font-size="18" font-weight="800" fill="#142033">危険</text><text x="71" y="62" text-anchor="middle" font-size="13" fill="#617083">理解を深める</text></g><line x1="572" y1="135" x2="600" y2="135" stroke="#617083" stroke-width="2" marker-end="url(#arrow)"/><g transform="translate(612,92)"><rect width="142" height="86" rx="8" fill="#fff1d8" stroke="#e6ca94"/><text x="71" y="38" text-anchor="middle" font-size="18" font-weight="800" fill="#142033">コスト</text><text x="71" y="62" text-anchor="middle" font-size="13" fill="#617083">理解を深める</text></g><line x1="762" y1="135" x2="790" y2="135" stroke="#617083" stroke-width="2" marker-end="url(#arrow)"/><g transform="translate(802,92)"><rect width="142" height="86" rx="8" fill="#eee8f7" stroke="#cfbfeb"/><text x="71" y="38" text-anchor="middle" font-size="18" font-weight="800" fill="#142033">AI確認</text><text x="71" y="62" text-anchor="middle" font-size="13" fill="#617083">理解を深める</text></g><line x1="952" y1="135" x2="980" y2="135" stroke="#617083" stroke-width="2" marker-end="url(#arrow)"/><g transform="translate(992,92)"><rect width="142" height="86" rx="8" fill="#e4f6ec" stroke="#b8dfc8"/><text x="71" y="38" text-anchor="middle" font-size="18" font-weight="800" fill="#142033">報告</text><text x="71" y="62" text-anchor="middle" font-size="13" fill="#617083">理解を深める</text></g>
+      <text x="590" y="238" text-anchor="middle" font-size="18" font-weight="800" fill="#142033">各章で、知識を読んで終わらせず、判断と説明に変換する</text>
+    </g>
+  </svg>
+</div>
+      </section>
+
+      <section class="section" id="terms">
+        <h2>2. 重要用語</h2>
+        <div class="grid three">
+          <div class="term"><h3>XSS</h3><p><strong>何か:</strong> ページに悪意あるスクリプトが混入する問題です。</p><p><strong>注意:</strong> Cookie盗難や画面改ざんにつながります。</p></div>
+<div class="term"><h3>SQL Injection</h3><p><strong>何か:</strong> SQLに外部入力が混ざる問題です。</p><p><strong>注意:</strong> 情報漏えいやデータ改ざんにつながります。</p></div>
+<div class="term"><h3>SSRF</h3><p><strong>何か:</strong> サーバーに内部向け通信をさせる問題です。</p><p><strong>注意:</strong> クラウドメタデータなどの内部情報が狙われます。</p></div>
+<div class="term"><h3>CSRF</h3><p><strong>何か:</strong> ログイン中のユーザーに意図しない操作をさせる問題です。</p><p><strong>注意:</strong> 状態変更リクエストで問題になります。</p></div>
+<div class="term"><h3>認証不備</h3><p><strong>何か:</strong> ログインや本人確認が弱い状態です。</p><p><strong>注意:</strong> なりすましやアカウント乗っ取りにつながります。</p></div>
+<div class="term"><h3>アクセス制御不備</h3><p><strong>何か:</strong> 見てはいけないデータや操作に到達できる状態です。</p><p><strong>注意:</strong> IDORや権限昇格が代表です。</p></div>
+        </div>
+      </section>
+
+      <section class="section" id="scenario">
+        <h2>3. 実務を想定した見方</h2>
+        <p>架空の予約管理サイトを題材に、入力フォーム、管理画面、ファイルアップロード、APIの危険箇所を洗い出します。</p>
+        <table>
+          <thead><tr><th>対象</th><th>確認すること</th><th>セキュリティ影響</th><th>コスト・運用影響</th></tr></thead>
+          <tbody><tr><td>入力フォーム</td><td>出力エスケープと入力検証</td><td>XSS、SQLi</td><td>攻撃対応と信用低下が大きい</td></tr>
+<tr><td>内部URL取得</td><td>許可リストとメタデータ保護</td><td>SSRF</td><td>内部通信や外部通信が増える</td></tr>
+<tr><td>管理画面</td><td>認証、MFA、権限分離</td><td>乗っ取り、権限昇格</td><td>事故対応コストが増える</td></tr></tbody>
+        </table>
+      </section>
+
+      <section class="section" id="ai">
+        <h2>4. AIと一緒に学ぶ</h2>
+        <div class="grid two">
+          <div class="card prompt">
+            <h3>調査プロンプト</h3>
+            <pre><code>私はAI支援型クラウド・セキュリティを学習中です。
+テーマ「Webセキュリティ基礎」について、
+1. 重要用語
+2. 実務で見る設定
+3. セキュリティ上の危険
+4. コストや運用への影響
+5. 公式資料で確認すべきキーワード
+に分けて説明してください。</code></pre>
+          </div>
+          <div class="card prompt">
+            <h3>レビュー依頼プロンプト</h3>
+            <pre><code>次の設定や状況をレビューしてください。
+危険な点、コストが増える点、追加で確認すべきログ、
+初心者が誤解しやすい点、修正案を分けてください。
+
+対象:
+（ここに設定、ログ、構成メモを貼る）</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="exercise">
+        <h2>5. 演習</h2>
+        <div class="callout warn">
+          <h3>実務経験を補う課題</h3>
+          <p>OWASP WSTGの項目を1つ選び、脆弱性の概要、確認観点、修正案、AIへの質問をまとめます。</p>
+        </div>
+        <p>演習後は「自分の判断」「AIからの助言」「公式資料で確認したこと」「まだ曖昧なこと」を4行で記録します。この記録が、経験不足を補う学習ログになります。</p>
+      </section>
+
+      <section class="section" id="quiz">
+        <h2>6. 章末ミニテスト</h2>
+        <p>採点後、間違えた問題は解説を読み、説明課題で自分の言葉に変換します。</p>
+        <form class="grid" data-answers='{&quot;q1&quot;:&quot;a&quot;,&quot;q2&quot;:&quot;a&quot;,&quot;q3&quot;:&quot;a&quot;}' data-explanations='{&quot;q1&quot;:&quot;XSSはブラウザ上で不正スクリプトが実行される問題です。&quot;,&quot;q2&quot;:&quot;SSRFはサーバーから見える内部資源が狙われます。&quot;,&quot;q3&quot;:&quot;実務では影響、根拠、再現、修正案が重要です。&quot;}'>
+    <div class="quiz-card">
+      <h3>Q1. XSSの主な問題はどれですか。</h3>
+      <div class="quiz-options">
+        <label><input type="radio" name="q1" value="a"> ページ上で不正なスクリプトが実行される</label>
+<label><input type="radio" name="q1" value="b"> サーバーの電源が必ず落ちる</label>
+<label><input type="radio" name="q1" value="c"> DNSが登録できない</label>
+      </div>
+    </div>
+<div class="quiz-card">
+      <h3>Q2. SSRFで狙われやすいものはどれですか。</h3>
+      <div class="quiz-options">
+        <label><input type="radio" name="q2" value="a"> 内部ネットワークやクラウドメタデータ</label>
+<label><input type="radio" name="q2" value="b"> キーボード配列</label>
+<label><input type="radio" name="q2" value="c"> ディスプレイ解像度</label>
+      </div>
+    </div>
+<div class="quiz-card">
+      <h3>Q3. Web脆弱性レポートで重要なことはどれですか。</h3>
+      <div class="quiz-options">
+        <label><input type="radio" name="q3" value="a"> 影響、再現条件、修正案を書く</label>
+<label><input type="radio" name="q3" value="b"> 怖い名前だけ並べる</label>
+<label><input type="radio" name="q3" value="c"> 許可なく攻撃を広げる</label>
+      </div>
+    </div>
+    <div>
+      <button class="primary" type="button" data-grade-quiz>採点する</button>
+      <div class="quiz-result" data-quiz-result aria-live="polite">まだ採点していません。</div>
+    </div>
+  </form>
+      </section>
+
+      <section class="section" id="explain">
+        <h2>7. 説明課題</h2>
+        <p>「Webセキュリティ基礎」で学んだ内容を、初心者向けに200字程度で説明してください。次にAIへ添削を依頼し、危険、コスト、確認方法が入っているかを見直します。</p>
+        <textarea class="review-box" aria-label="説明課題の回答欄"></textarea>
+        <div class="callout">
+          <h3>AI添削用プロンプト</h3>
+          <pre><code>以下は私の説明文です。
+1. 技術的に間違っている点
+2. 初心者に伝わりにくい点
+3. セキュリティ観点の不足
+4. コスト・運用観点の不足
+5. よりよい説明例
+に分けて添削してください。
+
+説明文:
+（ここに自分の文章を貼る）</code></pre>
+        </div>
+      </section>
+
+      <p class="footer">トップページの目次から全章へ戻れます。</p>
+    </div>
+  </main>
+  <script src="ai-cloud-security-course.js"></script>
+</body>
+</html>

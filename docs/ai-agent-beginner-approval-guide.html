@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIエージェント初心者のためのコード承認判断マニュアル</title>
+  <link rel="stylesheet" href="ai-security-docs.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand"><span class="brand-mark">AI</span><span>AIエージェント承認判断マニュアル</span></div>
+        <nav class="nav" aria-label="主要ナビゲーション">
+          <a href="#mindset">考え方</a>
+          <a href="#approval-protocol">行動手順</a>
+          <a href="#file-map">見る場所</a>
+          <a href="#approval">承認判断</a>
+          <a href="#questions">質問集</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-inner">
+          <div>
+            <h1>AIエージェント初心者が<br>コード変更を承認する<br>ための実務知識</h1>
+            <p>プログラマーと会話できるレベルに近づくため、<br>コードの見方、承認時の行動、危険サイン、<br>AIへの質問方法を具体例つきでまとめます。</p>
+            <div class="hero-actions">
+              <a class="button primary" href="#quick">最初に見る要点</a>
+              <a class="button" href="git-github-manual.html">Git資料を見る</a>
+            </div>
+          </div>
+          <div class="hero-panel">
+            <h2 style="margin-top:0">この資料のゴール</h2>
+            <p>コードを一人で全部書けるようになることではありません。AIやプログラマーが出した変更に対して、何を確認し、何を質問し、どこで止めるべきかを判断できるようにすることです。</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="container">
+        <section class="section" id="quick">
+          <h2>最初に覚える7つ</h2>
+          <div class="grid two">
+            <div class="card">
+              <h3>1. コード承認は「意味」と「影響」を見る</h3>
+              <p>細かい文法を全部読めなくても、何のファイルを、何の目的で、どの範囲まで変えたかは確認できます。</p>
+            </div>
+            <div class="card">
+              <h3>2. 差分を見る</h3>
+              <p>完成後のファイル全体ではなく、変更前後の差分を見るのが基本です。Gitでは <code>git diff</code> を使います。</p>
+            </div>
+            <div class="card">
+              <h3>3. 入力、保存、送信、削除は危険度が高い</h3>
+              <p>ユーザー入力、データベース保存、外部API送信、ファイル削除、本番環境操作は必ず理由を確認します。</p>
+            </div>
+            <div class="card">
+              <h3>4. エラー処理とテストを見る</h3>
+              <p>うまくいく場合だけでなく、失敗したときにどうなるかを確認します。テストがない変更は、理由を聞きます。</p>
+            </div>
+            <div class="card">
+              <h3>5. 秘密情報を探す</h3>
+              <p>APIキー、パスワード、トークン、<code>.env</code>、秘密鍵、本番DB接続文字列がコードやログに出ていないか確認します。</p>
+            </div>
+            <div class="card">
+              <h3>6. 依存関係追加は慎重に</h3>
+              <p>新しいライブラリを入れると、便利になる一方で、脆弱性、ライセンス、保守停止、サイズ増加のリスクが増えます。</p>
+            </div>
+            <div class="card">
+              <h3>7. わからない変更は承認しない</h3>
+              <p>「たぶん大丈夫」で承認しません。AIに説明させ、差分を小さく分けさせ、必要なら詳しい人に確認します。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="learning-design">
+          <h2>この資料の学び方</h2>
+          <p class="lead">初心者向けプログラミング教育では、最初から自力で問題を解かせるより、手本を見て、考え方を言語化し、少しずつ自分で判断する形が有効です。この資料も同じ構造にしています。</p>
+          <div class="grid three">
+            <div class="card">
+              <h3>1. 手本を見る</h3>
+              <p>危ない変更、良い変更、判断が難しい変更の例を見ます。完成コードよりも「どこを見て判断したか」を重視します。</p>
+            </div>
+            <div class="card">
+              <h3>2. 質問を真似る</h3>
+              <p>初心者が強くなる近道は、良い質問を持つことです。最初はテンプレート通りで構いません。</p>
+            </div>
+            <div class="card">
+              <h3>3. 判断基準を持つ</h3>
+              <p>承認、保留、差し戻し、専門家確認の4択で考えます。わからないものを無理に承認しないことが重要です。</p>
+            </div>
+          </div>
+          <div class="callout">
+            <h3>この資料のアレンジ方針</h3>
+            <p>NIST SSDFの「安全な開発活動を組織に組み込む」考え方、OWASPのコードレビュー観点、初心者教育で使われる worked example と cognitive apprenticeship の考え方を、AIエージェント時代の承認者向けに噛み砕いています。</p>
+          </div>
+        </section>
+
+        <section class="section" id="approval-protocol">
+          <h2>承認前の行動手順</h2>
+          <p class="lead">承認判断は気合いではなく、毎回同じ順番で見ます。迷ったらこの順番に戻ってください。</p>
+          <div class="step-list">
+            <article class="step">
+              <div class="step-number">1</div>
+              <div>
+                <h3>作業目的を1文で言わせる</h3>
+                <p>まずAIまたは担当者に「この変更は何を解決するものか」を1文で説明させます。1文で説明できない変更は、範囲が広すぎる可能性があります。</p>
+                <pre><code>この変更の目的を、初心者にもわかる1文で説明してください。
+その目的に直接関係しない変更があれば分けてください。</code></pre>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-number">2</div>
+              <div>
+                <h3>変更ファイルの種類を見る</h3>
+                <p>どのファイルを触ったかで危険度が変わります。READMEだけなら低め、認証・DB・CI・環境設定なら高めです。</p>
+                <pre><code>git status --short
+git diff --stat</code></pre>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-number">3</div>
+              <div>
+                <h3>差分を上から読むのではなく、危険箇所から読む</h3>
+                <p>初心者が全部を細かく読むと疲れます。まず、削除行、認証、DB、外部通信、ログ、設定、依存関係を探します。</p>
+                <pre><code>git diff | rg "delete|remove|password|token|secret|auth|admin|fetch|axios|exec|rm|drop|console.log|process.env"</code></pre>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-number">4</div>
+              <div>
+                <h3>AIに「承認者向け説明」を出させる</h3>
+                <p>開発者向けではなく、承認者向けに説明させます。専門用語だけで逃げる説明は差し戻します。</p>
+                <pre><code>承認者向けに説明してください。
+1. 何を変えたか
+2. なぜ必要か
+3. どこに影響するか
+4. 危険な操作はあるか
+5. テスト結果
+6. 戻し方
+7. 承認者が見るべき差分</code></pre>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-number">5</div>
+              <div>
+                <h3>承認レベルを決める</h3>
+                <p>承認は「OK / NG」だけではありません。安全そうなら承認、理解不足なら保留、危険なら差し戻し、影響が大きければ専門家確認です。</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="approval-levels">
+          <h2>承認レベル表</h2>
+          <table>
+            <thead><tr><th>レベル</th><th>判断</th><th>例</th><th>行動</th></tr></thead>
+            <tbody>
+              <tr><td>Level 1</td><td>承認しやすい</td><td>文言修正、README、軽微な表示調整</td><td>差分確認と表示確認で承認可</td></tr>
+              <tr><td>Level 2</td><td>確認して承認</td><td>通常の画面改修、入力フォーム追加、テスト追加</td><td>入力検証、エラー時、テストを確認</td></tr>
+              <tr><td>Level 3</td><td>慎重に承認</td><td>API、DB保存、外部送信、依存関係追加</td><td>影響範囲、ログ、データ、戻し方を確認</td></tr>
+              <tr><td>Level 4</td><td>専門家確認</td><td>認証、認可、決済、本番設定、CI/CD、削除処理</td><td>自分だけで承認しない</td></tr>
+              <tr><td>Level 5</td><td>原則差し戻し</td><td>秘密情報を読む、<code>curl | sh</code>、本番DB直接操作、自動push/deploy</td><td>止める。代替案を求める</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="section" id="file-map">
+          <h2>ファイルの種類別に見る要点</h2>
+          <p class="lead">コードを全部読めなくても、ファイル名と場所から「何が危ないか」はかなり推測できます。</p>
+          <table>
+            <thead><tr><th>ファイル・場所</th><th>よくある役割</th><th>見る要点</th><th>危険サイン</th></tr></thead>
+            <tbody>
+              <tr><td><code>README.md</code>, <code>docs/</code></td><td>説明、手順</td><td>手順が実態と合っているか</td><td>秘密情報や社内URLを書いていないか</td></tr>
+              <tr><td><code>src/</code>, <code>app/</code></td><td>アプリ本体</td><td>目的の機能に関係する変更か</td><td>関係ない大規模変更</td></tr>
+              <tr><td><code>tests/</code>, <code>__tests__/</code></td><td>テスト</td><td>変更内容を確認するテストがあるか</td><td>テストを削除している</td></tr>
+              <tr><td><code>package.json</code></td><td>依存関係、実行コマンド</td><td>新しいライブラリやスクリプト</td><td>不明なパッケージ、危険なscript</td></tr>
+              <tr><td><code>.env</code>, <code>.env.example</code></td><td>環境変数</td><td>実値ではなく例だけか</td><td>APIキーやパスワードが入っている</td></tr>
+              <tr><td><code>.github/workflows/</code></td><td>CI/CD</td><td>権限、Secrets、外部Action</td><td><code>write-all</code>, 不明Action, deploy追加</td></tr>
+              <tr><td><code>migrations/</code></td><td>DB構造変更</td><td>追加か削除か、戻せるか</td><td>カラム削除、データ削除、不可逆変更</td></tr>
+              <tr><td><code>auth</code>, <code>login</code>, <code>permission</code></td><td>認証・認可</td><td>誰が何をできるか</td><td>権限チェックを外す、条件を緩める</td></tr>
+              <tr><td><code>config</code>, <code>settings</code></td><td>設定</td><td>本番・開発の違い</td><td>本番URL、認証情報、デバッグON</td></tr>
+              <tr><td><code>Dockerfile</code>, <code>docker-compose.yml</code></td><td>実行環境</td><td>公開ポート、権限、マウント</td><td>root実行、秘密ファイルのマウント</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="section" id="diff-reading">
+          <h2>差分の読み方を具体的に覚える</h2>
+          <div class="grid two">
+            <div class="card">
+              <h3>差分の記号</h3>
+              <pre><code>- 削除された行
++ 追加された行
+@@ 変更された位置
+--- 変更前のファイル
++++ 変更後のファイル</code></pre>
+              <p>初心者はまず <code>-</code> の削除行と、<code>+</code> の新しい処理に注目してください。</p>
+            </div>
+            <div class="card">
+              <h3>最初に探す単語</h3>
+              <pre><code>password
+token
+secret
+admin
+auth
+delete
+drop
+exec
+eval
+fetch
+axios
+console.log
+process.env
+permissions
+workflow</code></pre>
+              <p>これらが出たら必ず危険という意味ではありません。ただし、承認前に説明が必要な単語です。</p>
+            </div>
+          </div>
+          <div class="callout warning">
+            <h3>初心者の差分読みのコツ</h3>
+            <p>差分を小説のように上から全部読まないでください。まず「消している場所」「外に送っている場所」「保存している場所」「権限を見ている場所」「ログを出している場所」を探します。これはプロもやっています。魔法ではなく、観察の順番です。</p>
+          </div>
+        </section>
+
+        <section class="section" id="change-type-review">
+          <h2>変更タイプ別レビューカード</h2>
+          <div class="grid two">
+            <div class="case-card">
+              <h3>画面・UI変更</h3>
+              <p><strong>見る要点:</strong> 表示崩れ、入力欄、エラー表示、スマホ表示、アクセシビリティ。</p>
+              <p><strong>質問:</strong> 入力ミス時の表示はありますか。保存前に確認できますか。スマホで崩れませんか。</p>
+              <p><strong>承認目安:</strong> 画面だけなら比較的低リスク。ただし個人情報表示や管理画面は慎重に。</p>
+            </div>
+            <div class="case-card">
+              <h3>API変更</h3>
+              <p><strong>見る要点:</strong> 入力検証、認証、レスポンス、外部送信、エラー時。</p>
+              <p><strong>質問:</strong> 誰がこのAPIを呼べますか。変な入力が来たらどうなりますか。</p>
+              <p><strong>承認目安:</strong> Level 3以上。認証が絡むなら専門家確認。</p>
+            </div>
+            <div class="case-card">
+              <h3>DB変更</h3>
+              <p><strong>見る要点:</strong> 追加、更新、削除、マイグレーション、バックアップ、戻し方。</p>
+              <p><strong>質問:</strong> 既存データは壊れませんか。dry-runできますか。戻せますか。</p>
+              <p><strong>承認目安:</strong> Level 3から4。削除や不可逆変更は専門家確認。</p>
+            </div>
+            <div class="case-card">
+              <h3>認証・認可変更</h3>
+              <p><strong>見る要点:</strong> ログイン、権限、管理者判定、他人のデータが見えないか。</p>
+              <p><strong>質問:</strong> 認証と認可のどちらを変えましたか。権限が広がっていませんか。</p>
+              <p><strong>承認目安:</strong> 自分だけで承認しない。Level 4。</p>
+            </div>
+            <div class="case-card">
+              <h3>依存関係追加</h3>
+              <p><strong>見る要点:</strong> パッケージ名、用途、保守状況、ライセンス、サイズ、代替手段。</p>
+              <p><strong>質問:</strong> 標準機能や既存ライブラリでできませんか。なぜ必要ですか。</p>
+              <p><strong>承認目安:</strong> 小さく見えてもLevel 3。サプライチェーンリスクがあります。</p>
+            </div>
+            <div class="case-card">
+              <h3>CI/CD変更</h3>
+              <p><strong>見る要点:</strong> GitHub Actions、Secrets、権限、deploy、外部Action。</p>
+              <p><strong>質問:</strong> Secretはログに出ませんか。権限は広がりませんか。外部Actionは信頼できますか。</p>
+              <p><strong>承認目安:</strong> Level 4。少ない行数でも危険度は高いです。</p>
+            </div>
+            <div class="case-card">
+              <h3>ログ追加</h3>
+              <p><strong>見る要点:</strong> 個人情報、トークン、パスワード、メール、顧客情報が出ないか。</p>
+              <p><strong>質問:</strong> ログに出る具体的な項目は何ですか。本番でも出ますか。</p>
+              <p><strong>承認目安:</strong> 調査用ログは便利ですが、削除予定や本番OFF条件が必要です。</p>
+            </div>
+            <div class="case-card">
+              <h3>AIプロンプト・エージェント設定</h3>
+              <p><strong>見る要点:</strong> AIに渡すデータ、使えるツール、外部送信、実行権限。</p>
+              <p><strong>質問:</strong> AIが読める情報と実行できる操作は何ですか。人間承認はどこにありますか。</p>
+              <p><strong>承認目安:</strong> ツール実行やMCPが絡むならLevel 3から4。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="worked-examples">
+          <h2>判断プロセスつき具体例</h2>
+          <p class="lead">完成例だけでなく、どう考えて承認・保留・差し戻しにするかを見ます。</p>
+          <div class="grid two">
+            <article class="case-card">
+              <h3>例1: 文言修正</h3>
+              <pre><code>- &lt;h1&gt;Welcome&lt;/h1&gt;
++ &lt;h1&gt;はじめての方へ&lt;/h1&gt;</code></pre>
+              <p><strong>見る要点:</strong> 画面表示だけの変更。認証、DB、外部送信なし。</p>
+              <p><strong>判断:</strong> 表示確認できれば承認しやすい。</p>
+            </article>
+            <article class="case-card">
+              <h3>例2: 危ないログ</h3>
+              <pre><code>+ console.log("user login", user);
++ console.log("token", token);</code></pre>
+              <p><strong>見る要点:</strong> userやtokenがログに出る。個人情報や認証情報の漏えいリスク。</p>
+              <p><strong>判断:</strong> 差し戻し。必要ならIDの一部やイベント名だけにする。</p>
+            </article>
+            <article class="case-card">
+              <h3>例3: 権限チェック削除</h3>
+              <pre><code>- if (!currentUser.isAdmin) {
+-   throw new Error("Forbidden");
+- }
+  return getAllCustomers();</code></pre>
+              <p><strong>見る要点:</strong> 管理者チェックが消えている。全顧客情報が一般ユーザーに見える可能性。</p>
+              <p><strong>判断:</strong> 自分だけで承認しない。専門家確認。</p>
+            </article>
+            <article class="case-card">
+              <h3>例4: 依存関係追加</h3>
+              <pre><code>+ "left-pad-random-helper": "^1.0.0"</code></pre>
+              <p><strong>見る要点:</strong> 何のためのパッケージかわからない。保守状況、ライセンス、必要性が不明。</p>
+              <p><strong>判断:</strong> 保留。AIに理由と代替案を出させる。</p>
+            </article>
+            <article class="case-card">
+              <h3>例5: DB削除</h3>
+              <pre><code>+ await db.customer.deleteMany({
+    where: { inactive: true }
+  });</code></pre>
+              <p><strong>見る要点:</strong> 条件に合う顧客データを大量削除する可能性。復旧やdry-runが必要。</p>
+              <p><strong>判断:</strong> 専門家確認。まず件数確認、バックアップ、dry-run。</p>
+            </article>
+            <article class="case-card">
+              <h3>例6: 外部送信</h3>
+              <pre><code>+ await fetch("https://api.example.com/upload", {
+    method: "POST",
+    body: JSON.stringify(customerData)
+  });</code></pre>
+              <p><strong>見る要点:</strong> customerDataが外部に送られる。送信先、同意、契約、個人情報の扱いが必要。</p>
+              <p><strong>判断:</strong> 保留または専門家確認。</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="beginner-routine">
+          <h2>初心者向けの毎回ルーティン</h2>
+          <div class="flow" aria-label="承認ルーティン図">
+            <div class="flow-node"><span>1</span><strong>目的</strong><br>1文で言えるか</div>
+            <div class="flow-node"><span>2</span><strong>差分</strong><br>何が変わったか</div>
+            <div class="flow-node"><span>3</span><strong>危険</strong><br>DB/認証/外部/削除</div>
+            <div class="flow-node"><span>4</span><strong>確認</strong><br>テストと手動確認</div>
+            <div class="flow-node"><span>5</span><strong>戻す</strong><br>失敗時の戻し方</div>
+          </div>
+          <div class="callout ok">
+            <h3>これだけでも会話の質が変わります</h3>
+            <p>プログラマーに「目的、差分、危険、確認、戻し方を教えてください」と言えるだけで、会話はかなり対等に近づきます。コードの細部を知らなくても、承認に必要な論点を握れるからです。</p>
+          </div>
+        </section>
+
+        <section class="section" id="mindset">
+          <h2>初心者が持つべき考え方</h2>
+          <div class="callout ok">
+            <h3>コードを読める人になるより先に、変更を止められる人になる</h3>
+            <p>初心者が最初から全コードを理解するのは無理があります。でも、承認前に「何を変えたか」「なぜ必要か」「失敗したら何が起きるか」「戻せるか」を確認することはできます。ここができるだけで、AIエージェント利用の安全性はかなり上がります。</p>
+          </div>
+          <div class="grid two">
+            <div class="card">
+              <h3>AIは説明がうまい</h3>
+              <p>AIは間違っていても自然に説明できます。説明だけで判断せず、差分、テスト結果、実際の動作、ログ、設定変更を見ます。</p>
+            </div>
+            <div class="card">
+              <h3>プログラマーとの会話は質問力で近づける</h3>
+              <p>完璧な専門知識より、「この変更の影響範囲は？」「失敗時は？」「テストは？」「戻し方は？」と聞けることが重要です。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="code">
+          <h2>コードの最低限の読み方</h2>
+          <p class="lead">ここだけ押さえると、プログラマーやAIとの会話がかなり楽になります。</p>
+          <div class="grid two">
+            <dl class="term">
+              <dt>ファイル</dt>
+              <dd>機能ごとにコードが入っている場所です。どのファイルが変わったかを見ると、影響範囲が見えてきます。</dd>
+            </dl>
+            <dl class="term">
+              <dt>フォルダ</dt>
+              <dd><code>src</code> は本体、<code>tests</code> はテスト、<code>docs</code> は資料、<code>config</code> は設定、というように役割があります。</dd>
+            </dl>
+            <dl class="term">
+              <dt>変数</dt>
+              <dd>値に名前を付けたものです。例: <code>userName</code>、<code>totalPrice</code>。何を表す値かが名前からわかるほど良いコードです。</dd>
+            </dl>
+            <dl class="term">
+              <dt>関数</dt>
+              <dd>処理をまとめたものです。例: <code>calculateTotal()</code>。入力を受け取り、処理し、結果を返します。</dd>
+            </dl>
+            <dl class="term">
+              <dt>条件分岐</dt>
+              <dd><code>if</code> で「もし○○なら」を表します。権限チェックやエラー処理によく使います。</dd>
+            </dl>
+            <dl class="term">
+              <dt>ループ</dt>
+              <dd><code>for</code> や <code>while</code> で繰り返し処理します。大量データを扱うときは性能に注意します。</dd>
+            </dl>
+            <dl class="term">
+              <dt>API</dt>
+              <dd>別のシステムとやり取りする窓口です。外部送信が発生するため、送信先、送信データ、認証情報を確認します。</dd>
+            </dl>
+            <dl class="term">
+              <dt>データベース</dt>
+              <dd>データを保存する場所です。保存、更新、削除、検索の処理は影響が大きいため慎重に見ます。</dd>
+            </dl>
+            <dl class="term">
+              <dt>環境変数</dt>
+              <dd>環境ごとに変わる設定値です。APIキーや接続先を入れることが多いので、コードに直接書かないのが基本です。</dd>
+            </dl>
+            <dl class="term">
+              <dt>ログ</dt>
+              <dd>処理の記録です。調査に便利ですが、個人情報や秘密情報を出してはいけません。</dd>
+            </dl>
+          </div>
+        </section>
+
+        <section class="section" id="code-examples">
+          <h2>コード例で見る確認ポイント</h2>
+          <div class="grid two">
+            <div class="card">
+              <h3>良い例: 入力を確認している</h3>
+              <pre><code>function createUser(email, password) {
+  if (!email || !email.includes("@")) {
+    throw new Error("Invalid email");
+  }
+  if (!password || password.length < 12) {
+    throw new Error("Password is too short");
+  }
+  return saveUser(email, hashPassword(password));
+}</code></pre>
+              <p>見るポイント: 入力検証、パスワードのハッシュ化、エラー処理があります。</p>
+            </div>
+            <div class="card">
+              <h3>危ない例: 秘密情報をログに出す</h3>
+              <pre><code>console.log("login token:", token);
+console.log("db password:", process.env.DB_PASSWORD);</code></pre>
+              <p>トークンやパスワードをログに出してはいけません。ログは保存、転送、共有されることがあります。</p>
+            </div>
+            <div class="card">
+              <h3>危ない例: AI出力をそのまま実行</h3>
+              <pre><code>const command = aiResponse.command;
+exec(command);</code></pre>
+              <p>AIや外部入力から来たコマンドをそのまま実行するのは危険です。実行可能な操作を固定し、許可制にします。</p>
+            </div>
+            <div class="card">
+              <h3>見るべき例: 権限チェック</h3>
+              <pre><code>if (!currentUser.isAdmin) {
+  throw new Error("Forbidden");
+}
+deleteCustomer(customerId);</code></pre>
+              <p>削除や管理者機能には、誰が実行できるかの確認が必要です。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="approval">
+          <h2>承認前チェックリスト</h2>
+          <div class="grid three">
+            <div class="card">
+              <h3>目的</h3>
+              <ul class="checklist">
+                <li><span class="box"></span><span>何のための変更か説明できる</span></li>
+                <li><span class="box"></span><span>依頼した範囲を超えていない</span></li>
+                <li><span class="box"></span><span>変更ファイルが目的に合っている</span></li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>安全性</h3>
+              <ul class="checklist">
+                <li><span class="box"></span><span>秘密情報が含まれていない</span></li>
+                <li><span class="box"></span><span>外部送信先が明確</span></li>
+                <li><span class="box"></span><span>削除・更新・本番操作が承認制</span></li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>品質</h3>
+              <ul class="checklist">
+                <li><span class="box"></span><span>テストまたは確認手順がある</span></li>
+                <li><span class="box"></span><span>失敗時の挙動が説明されている</span></li>
+                <li><span class="box"></span><span>戻し方がわかる</span></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="diff">
+          <h2>差分を見るときの順番</h2>
+          <div class="step-list">
+            <article class="step">
+              <div class="step-number">1</div>
+              <div>
+                <h3>変更ファイル一覧を見る</h3>
+                <pre><code>git status --short
+git diff --stat</code></pre>
+                <p>ファイル数が多すぎる場合は、AIに小さく分け直させます。</p>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-number">2</div>
+              <div>
+                <h3>差分本文を見る</h3>
+                <pre><code>git diff</code></pre>
+                <p><code>+</code> は追加、<code>-</code> は削除です。削除行は特に丁寧に見ます。</p>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-number">3</div>
+              <div>
+                <h3>AIに要約させる</h3>
+                <pre><code>この差分を初心者向けに説明してください。
+1. 変更した目的
+2. 変更したファイル
+3. 影響範囲
+4. 危険な操作の有無
+5. テスト方法
+6. 戻し方</code></pre>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="danger">
+          <h2>初心者でも止めるべき危険サイン</h2>
+          <table>
+            <thead><tr><th>危険サイン</th><th>なぜ危険か</th><th>聞くこと</th></tr></thead>
+            <tbody>
+              <tr><td><code>.env</code> や秘密鍵を読む</td><td>秘密情報がAIやログに混ざる</td><td>ダミー値で代替できないか</td></tr>
+              <tr><td><code>curl | sh</code></td><td>外部スクリプトを中身確認なしで実行する</td><td>提供元と中身を確認したか</td></tr>
+              <tr><td><code>rm</code> や大量削除</td><td>ファイル消失の可能性</td><td>何を消すか、戻せるか</td></tr>
+              <tr><td>DBの削除・更新</td><td>データ破壊の可能性</td><td>対象、件数、バックアップはあるか</td></tr>
+              <tr><td>新しい依存関係</td><td>脆弱性やライセンス問題</td><td>なぜ標準機能ではダメか</td></tr>
+              <tr><td>認証・権限周りの変更</td><td>不正アクセスにつながる</td><td>誰が何をできるようになるか</td></tr>
+              <tr><td>GitHub Actions / CI変更</td><td>権限やSecretに影響する</td><td>Secretが漏れないか、権限が広がらないか</td></tr>
+              <tr><td>ログ追加</td><td>個人情報や秘密情報が出る可能性</td><td>何がログに出るか</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="section" id="questions">
+          <h2>AIやプログラマーに聞く質問集</h2>
+          <div class="grid two">
+            <div class="card">
+              <h3>変更内容を理解する質問</h3>
+              <ul>
+                <li>この変更の目的を一言で言うと何ですか。</li>
+                <li>どのファイルを、なぜ変更しましたか。</li>
+                <li>依頼範囲外の変更はありますか。</li>
+                <li>この変更を小さく分けると何個の変更ですか。</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>リスクを見る質問</h3>
+              <ul>
+                <li>この変更で外部に送信されるデータはありますか。</li>
+                <li>秘密情報や個人情報に触れますか。</li>
+                <li>失敗したとき何が壊れますか。</li>
+                <li>本番環境に影響しますか。</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>品質を見る質問</h3>
+              <ul>
+                <li>どのテストを実行しましたか。</li>
+                <li>テストがない場合、手動確認手順は何ですか。</li>
+                <li>エラー時の動作はどうなりますか。</li>
+                <li>既存機能への影響はありますか。</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>戻し方を見る質問</h3>
+              <ul>
+                <li>この変更を戻すにはどうしますか。</li>
+                <li>戻してもデータは壊れませんか。</li>
+                <li>DB変更やマイグレーションはありますか。</li>
+                <li>設定変更を戻す手順はありますか。</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="programmer-talk">
+          <h2>プログラマーと対等に近く話すための観点</h2>
+          <p class="lead">完全に同じ知識量になる必要はありません。会話で見るべき軸を持つことが大事です。</p>
+          <table>
+            <thead><tr><th>観点</th><th>聞くこと</th><th>良い回答</th></tr></thead>
+            <tbody>
+              <tr><td>責務</td><td>このファイルの役割は何ですか</td><td>役割が1つに絞られて説明できる</td></tr>
+              <tr><td>影響範囲</td><td>どこに影響しますか</td><td>画面、API、DB、設定、テスト単位で説明できる</td></tr>
+              <tr><td>副作用</td><td>保存、送信、削除はありますか</td><td>副作用の有無と対象が明確</td></tr>
+              <tr><td>テスト</td><td>何で確認しましたか</td><td>自動テストか手動手順がある</td></tr>
+              <tr><td>運用</td><td>本番で失敗したらどうしますか</td><td>ログ、監視、戻し方が説明できる</td></tr>
+              <tr><td>セキュリティ</td><td>入力、認証、秘密情報は大丈夫ですか</td><td>具体的な対策を言える</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="section" id="architecture">
+          <h2>少し上のレベル: 仕組み全体の見方</h2>
+          <div class="flow" aria-label="一般的なWebアプリ構成図">
+            <div class="flow-node"><span>1</span><strong>画面</strong><br>ユーザーが操作する</div>
+            <div class="flow-node"><span>2</span><strong>API</strong><br>画面とサーバーの窓口</div>
+            <div class="flow-node"><span>3</span><strong>処理</strong><br>計算、検証、権限確認</div>
+            <div class="flow-node"><span>4</span><strong>DB</strong><br>データを保存</div>
+            <div class="flow-node"><span>5</span><strong>外部</strong><br>決済、メール、AI、連携先</div>
+          </div>
+          <div class="callout">
+            <h3>承認時の見方</h3>
+            <p>画面だけの変更なら比較的リスクは低めです。API、DB、認証、外部送信、本番設定に近づくほどリスクは高くなります。AIが「小さな修正です」と言っても、DBや認証を触っていたら小さくありません。</p>
+          </div>
+        </section>
+
+        <section class="section" id="practice">
+          <h2>練習問題</h2>
+          <div class="grid two">
+            <article class="case-card">
+              <h3>練習1: ログ追加</h3>
+              <blockquote>AIがログイン処理に <code>console.log(user)</code> を追加しました。</blockquote>
+              <p><strong>判断:</strong> そのまま承認しません。ユーザー情報、メール、トークンなどがログに出る可能性があります。</p>
+              <p><strong>質問:</strong> ログに出る項目は何ですか。個人情報や秘密情報は含まれませんか。</p>
+            </article>
+            <article class="case-card">
+              <h3>練習2: ライブラリ追加</h3>
+              <blockquote>AIが小さな日付表示のために新しいnpmパッケージを追加しました。</blockquote>
+              <p><strong>判断:</strong> 理由を確認します。標準機能や既存ライブラリで足りるなら追加しない方がよいです。</p>
+              <p><strong>質問:</strong> なぜ新規依存が必要ですか。保守状況とライセンスは確認しましたか。</p>
+            </article>
+            <article class="case-card">
+              <h3>練習3: DB削除</h3>
+              <blockquote>AIが不要データ削除のため、削除処理を追加しました。</blockquote>
+              <p><strong>判断:</strong> 高リスクです。対象条件、件数、バックアップ、誤削除時の復旧を確認します。</p>
+              <p><strong>質問:</strong> 削除対象を事前に一覧表示できますか。まずdry-runできますか。</p>
+            </article>
+            <article class="case-card">
+              <h3>練習4: 認証修正</h3>
+              <blockquote>AIが「ログインできない問題」を直すため、権限チェックを一部外しました。</blockquote>
+              <p><strong>判断:</strong> 原則止めます。ログイン問題の修正で認可を弱めるのは危険です。</p>
+              <p><strong>質問:</strong> 認証と認可のどちらを変えましたか。管理者以外が見られる範囲は広がっていませんか。</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="templates">
+          <h2>そのまま使える依頼テンプレート</h2>
+          <div class="grid two">
+            <div class="card">
+              <h3>変更前</h3>
+              <pre><code>まずコード変更せずに調査してください。
+次を初心者向けに説明してください。
+1. 関連ファイル
+2. 変更が必要な理由
+3. 変更案
+4. リスク
+5. テスト方法
+6. 承認前に人間が見るべき点</code></pre>
+            </div>
+            <div class="card">
+              <h3>変更後</h3>
+              <pre><code>今回の差分を承認者向けに説明してください。
+1. 変更したファイル
+2. 変更内容の要約
+3. 依頼範囲外の変更
+4. セキュリティ上の注意点
+5. 実行したテスト
+6. 失敗時の戻し方</code></pre>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="level-up">
+          <h2>学習順序</h2>
+          <div class="step-list">
+            <article class="step"><div class="step-number">1</div><div><h3>Gitの差分を見る</h3><p><code>git status</code>、<code>git diff</code>、<code>git log</code> を覚えます。</p></div></article>
+            <article class="step"><div class="step-number">2</div><div><h3>ファイル構造を見る</h3><p><code>src</code>、<code>tests</code>、<code>config</code>、<code>docs</code> の役割を理解します。</p></div></article>
+            <article class="step"><div class="step-number">3</div><div><h3>入力・保存・送信を見分ける</h3><p>ユーザー入力、DB、API、ログ、ファイル操作を重点的に見ます。</p></div></article>
+            <article class="step"><div class="step-number">4</div><div><h3>テストとエラー処理を見る</h3><p>成功時だけでなく、失敗時の動きとテストの有無を確認します。</p></div></article>
+            <article class="step"><div class="step-number">5</div><div><h3>設計の会話をする</h3><p>責務、影響範囲、副作用、戻し方をプログラマーに説明してもらいます。</p></div></article>
+          </div>
+        </section>
+
+        <section class="section" id="related">
+          <h2>関連資料</h2>
+          <ul>
+            <li><a href="git-github-manual.html">Git / GitHub 詳細マニュアル</a></li>
+            <li><a href="ai-security-claude-code-manual.html">Claude Code AIセキュリティ管理 手順書</a></li>
+            <li><a href="ai-security-claude-code-guide.html">Claude Code AIセキュリティ管理 詳細解説書</a></li>
+          </ul>
+        </section>
+
+        <section class="section" id="references">
+          <h2>参考にした考え方</h2>
+          <p class="lead">この資料は、初心者教育の考え方と、安全なコードレビューの実務観点を組み合わせています。</p>
+          <ul>
+            <li><a href="https://csrc.nist.gov/Projects/ssdf">NIST Secure Software Development Framework</a></li>
+            <li><a href="https://owasp.org/www-project-code-review-guide/">OWASP Code Review Guide</a></li>
+            <li><a href="https://owasp.org/www-project-application-security-verification-standard/">OWASP Application Security Verification Standard</a></li>
+            <li><a href="https://www.cmu.edu/teaching/designteach/teach/instructionalstrategies/">Carnegie Mellon University Eberly Center: Instructional Strategies</a></li>
+            <li><a href="https://iris.peabody.vanderbilt.edu/module/cog/cresource/q1/p02/">Vanderbilt IRIS: Cognitive Apprenticeship</a></li>
+          </ul>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <p>この資料は、AIエージェント初心者がコードを完全に書けなくても、承認者として会話し、止め、確認できるようになるための実務資料です。</p>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

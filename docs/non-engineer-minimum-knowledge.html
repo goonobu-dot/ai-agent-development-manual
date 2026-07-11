@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>非エンジニアのためのAI開発 最低限知識</title>
+  <link rel="stylesheet" href="ai-security-docs.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand"><span class="brand-mark">基</span><span>非エンジニアの最低限知識</span></div>
+        <nav class="nav" aria-label="主要ナビゲーション">
+          <a href="index.html">目次</a>
+          <a href="#minimum">最低限</a>
+          <a href="#words">用語</a>
+          <a href="#judgement">判断</a>
+          <a href="#questions">質問</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-inner">
+          <div>
+            <h1>非エンジニアが<br>AIでシステムを作る前に<br>知っておきたい最低限</h1>
+            <p>コードをすべて書けなくても、開発の会話に参加することはできます。必要なのは、細かな文法よりも、目的、データ、権限、テスト、公開判断を見分ける力です。</p>
+          </div>
+          <div class="hero-panel">
+            <h2 style="margin-top:0">到達目標</h2>
+            <p>AIやエンジニアに丸投げせず、「何を作るのか」「何が危ないのか」「何を確認したら公開してよいのか」を自分の言葉で説明できる状態を目指します。</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="container">
+        <section class="section" id="minimum">
+          <h2>まず覚える10項目</h2>
+          <div class="grid two">
+            <div class="card"><h3>1. 目的</h3><p>何の問題を解くのか。誰のための機能か。目的が曖昧ならAIの成果物も曖昧になります。</p></div>
+            <div class="card"><h3>2. 入力</h3><p>ユーザーが何を入力するのか。空欄、長文、記号、悪意ある入力が来ても壊れないかを考えます。</p></div>
+            <div class="card"><h3>3. 出力</h3><p>画面、メール、CSV、PDF、APIなど、どこに何が出るのかを確認します。</p></div>
+            <div class="card"><h3>4. 保存</h3><p>データベースやファイルに何を保存するのか。個人情報や秘密情報は特に慎重に扱います。</p></div>
+            <div class="card"><h3>5. 送信</h3><p>外部API、メール、Slack、Google Driveなどに何を送るのか。送信先と内容を確認します。</p></div>
+            <div class="card"><h3>6. 削除</h3><p>削除は戻せないことがあります。削除条件、確認画面、バックアップ、復旧方法を確認します。</p></div>
+            <div class="card"><h3>7. 権限</h3><p>誰が見られるか、誰が編集できるか、管理者だけの操作かを分けます。</p></div>
+            <div class="card"><h3>8. テスト</h3><p>何を試して、何が成功したか。AIの説明ではなく、実行結果や画面確認を見ます。</p></div>
+            <div class="card"><h3>9. 戻し方</h3><p>失敗したときに元へ戻せるか。Git、バックアップ、設定の復元方法を確認します。</p></div>
+            <div class="card"><h3>10. 証拠</h3><p>決定理由、確認結果、未確認事項を残します。後から説明できることが実務では大切です。</p></div>
+          </div>
+        </section>
+
+        <section class="section" id="words">
+          <h2>最小限の用語辞典</h2>
+          <div class="grid two">
+            <div class="term"><dt>フロントエンド</dt><dd>ユーザーが見る画面側。ボタン、フォーム、一覧、表示など。</dd></div>
+            <div class="term"><dt>バックエンド</dt><dd>画面の裏で動く処理側。保存、認証、計算、外部連携など。</dd></div>
+            <div class="term"><dt>API</dt><dd>システム同士がやり取りする窓口。外部送信や権限確認が絡みやすい。</dd></div>
+            <div class="term"><dt>データベース</dt><dd>情報を保存する場所。顧客情報、注文、問い合わせなどが入る。</dd></div>
+            <div class="term"><dt>認証</dt><dd>あなたは誰かを確認すること。ログインが代表例。</dd></div>
+            <div class="term"><dt>認可</dt><dd>その人がその操作をしてよいか確認すること。管理者だけ編集可など。</dd></div>
+            <div class="term"><dt>環境変数</dt><dd>APIキーや接続先など、環境ごとに変える設定。コードに直接書かない。</dd></div>
+            <div class="term"><dt>CI</dt><dd>GitHubなどで自動テストを走らせる仕組み。人間の確認漏れを減らす。</dd></div>
+            <div class="term"><dt>デプロイ</dt><dd>作ったものを利用者が使える場所へ公開すること。</dd></div>
+            <div class="term"><dt>ロールバック</dt><dd>公開後に問題が起きたとき、前の状態へ戻すこと。</dd></div>
+          </div>
+        </section>
+
+        <section class="section" id="judgement">
+          <h2>公開前の判断基準</h2>
+          <table>
+            <thead><tr><th>確認項目</th><th>OKの目安</th><th>止めるべき状態</th></tr></thead>
+            <tbody>
+              <tr><td>目的</td><td>1文で説明できる</td><td>何のための変更か説明できない</td></tr>
+              <tr><td>差分</td><td>変更ファイルと理由が説明されている</td><td>関係ない大規模変更が混ざっている</td></tr>
+              <tr><td>データ</td><td>保存・送信・削除の内容が明確</td><td>個人情報や秘密情報の扱いが曖昧</td></tr>
+              <tr><td>権限</td><td>一般ユーザーと管理者の違いが確認済み</td><td>URL直打ちやAPIで権限を回避できそう</td></tr>
+              <tr><td>テスト</td><td>実行結果と手動確認が残っている</td><td>「たぶん動く」だけで証拠がない</td></tr>
+              <tr><td>戻し方</td><td>戻す手順が書かれている</td><td>失敗時にどう戻すかわからない</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="section" id="questions">
+          <h2>この質問ができれば会話に参加できる</h2>
+          <div class="callout ok">
+            <h3>魔法の6問</h3>
+            <ol>
+              <li>この変更の目的は何ですか。</li>
+              <li>どのファイルを、なぜ変更しましたか。</li>
+              <li>入力、保存、送信、削除のどれに影響しますか。</li>
+              <li>認証や権限に影響しますか。</li>
+              <li>どのテストと手動確認をしましたか。</li>
+              <li>問題が起きたらどう戻しますか。</li>
+            </ol>
+          </div>
+          <p>この6問に答えられない変更は、急いで承認しないでください。AIにもエンジニアにも、まず説明を求めます。説明が整理されるだけで、多くの危険な変更は事前に見つかります。</p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

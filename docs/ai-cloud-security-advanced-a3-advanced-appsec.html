@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>上級別冊 A3 高度なWeb/AppSec設計レビュー</title>
+  <link rel="stylesheet" href="ai-cloud-security-course.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-mark">A3</span><span>上級別冊</span></div>
+      <nav aria-label="上級別冊ナビゲーション">
+        <a href="ai-cloud-security-learning-plan.html">トップ</a>
+        <a href="ai-cloud-security-advanced-index.html">上級目次</a>
+        <a href="#concepts">概念</a>
+        <a href="#lab">演習</a>
+        <a href="#quiz">ミニテスト</a>
+        <a href="ai-cloud-security-advanced-a2-identity-crypto-protocols.html">前へ</a>
+        <a href="ai-cloud-security-advanced-a4-advanced-cloud-architecture.html">次へ</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <h1>A3 高度なWeb/AppSec設計レビュー</h1>
+          <p class="lead">上級AppSecでは、単体の脆弱性だけでなく、認証、認可、入力、状態管理、API、ファイル、業務ロジックをASVSのような要求事項で見ます。</p>
+          <a class="button primary" href="#lab">上級演習へ</a>
+        </div>
+        <aside class="hero-panel">
+          <h3>到達目標</h3>
+          <ul><li>ASVS的に要件を読める</li><li>認証と認可の違いを実務判断できる</li><li>業務ロジック不備を説明できる</li><li>安全な設計レビューの質問を作れる</li></ul>
+        </aside>
+      </div>
+    </section>
+    <div class="container">
+      <section class="section" id="mindset">
+        <h2>1. 上級者としての読み方</h2>
+        <p>AppSec上級では、脆弱性を探す前に、守るべき不変条件を言語化します。例: 他人の予約は見えない、返金は1回だけ、管理者権限は承認履歴が必要、APIキーは用途別に分離する。これを破れる経路がないかを見ます。</p>
+        <div class="diagram" aria-label="高度なWeb/AppSec設計レビューの深掘り学習図">
+  <svg viewBox="0 0 1180 330" role="img" aria-labelledby="advanced-diagram-title">
+    <title id="advanced-diagram-title">高度なWeb/AppSec設計レビューの学習順序</title>
+    <rect width="1180" height="330" fill="#fbfdff"/>
+    <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#617083"/></marker></defs>
+    <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+      <g transform="translate(54,76)"><rect width="130" height="88" rx="8" fill="#e4f3f5" stroke="#b7dce2"/><text x="65" y="50" text-anchor="middle" font-size="17" font-weight="800" fill="#142033">要件</text></g><line x1="190" y1="120" x2="222" y2="198" stroke="#617083" stroke-width="2" marker-end="url(#arrow)"/><g transform="translate(238,158)"><rect width="130" height="88" rx="8" fill="#eef4f8" stroke="#d8e0ea"/><text x="65" y="50" text-anchor="middle" font-size="17" font-weight="800" fill="#142033">認証</text></g><line x1="374" y1="202" x2="406" y2="116" stroke="#617083" stroke-width="2" marker-end="url(#arrow)"/><g transform="translate(422,76)"><rect width="130" height="88" rx="8" fill="#fde7e4" stroke="#edb4ae"/><text x="65" y="50" text-anchor="middle" font-size="17" font-weight="800" fill="#142033">認可</text></g><line x1="558" y1="120" x2="590" y2="198" stroke="#617083" stroke-width="2" marker-end="url(#arrow)"/><g transform="translate(606,158)"><rect width="130" height="88" rx="8" fill="#fff1d8" stroke="#e6ca94"/><text x="65" y="50" text-anchor="middle" font-size="17" font-weight="800" fill="#142033">入力</text></g><line x1="742" y1="202" x2="774" y2="116" stroke="#617083" stroke-width="2" marker-end="url(#arrow)"/><g transform="translate(790,76)"><rect width="130" height="88" rx="8" fill="#eee8f7" stroke="#cfbfeb"/><text x="65" y="50" text-anchor="middle" font-size="17" font-weight="800" fill="#142033">状態</text></g><line x1="926" y1="120" x2="958" y2="198" stroke="#617083" stroke-width="2" marker-end="url(#arrow)"/><g transform="translate(974,158)"><rect width="130" height="88" rx="8" fill="#e4f6ec" stroke="#b8dfc8"/><text x="65" y="50" text-anchor="middle" font-size="17" font-weight="800" fill="#142033">監査</text></g>
+      <text x="590" y="292" text-anchor="middle" font-size="18" font-weight="800" fill="#142033">上級編では、知識を「読解 → 判断 → 証拠 → 説明」へ変換する</text>
+    </g>
+  </svg>
+</div>
+      </section>
+      <section class="section" id="concepts">
+        <h2>2. 深掘り概念</h2>
+        <div class="grid three">
+          <div class="term"><h3>Authentication</h3><p>本人確認です。MFA、セッション、パスワードリセット、ログイン試行制限を見ます。</p></div>
+<div class="term"><h3>Authorization</h3><p>何をしてよいかの制御です。IDOR、水平/垂直権限昇格を重点的に見ます。</p></div>
+<div class="term"><h3>Input / Output</h3><p>入力検証と出力エスケープです。XSSやInjectionの入口になります。</p></div>
+<div class="term"><h3>Business Logic</h3><p>仕様上の抜け道です。割引、予約、返金、回数制限、権限申請などで起きます。</p></div>
+<div class="term"><h3>API Security</h3><p>認証、認可、レート制限、スキーマ、エラー、ログを見ます。</p></div>
+<div class="term"><h3>Security Requirements</h3><p>安全性を後付けではなく要件として定義する考え方です。</p></div>
+        </div>
+      </section>
+      <section class="section" id="reading">
+        <h2>3. 読解とノート化</h2>
+        <div class="grid two">
+          <div class="card prompt">
+            <h3>読み方テンプレート</h3>
+            <pre><code>テーマ: 高度なWeb/AppSec設計レビュー
+1. この資料が扱うリスクは何か
+2. 守る資産は何か
+3. 前提条件は何か
+4. 実務で確認するログ・設定・証拠は何か
+5. 自分の過去経験に置き換えると何に当たるか
+6. AIの説明で裏取りが必要な点は何か</code></pre>
+          </div>
+          <div class="card prompt">
+            <h3>AIへの反証依頼</h3>
+            <pre><code>以下の私の理解について、
+誤解、抜け漏れ、危険な一般化、公式資料で確認すべき点を指摘してください。
+攻撃の実行手順ではなく、防御、設計、検知、報告の観点でお願いします。
+
+私の理解:
+（ここに学習メモを貼る）</code></pre>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="lab">
+        <h2>4. 上級演習</h2>
+        <div class="callout warn">
+          <h3>模擬実務課題</h3>
+          <p>架空の予約/決済アプリを題材に、ASVS風の安全要件を10個作り、各要件に確認方法とログ証拠を対応づけます。</p>
+        </div>
+        <p>成果物は、構成図、判断メモ、証拠リスト、AIへの質問、採用しなかったAI提案、最終説明の6点で残します。実務がなくても、この6点を積み上げることで判断経験に近い学習ログを作れます。</p>
+      </section>
+      <section class="section" id="quiz">
+        <h2>5. 章末ミニテスト</h2>
+        <form class="grid" data-answers='{&quot;q1&quot;:&quot;a&quot;,&quot;q2&quot;:&quot;a&quot;,&quot;q3&quot;:&quot;a&quot;}' data-explanations='{&quot;q1&quot;:&quot;認証は誰か、認可は何をしてよいかです。&quot;,&quot;q2&quot;:&quot;業務ルールの抜け道は業務ロジック不備です。&quot;,&quot;q3&quot;:&quot;要求、確認、証拠を対応づけると実務に近づきます。&quot;}'>
+    <div class="quiz-card">
+      <h3>Q1. 認証と認可の違いとして近いものはどれですか。</h3>
+      <div class="quiz-options">
+        <label><input type="radio" name="q1" value="a"> 認証は本人確認、認可は操作権限</label>
+<label><input type="radio" name="q1" value="b"> どちらも画像処理</label>
+<label><input type="radio" name="q1" value="c"> 認可はDNSだけ</label>
+      </div>
+    </div>
+<div class="quiz-card">
+      <h3>Q2. 業務ロジック不備の例はどれですか。</h3>
+      <div class="quiz-options">
+        <label><input type="radio" name="q2" value="a"> 返金を何度も実行できる</label>
+<label><input type="radio" name="q2" value="b"> フォントが小さい</label>
+<label><input type="radio" name="q2" value="c"> 証明書の色が違う</label>
+      </div>
+    </div>
+<div class="quiz-card">
+      <h3>Q3. ASVS的な学び方としてよいものはどれですか。</h3>
+      <div class="quiz-options">
+        <label><input type="radio" name="q3" value="a"> 要求事項、確認方法、証拠を対応づける</label>
+<label><input type="radio" name="q3" value="b"> 脆弱性名だけ覚える</label>
+<label><input type="radio" name="q3" value="c"> 無許可で試す</label>
+      </div>
+    </div>
+    <div>
+      <button class="primary" type="button" data-grade-quiz>採点する</button>
+      <div class="quiz-result" data-quiz-result aria-live="polite">まだ採点していません。</div>
+    </div>
+  </form>
+      </section>
+      <section class="section" id="explain">
+        <h2>6. 説明課題</h2>
+        <p>高度なWeb/AppSec設計レビューについて、初心者向け、エンジニア向け、経営者向けの3種類で説明を書き分けてください。</p>
+        <textarea class="review-box" aria-label="上級説明課題の回答欄"></textarea>
+      </section>
+      <p class="footer">上級別冊は、深い知識を実務判断へ変換するための教材です。</p>
+    </div>
+  </main>
+  <script src="ai-cloud-security-course.js"></script>
+</body>
+</html>

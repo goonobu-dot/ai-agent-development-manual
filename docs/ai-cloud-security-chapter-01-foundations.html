@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第1章 コンピューター・ネットワーク・Web基礎</title>
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --paper: #ffffff;
+      --ink: #142033;
+      --muted: #5f6d80;
+      --line: #d8e0ea;
+      --accent: #116a7b;
+      --accent-2: #236f57;
+      --warn: #9b5b0d;
+      --danger: #a9342a;
+      --soft: #e4f3f5;
+      --ok-soft: #e4f6ec;
+      --warn-soft: #fff1d8;
+      --danger-soft: #fde7e4;
+      --radius: 8px;
+      --shadow: 0 18px 46px rgba(20, 32, 51, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", "YuGothic", "Segoe UI", sans-serif;
+      line-height: 1.78;
+      letter-spacing: 0;
+    }
+
+    a {
+      color: #0f5665;
+      text-decoration-thickness: 0.08em;
+      text-underline-offset: 0.18em;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid rgba(174, 189, 202, 0.78);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: linear-gradient(135deg, #116a7b, #236f57);
+      font-weight: 900;
+    }
+
+    nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    nav a,
+    .button,
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #fff;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .button.primary,
+    button.primary {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .hero {
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 16% 18%, rgba(17, 106, 123, 0.16), transparent 30%),
+        linear-gradient(135deg, #ffffff 0%, #eef6f7 54%, #f5f7fa 100%);
+    }
+
+    .hero-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 58px 24px 48px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
+      gap: 30px;
+      align-items: center;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(34px, 5vw, 56px);
+      line-height: 1.1;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: clamp(26px, 3vw, 36px);
+      line-height: 1.25;
+    }
+
+    h3 {
+      margin: 0 0 10px;
+      font-size: 21px;
+      line-height: 1.35;
+    }
+
+    h4 {
+      margin: 16px 0 6px;
+      font-size: 16px;
+    }
+
+    p { margin: 0 0 14px; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+    pre {
+      overflow-x: auto;
+      padding: 14px;
+      border-radius: 8px;
+      color: #e8eef8;
+      background: #111827;
+      line-height: 1.6;
+    }
+
+    .lead {
+      max-width: 820px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 34px 24px 74px;
+    }
+
+    .section {
+      margin-top: 34px;
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      box-shadow: 0 10px 30px rgba(20, 32, 51, 0.04);
+    }
+
+    .grid { display: grid; gap: 16px; }
+    .two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .card,
+    .term,
+    .quiz-card {
+      min-width: 0;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+    }
+
+    .hero-panel {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.84);
+      box-shadow: var(--shadow);
+    }
+
+    .callout {
+      padding: 18px;
+      border: 1px solid #b7dce2;
+      border-radius: var(--radius);
+      background: var(--soft);
+    }
+
+    .callout.warn {
+      border-color: #e6ca94;
+      background: var(--warn-soft);
+    }
+
+    .callout.danger {
+      border-color: #edb4ae;
+      background: var(--danger-soft);
+    }
+
+    .diagram {
+      width: 100%;
+      margin: 16px 0 4px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fbfdff;
+    }
+
+    .diagram svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 4px;
+      background: #fff;
+      font-size: 14px;
+    }
+
+    th,
+    td {
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th {
+      background: #eef4f8;
+      font-weight: 800;
+    }
+
+    ul,
+    ol {
+      margin: 8px 0 0;
+      padding-left: 1.25rem;
+    }
+
+    li { margin: 4px 0; }
+
+    .term strong {
+      color: var(--accent);
+    }
+
+    .prompt {
+      border-left: 4px solid var(--accent);
+      background: #f8fbfc;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .quiz-options label {
+      display: block;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .quiz-result {
+      margin-top: 16px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #f8fbfc;
+      font-weight: 700;
+    }
+
+    .review-box {
+      width: 100%;
+      min-height: 110px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      font: inherit;
+      resize: vertical;
+    }
+
+    .footer {
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 14px;
+      text-align: center;
+    }
+
+    @media (max-width: 920px) {
+      .hero-inner,
+      .two,
+      .three {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      nav {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container,
+      .topbar-inner,
+      .hero-inner {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .section {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-mark">01</span><span>基礎編</span></div>
+      <nav aria-label="章ナビゲーション">
+        <a href="ai-cloud-security-learning-plan.html">計画書</a>
+        <a href="#terms">用語</a>
+        <a href="#network">通信</a>
+        <a href="#security-cost">危険とコスト</a>
+        <a href="#quiz">ミニテスト</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <h1>第1章 コンピューター・ネットワーク・Web基礎</h1>
+          <p class="lead">AI支援型クラウド・セキュリティ学習の最初の目的は、AIの説明を受け取れる状態ではなく、AIの説明を検証できる状態になることです。この章では、サーバー、通信、Web、ログ、コストの入口を整理します。</p>
+          <a class="button primary" href="#quiz">章末ミニテストへ</a>
+        </div>
+        <aside class="hero-panel">
+          <h3>この章の到達目標</h3>
+          <ul>
+            <li>IP、ポート、DNS、HTTP、TLSを説明できる。</li>
+            <li>ブラウザからサーバーまでの通信を図で追える。</li>
+            <li>セキュリティとコストが発生する場所を見つけられる。</li>
+            <li>AIに質問し、回答を鵜呑みにせず確認できる。</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <div class="container">
+      <section class="section" id="why">
+        <h2>1. なぜ基礎から始めるのか</h2>
+        <p>セキュリティやクラウドの学習では、最初からAWSや脆弱性名を暗記したくなります。しかし実務で重要なのは「どこで通信が発生し、どこで権限が使われ、どこでログと費用が発生するか」を追えることです。</p>
+        <div class="callout">
+          <h3>この章の考え方</h3>
+          <p>用語を辞書のように覚えるのではなく、すべての用語を「何のためにあるか」「セキュリティ上どこが危ないか」「コスト上どこに影響するか」「AIにどう確認させるか」で整理します。</p>
+        </div>
+      </section>
+
+      <section class="section" id="terms">
+        <h2>2. 最初に覚える用語</h2>
+        <div class="grid three">
+          <div class="term"><h3>IPアドレス</h3><p><strong>何か:</strong> ネットワーク上の住所です。サーバーや端末を識別します。</p><p><strong>注意:</strong> 公開IPを持つサーバーはインターネットから到達される可能性があります。</p></div>
+          <div class="term"><h3>ポート</h3><p><strong>何か:</strong> サーバー内の入口番号です。HTTPは80、HTTPSは443、SSHは22が代表です。</p><p><strong>注意:</strong> 不要なポート公開は攻撃面を増やします。</p></div>
+          <div class="term"><h3>DNS</h3><p><strong>何か:</strong> ドメイン名をIPアドレスへ変換する仕組みです。</p><p><strong>注意:</strong> 古いレコードや誤った向き先は、障害や乗っ取りリスクになります。</p></div>
+          <div class="term"><h3>HTTP</h3><p><strong>何か:</strong> ブラウザとWebサーバーが会話するためのルールです。</p><p><strong>注意:</strong> Header、Cookie、Status Codeを読めると診断が進みます。</p></div>
+          <div class="term"><h3>TLS</h3><p><strong>何か:</strong> 通信を暗号化し、相手の正しさを確認する仕組みです。</p><p><strong>注意:</strong> 証明書切れやHTTP混在は信頼性と安全性を落とします。</p></div>
+          <div class="term"><h3>ログ</h3><p><strong>何か:</strong> サーバー、アプリ、クラウド、WAFの出来事の記録です。</p><p><strong>注意:</strong> 少なすぎると調査不能、多すぎると費用増になります。</p></div>
+        </div>
+      </section>
+
+      <section class="section" id="network">
+        <h2>3. ブラウザからサーバーまでの流れ</h2>
+        <p>Webページを見るとき、裏側ではDNS、CDN、TLS、HTTP、アプリ、データベースなど複数の仕組みが動きます。CloudflareのようなCDN/WAFは、ユーザーとサーバーの間に入り、表示速度、保護、キャッシュ、ログに関わります。</p>
+        <div class="diagram" aria-label="Web通信の流れ">
+          <svg viewBox="0 0 1180 320" role="img" aria-labelledby="web-flow-title">
+            <title id="web-flow-title">ブラウザからサーバーまでの通信</title>
+            <rect width="1180" height="320" fill="#fbfdff"/>
+            <defs>
+              <marker id="arrow" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L8,3 z" fill="#617083"/>
+              </marker>
+            </defs>
+            <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+              <g transform="translate(52,92)">
+                <rect width="150" height="86" rx="8" fill="#e4f3f5" stroke="#b7dce2"/>
+                <text x="75" y="36" text-anchor="middle" font-size="18" font-weight="800" fill="#142033">Browser</text>
+                <text x="75" y="60" text-anchor="middle" font-size="13" fill="#617083">利用者</text>
+              </g>
+              <line x1="214" y1="135" x2="292" y2="135" stroke="#617083" stroke-width="2" marker-end="url(#arrow)"/>
+              <g transform="translate(304,92)">
+                <rect width="150" height="86" rx="8" fill="#eef4f8" stroke="#d8e0ea"/>
+                <text x="75" y="36" text-anchor="middle" font-size="18" font-weight="800" fill="#142033">DNS</text>
+                <text x="75" y="60" text-anchor="middle" font-size="13" fill="#617083">名前解決</text>
+              </g>
+              <line x1="466" y1="135" x2="544" y2="135" stroke="#617083" stroke-width="2" marker-end="url(#arrow)"/>
+              <g transform="translate(556,92)">
+                <rect width="150" height="86" rx="8" fill="#fff1d8" stroke="#e6ca94"/>
+                <text x="75" y="36" text-anchor="middle" font-size="18" font-weight="800" fill="#142033">CDN / WAF</text>
+                <text x="75" y="60" text-anchor="middle" font-size="13" fill="#617083">保護と高速化</text>
+              </g>
+              <line x1="718" y1="135" x2="796" y2="135" stroke="#617083" stroke-width="2" marker-end="url(#arrow)"/>
+              <g transform="translate(808,92)">
+                <rect width="150" height="86" rx="8" fill="#e4f6ec" stroke="#b8dfc8"/>
+                <text x="75" y="36" text-anchor="middle" font-size="18" font-weight="800" fill="#142033">Web Server</text>
+                <text x="75" y="60" text-anchor="middle" font-size="13" fill="#617083">アプリ入口</text>
+              </g>
+              <line x1="970" y1="135" x2="1048" y2="135" stroke="#617083" stroke-width="2" marker-end="url(#arrow)"/>
+              <g transform="translate(1060,92)">
+                <rect width="92" height="86" rx="8" fill="#eee8f7" stroke="#cfbfeb"/>
+                <text x="46" y="36" text-anchor="middle" font-size="17" font-weight="800" fill="#142033">DB</text>
+                <text x="46" y="60" text-anchor="middle" font-size="13" fill="#617083">保存</text>
+              </g>
+              <text x="590" y="238" text-anchor="middle" font-size="18" font-weight="800" fill="#142033">見るべき場所: DNSレコード、公開ポート、TLS証明書、WAFログ、サーバーログ、DB権限</text>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <section class="section" id="security-cost">
+        <h2>4. セキュリティとコストは同じ構成から生まれる</h2>
+        <p>危険な設定と高コストな設定は、同じ場所に現れることがあります。たとえば公開範囲が広い、キャッシュが効いていない、ログが過剰、権限が広すぎる、放置リソースがある、といった状態です。</p>
+        <table>
+          <thead>
+            <tr><th>構成要素</th><th>セキュリティ観点</th><th>コスト観点</th><th>AIに聞く例</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>公開ポート</td><td>不要な入口は攻撃対象になる。</td><td>攻撃やスキャンでログや転送量が増える。</td><td>このポート公開は本当に必要ですか。</td></tr>
+            <tr><td>DNS / CDN</td><td>誤設定で別環境や古いサーバーへ向く。</td><td>キャッシュ不足でオリジン負荷が増える。</td><td>Cloudflareで確認すべき設定は何ですか。</td></tr>
+            <tr><td>ログ</td><td>少ないと調査できない。</td><td>多すぎると保存費と取り込み費が増える。</td><td>このログは保持すべきですか、削減できますか。</td></tr>
+            <tr><td>権限</td><td>過剰権限は被害範囲を広げる。</td><td>誤操作で高額なリソースを作る可能性がある。</td><td>このIAM権限は最小権限ですか。</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section" id="ai-practice">
+        <h2>5. AIを使った学習の型</h2>
+        <div class="grid two">
+          <div class="card prompt">
+            <h3>質問テンプレート</h3>
+            <pre><code>私はクラウド・セキュリティ初学者です。
+次の用語を、1. 何か、2. なぜ必要か、
+3. セキュリティ上の注意点、4. コスト上の注意点、
+5. 実務で確認する場所、の順で説明してください。
+
+用語: DNS / TLS / WAF / IAM</code></pre>
+          </div>
+          <div class="card prompt">
+            <h3>検証テンプレート</h3>
+            <pre><code>あなたの説明を鵜呑みにせず確認したいです。
+この内容について、公式資料で確認すべきキーワード、
+手元で確認できるコマンドや画面、
+間違いやすいポイントを分けてください。</code></pre>
+          </div>
+        </div>
+        <div class="callout warn">
+          <h3>AIへの依存を防ぐ</h3>
+          <p>AIの回答が正しそうに見えても、古い仕様、別サービスの仕様、危険な手順を混ぜることがあります。公式資料、実行結果、ログ、管理画面の表示で必ず裏取りします。</p>
+        </div>
+      </section>
+
+      <section class="section" id="experience-track">
+        <h2>6. 実務経験不足を補う練習</h2>
+        <p>実案件がなくても、過去に触ったGAS、YouTube自動化、LINEBOTを教材として再利用できます。作ったものを、セキュリティ、コスト、運用、AI活用の観点で見直します。</p>
+        <div class="grid three">
+          <div class="card"><h3>GAS</h3><p>権限スコープ、トリガー、APIキー、実行ログ、エラー通知、実行回数制限を見る。</p></div>
+          <div class="card"><h3>YouTube自動化</h3><p>API利用制限、認証情報、公開範囲、失敗時の再実行、ログ保存を確認する。</p></div>
+          <div class="card"><h3>LINEBOT</h3><p>Webhook、署名検証、アクセストークン、応答失敗、外部公開URL、ログを確認する。</p></div>
+        </div>
+      </section>
+
+      <section class="section" id="quiz">
+        <h2>7. 章末ミニテスト</h2>
+        <p>選択式の小テストです。採点後、間違えた問題は解説を読み、最後の説明課題に自分の言葉でまとめます。</p>
+        <form id="quizForm" class="grid">
+          <div class="quiz-card">
+            <h3>Q1. DNSの主な役割はどれですか。</h3>
+            <div class="quiz-options">
+              <label><input type="radio" name="q1" value="a"> 通信内容を暗号化する</label>
+              <label><input type="radio" name="q1" value="b"> ドメイン名をIPアドレスへ変換する</label>
+              <label><input type="radio" name="q1" value="c"> サーバーのCPU使用率を下げる</label>
+            </div>
+          </div>
+          <div class="quiz-card">
+            <h3>Q2. 不要なポート公開が問題になる理由として最も近いものはどれですか。</h3>
+            <div class="quiz-options">
+              <label><input type="radio" name="q2" value="a"> 攻撃者が到達できる入口を増やすため</label>
+              <label><input type="radio" name="q2" value="b"> 必ずサーバー料金が無料になるため</label>
+              <label><input type="radio" name="q2" value="c"> DNSが使えなくなるため</label>
+            </div>
+          </div>
+          <div class="quiz-card">
+            <h3>Q3. ログに関する正しい考え方はどれですか。</h3>
+            <div class="quiz-options">
+              <label><input type="radio" name="q3" value="a"> 多ければ多いほど必ず良い</label>
+              <label><input type="radio" name="q3" value="b"> 少なければ少ないほど安全</label>
+              <label><input type="radio" name="q3" value="c"> 調査に必要な量と保存コストのバランスを見る</label>
+            </div>
+          </div>
+          <div class="quiz-card">
+            <h3>Q4. CloudflareのようなCDN/WAFが関わる主な領域はどれですか。</h3>
+            <div class="quiz-options">
+              <label><input type="radio" name="q4" value="a"> 保護、高速化、キャッシュ、ログ</label>
+              <label><input type="radio" name="q4" value="b"> ローカルPCのメモリ増設</label>
+              <label><input type="radio" name="q4" value="c"> データベースの中身を自動翻訳すること</label>
+            </div>
+          </div>
+          <div class="quiz-card">
+            <h3>Q5. AIの回答を扱う姿勢として最もよいものはどれですか。</h3>
+            <div class="quiz-options">
+              <label><input type="radio" name="q5" value="a"> 自信ありそうならそのまま実行する</label>
+              <label><input type="radio" name="q5" value="b"> 公式資料、ログ、実行結果で確認する</label>
+              <label><input type="radio" name="q5" value="c"> わからない用語は飛ばして次へ進む</label>
+            </div>
+          </div>
+          <div>
+            <button class="primary" type="button" id="gradeButton">採点する</button>
+            <div class="quiz-result" id="quizResult" aria-live="polite">まだ採点していません。</div>
+          </div>
+        </form>
+      </section>
+
+      <section class="section" id="explain">
+        <h2>8. 説明課題</h2>
+        <p>最後に、自分の言葉で説明します。書いた文章をAIに渡して「初心者にも伝わるか」「危険とコストの観点が入っているか」を添削してもらいます。</p>
+        <label for="answerBox"><strong>課題:</strong> 「DNS、CDN/WAF、Webサーバー、ログが、セキュリティとコストにどう関係するか」を200字程度で説明してください。</label>
+        <textarea class="review-box" id="answerBox" aria-label="説明課題の回答欄"></textarea>
+        <div class="callout">
+          <h3>AI添削用プロンプト</h3>
+          <pre><code>以下は私の説明文です。
+1. 間違っている点
+2. 初心者に伝わりにくい点
+3. セキュリティ観点の不足
+4. コスト観点の不足
+5. よりよい説明例
+に分けて添削してください。
+
+説明文:
+（ここに自分の文章を貼る）</code></pre>
+        </div>
+      </section>
+
+      <p class="footer">次章ではLinux、権限、SSH、ログ、サーバー運用の基礎へ進みます。</p>
+    </div>
+  </main>
+
+  <script>
+    const answers = {
+      q1: "b",
+      q2: "a",
+      q3: "c",
+      q4: "a",
+      q5: "b"
+    };
+
+    const explanations = {
+      q1: "DNSはドメイン名をIPアドレスへ変換する仕組みです。",
+      q2: "不要なポート公開は攻撃者が到達できる入口を増やします。",
+      q3: "ログは調査に必要ですが、取りすぎると保存費や取り込み費が増えます。",
+      q4: "CDN/WAFは保護、高速化、キャッシュ、ログに関わります。",
+      q5: "AIの回答は公式資料、ログ、実行結果で確認します。"
+    };
+
+    document.getElementById("gradeButton").addEventListener("click", function () {
+      let score = 0;
+      const misses = [];
+
+      Object.keys(answers).forEach(function (key) {
+        const selected = document.querySelector("input[name='" + key + "']:checked");
+        if (selected && selected.value === answers[key]) {
+          score += 1;
+        } else {
+          misses.push(key.toUpperCase() + ": " + explanations[key]);
+        }
+      });
+
+      const result = document.getElementById("quizResult");
+      const advice = score === 5
+        ? "満点です。説明課題で自分の言葉に変換しましょう。"
+        : "間違えた問題を復習し、AIに自分の理解を添削してもらいましょう。";
+
+      result.innerHTML = "結果: " + score + " / 5<br>" + advice + (misses.length ? "<br><br>復習:<br>" + misses.join("<br>") : "");
+    });
+  </script>
+</body>
+</html>

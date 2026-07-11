@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>上級別冊 AI支援型クラウド・セキュリティ深層教材</title>
+  <link rel="stylesheet" href="ai-cloud-security-course.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-mark">ADV</span><span>上級別冊</span></div>
+      <nav aria-label="上級別冊ナビゲーション">
+        <a href="ai-cloud-security-learning-plan.html">トップ</a>
+        <a href="ai-cloud-security-supplement-practitioner-gaps.html">補講</a>
+        <a href="#map">目次</a>
+        <a href="#sources">参照元</a>
+        <a href="#method">学習法</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <h1>上級別冊 AI支援型クラウド・セキュリティ深層教材</h1>
+          <p class="lead">大学で学ぶ知識を越えることを目標に、セキュリティ工学、暗号・認証、AppSec、クラウド防御、検知、インシデント対応、サプライチェーン、AI活用、研究読解を体系化します。</p>
+          <a class="button primary" href="#map">上級教材目次へ</a>
+        </div>
+        <aside class="hero-panel">
+          <h3>この別冊の目的</h3>
+          <ul>
+            <li>実務経験不足を、模擬監査と読解で補う。</li>
+            <li>攻撃知識を、防御、設計、検知、報告へ変換する。</li>
+            <li>AIを使いながら、AIの出力を疑える判断力を育てる。</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+    <div class="container">
+      <section class="section" id="method">
+        <h2>1. 上級編の学習法</h2>
+        <p>上級編では、読む順番を固定します。まず一次情報を読み、次に構成図へ変換し、リスクを言語化し、検知やログへ落とし、最後に説明資料へまとめます。実務案件がなくても、この順番で繰り返せば判断経験に近い学習ができます。</p>
+        <div class="callout">
+          <h3>毎回の提出物</h3>
+          <p>構成図、脅威シナリオ、確認すべきログ、セキュリティ影響、コスト/運用影響、AIへの質問、AI回答の検証、最終レポートの8点を残します。</p>
+        </div>
+        <div class="callout warn">
+          <h3>追加補講</h3>
+          <p>実務者として不足しやすい、Secure by Design、SRE、FinOps、AIアプリ固有リスク、国内脅威動向、倫理・法的境界は、<a href="ai-cloud-security-supplement-practitioner-gaps.html">補講 AI時代の実務者ギャップを埋める知識</a>で扱います。</p>
+        </div>
+      </section>
+      <section class="section" id="map">
+        <h2>2. 上級教材目次</h2>
+        <div class="chapter-list">
+          <div class="chapter-card"><span class="chapter-number">A1</span><a href="ai-cloud-security-advanced-a1-security-engineering.html">セキュリティ工学と脅威モデリング</a><p class="small">上級者は脆弱性名を知っているだけでは足りません。資産、信頼境界、攻撃面、悪用経路、制御策を設計として読める必要があります。</p></div>
+<div class="chapter-card"><span class="chapter-number">A2</span><a href="ai-cloud-security-advanced-a2-identity-crypto-protocols.html">暗号・認証・プロトコルの深層</a><p class="small">暗号を自作する必要はありません。しかし、TLS、署名、ハッシュ、トークン、OAuth、OIDC、鍵管理を誤用しない判断力は必要です。</p></div>
+<div class="chapter-card"><span class="chapter-number">A3</span><a href="ai-cloud-security-advanced-a3-advanced-appsec.html">高度なWeb/AppSec設計レビュー</a><p class="small">上級AppSecでは、単体の脆弱性だけでなく、認証、認可、入力、状態管理、API、ファイル、業務ロジックをASVSのような要求事項で見ます。</p></div>
+<div class="chapter-card"><span class="chapter-number">A4</span><a href="ai-cloud-security-advanced-a4-advanced-cloud-architecture.html">高度なクラウド防御アーキテクチャ</a><p class="small">AWS、Google Cloud、Cloudflareを横断し、ID中心、ネットワーク最小化、ログ設計、ゼロトラスト、コスト制御をアーキテクチャとして読みます。</p></div>
+<div class="chapter-card"><span class="chapter-number">A5</span><a href="ai-cloud-security-advanced-a5-detection-incident-response.html">検知工学とインシデント対応</a><p class="small">防御側の上級力は、攻撃を知るだけでなく、どのログで気づき、どう封じ込め、どう復旧し、どう再発防止するかにあります。</p></div>
+<div class="chapter-card"><span class="chapter-number">A6</span><a href="ai-cloud-security-advanced-a6-supply-chain-containers.html">コンテナ・CI/CD・サプライチェーン防御</a><p class="small">現代のセキュリティでは、アプリ本体だけでなく、依存関係、ビルド、CI/CD、コンテナ、署名、配布経路を守る必要があります。</p></div>
+<div class="chapter-card"><span class="chapter-number">A7</span><a href="ai-cloud-security-advanced-a7-advanced-ai-security-workflow.html">AI支援セキュリティワークフロー上級</a><p class="small">AIを使うほど、出力の検証、秘密情報の扱い、プロンプト設計、評価、証拠管理が重要になります。AIは専門家の代替ではなく、判断を増幅する道具です。</p></div>
+<div class="chapter-card"><span class="chapter-number">A8</span><a href="ai-cloud-security-advanced-a8-research-capstone.html">研究読解・模擬監査・上級ポートフォリオ</a><p class="small">実務がなくても、公式標準、攻撃知識ベース、クラウド設計資料、インシデント報告を読み、模擬監査として再構成すれば深い知識に近づけます。</p></div>
+        </div>
+      </section>
+      <section class="section" id="sources">
+        <h2>3. 上級編の一次情報</h2>
+        <div class="grid two">
+          <div class="card"><h3>NIST CSF 2.0</h3><p>組織のサイバーリスク管理を、Govern、Identify、Protect、Detect、Respond、Recoverで読むための軸にします。</p><a href="https://www.nist.gov/cyberframework">NIST Cybersecurity Framework</a></div>
+          <div class="card"><h3>NIST SP 800-61 Rev.3</h3><p>インシデント対応を、リスク管理、準備、検知、対応、復旧の観点で読むために使います。</p><a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final">NIST SP 800-61 Rev.3</a></div>
+          <div class="card"><h3>MITRE ATT&CK</h3><p>攻撃者の戦術と技術を、防御側の共通言語、検知仮説、ログ設計へ変換するために使います。</p><a href="https://attack.mitre.org/matrices/">MITRE ATT&CK Enterprise Matrix</a></div>
+          <div class="card"><h3>OWASP ASVS</h3><p>Webアプリ/APIのセキュリティ要求事項を、設計レビューと診断観点へ変換するために使います。</p><a href="https://owasp.org/www-project-application-security-verification-standard/">OWASP ASVS</a></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

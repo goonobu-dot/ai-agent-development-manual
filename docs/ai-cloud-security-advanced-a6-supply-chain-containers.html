@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>上級別冊 A6 コンテナ・CI/CD・サプライチェーン防御</title>
+  <link rel="stylesheet" href="ai-cloud-security-course.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-mark">A6</span><span>上級別冊</span></div>
+      <nav aria-label="上級別冊ナビゲーション">
+        <a href="ai-cloud-security-learning-plan.html">トップ</a>
+        <a href="ai-cloud-security-advanced-index.html">上級目次</a>
+        <a href="#concepts">概念</a>
+        <a href="#lab">演習</a>
+        <a href="#quiz">ミニテスト</a>
+        <a href="ai-cloud-security-advanced-a5-detection-incident-response.html">前へ</a>
+        <a href="ai-cloud-security-advanced-a7-advanced-ai-security-workflow.html">次へ</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <h1>A6 コンテナ・CI/CD・サプライチェーン防御</h1>
+          <p class="lead">現代のセキュリティでは、アプリ本体だけでなく、依存関係、ビルド、CI/CD、コンテナ、署名、配布経路を守る必要があります。</p>
+          <a class="button primary" href="#lab">上級演習へ</a>
+        </div>
+        <aside class="hero-panel">
+          <h3>到達目標</h3>
+          <ul><li>依存関係リスクを説明できる</li><li>コンテナの基本防御を理解する</li><li>CI/CDのSecretと権限を評価できる</li><li>SBOMや署名の意味を説明できる</li></ul>
+        </aside>
+      </div>
+    </section>
+    <div class="container">
+      <section class="section" id="mindset">
+        <h2>1. 上級者としての読み方</h2>
+        <p>サプライチェーン防御は、すべてを自作することではありません。どの依存を使い、どこでビルドし、誰が承認し、どのSecretが見え、成果物がどこへ配布されるかを追える状態にすることです。</p>
+        <div class="diagram" aria-label="コンテナ・CI/CD・サプライチェーン防御の深掘り学習図">
+  <svg viewBox="0 0 1180 330" role="img" aria-labelledby="advanced-diagram-title">
+    <title id="advanced-diagram-title">コンテナ・CI/CD・サプライチェーン防御の学習順序</title>
+    <rect width="1180" height="330" fill="#fbfdff"/>
+    <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#617083"/></marker></defs>
+    <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+      <g transform="translate(54,76)"><rect width="130" height="88" rx="8" fill="#e4f3f5" stroke="#b7dce2"/><text x="65" y="50" text-anchor="middle" font-size="17" font-weight="800" fill="#142033">Source</text></g><line x1="190" y1="120" x2="222" y2="198" stroke="#617083" stroke-width="2" marker-end="url(#arrow)"/><g transform="translate(238,158)"><rect width="130" height="88" rx="8" fill="#eef4f8" stroke="#d8e0ea"/><text x="65" y="50" text-anchor="middle" font-size="17" font-weight="800" fill="#142033">Dependency</text></g><line x1="374" y1="202" x2="406" y2="116" stroke="#617083" stroke-width="2" marker-end="url(#arrow)"/><g transform="translate(422,76)"><rect width="130" height="88" rx="8" fill="#fde7e4" stroke="#edb4ae"/><text x="65" y="50" text-anchor="middle" font-size="17" font-weight="800" fill="#142033">Build</text></g><line x1="558" y1="120" x2="590" y2="198" stroke="#617083" stroke-width="2" marker-end="url(#arrow)"/><g transform="translate(606,158)"><rect width="130" height="88" rx="8" fill="#fff1d8" stroke="#e6ca94"/><text x="65" y="50" text-anchor="middle" font-size="17" font-weight="800" fill="#142033">Test</text></g><line x1="742" y1="202" x2="774" y2="116" stroke="#617083" stroke-width="2" marker-end="url(#arrow)"/><g transform="translate(790,76)"><rect width="130" height="88" rx="8" fill="#eee8f7" stroke="#cfbfeb"/><text x="65" y="50" text-anchor="middle" font-size="17" font-weight="800" fill="#142033">Sign</text></g><line x1="926" y1="120" x2="958" y2="198" stroke="#617083" stroke-width="2" marker-end="url(#arrow)"/><g transform="translate(974,158)"><rect width="130" height="88" rx="8" fill="#e4f6ec" stroke="#b8dfc8"/><text x="65" y="50" text-anchor="middle" font-size="17" font-weight="800" fill="#142033">Deploy</text></g>
+      <text x="590" y="292" text-anchor="middle" font-size="18" font-weight="800" fill="#142033">上級編では、知識を「読解 → 判断 → 証拠 → 説明」へ変換する</text>
+    </g>
+  </svg>
+</div>
+      </section>
+      <section class="section" id="concepts">
+        <h2>2. 深掘り概念</h2>
+        <div class="grid three">
+          <div class="term"><h3>Dependency Risk</h3><p>外部ライブラリやActionに由来するリスクです。更新、脆弱性、乗っ取りを見ます。</p></div>
+<div class="term"><h3>Container Hardening</h3><p>root回避、最小イメージ、Secret混入防止、不要ツール削減などです。</p></div>
+<div class="term"><h3>CI/CD Permission</h3><p>自動実行環境の権限です。Token、Secret、承認フローが重要です。</p></div>
+<div class="term"><h3>SBOM</h3><p>ソフトウェア部品表です。何が含まれるかを追跡する材料です。</p></div>
+<div class="term"><h3>Signing</h3><p>成果物が誰によって作られ、改ざんされていないかを確認する仕組みです。</p></div>
+<div class="term"><h3>Provenance</h3><p>成果物がどのソース、ビルド、手順から生まれたかの来歴です。</p></div>
+        </div>
+      </section>
+      <section class="section" id="reading">
+        <h2>3. 読解とノート化</h2>
+        <div class="grid two">
+          <div class="card prompt">
+            <h3>読み方テンプレート</h3>
+            <pre><code>テーマ: コンテナ・CI/CD・サプライチェーン防御
+1. この資料が扱うリスクは何か
+2. 守る資産は何か
+3. 前提条件は何か
+4. 実務で確認するログ・設定・証拠は何か
+5. 自分の過去経験に置き換えると何に当たるか
+6. AIの説明で裏取りが必要な点は何か</code></pre>
+          </div>
+          <div class="card prompt">
+            <h3>AIへの反証依頼</h3>
+            <pre><code>以下の私の理解について、
+誤解、抜け漏れ、危険な一般化、公式資料で確認すべき点を指摘してください。
+攻撃の実行手順ではなく、防御、設計、検知、報告の観点でお願いします。
+
+私の理解:
+（ここに学習メモを貼る）</code></pre>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="lab">
+        <h2>4. 上級演習</h2>
+        <div class="callout warn">
+          <h3>模擬実務課題</h3>
+          <p>架空のGitHub Actions workflowを読み、外部Action、Secret、Token権限、デプロイ条件、承認ゲートをレビューします。</p>
+        </div>
+        <p>成果物は、構成図、判断メモ、証拠リスト、AIへの質問、採用しなかったAI提案、最終説明の6点で残します。実務がなくても、この6点を積み上げることで判断経験に近い学習ログを作れます。</p>
+      </section>
+      <section class="section" id="quiz">
+        <h2>5. 章末ミニテスト</h2>
+        <form class="grid" data-answers='{&quot;q1&quot;:&quot;a&quot;,&quot;q2&quot;:&quot;a&quot;,&quot;q3&quot;:&quot;a&quot;}' data-explanations='{&quot;q1&quot;:&quot;SBOMはソフトウェア部品表です。&quot;,&quot;q2&quot;:&quot;Secretはログや不要な外部経路に出さないことが重要です。&quot;,&quot;q3&quot;:&quot;最小化、権限低減、Secret混入防止が重要です。&quot;}'>
+    <div class="quiz-card">
+      <h3>Q1. SBOMの意味として近いものはどれですか。</h3>
+      <div class="quiz-options">
+        <label><input type="radio" name="q1" value="a"> ソフトウェアに含まれる部品表</label>
+<label><input type="radio" name="q1" value="b"> DNSの高速化設定</label>
+<label><input type="radio" name="q1" value="c"> 画像ファイル形式</label>
+      </div>
+    </div>
+<div class="quiz-card">
+      <h3>Q2. CI/CDでSecretを扱う際の注意はどれですか。</h3>
+      <div class="quiz-options">
+        <label><input type="radio" name="q2" value="a"> ログ出力や外部Actionへの露出を避ける</label>
+<label><input type="radio" name="q2" value="b"> 誰でも見える場所に置く</label>
+<label><input type="radio" name="q2" value="c"> レビュー不要にする</label>
+      </div>
+    </div>
+<div class="quiz-card">
+      <h3>Q3. コンテナ防御の例はどれですか。</h3>
+      <div class="quiz-options">
+        <label><input type="radio" name="q3" value="a"> root実行を避け、最小イメージを使う</label>
+<label><input type="radio" name="q3" value="b"> 全ツールを詰め込む</label>
+<label><input type="radio" name="q3" value="c"> Secretをイメージに焼く</label>
+      </div>
+    </div>
+    <div>
+      <button class="primary" type="button" data-grade-quiz>採点する</button>
+      <div class="quiz-result" data-quiz-result aria-live="polite">まだ採点していません。</div>
+    </div>
+  </form>
+      </section>
+      <section class="section" id="explain">
+        <h2>6. 説明課題</h2>
+        <p>コンテナ・CI/CD・サプライチェーン防御について、初心者向け、エンジニア向け、経営者向けの3種類で説明を書き分けてください。</p>
+        <textarea class="review-box" aria-label="上級説明課題の回答欄"></textarea>
+      </section>
+      <p class="footer">上級別冊は、深い知識を実務判断へ変換するための教材です。</p>
+    </div>
+  </main>
+  <script src="ai-cloud-security-course.js"></script>
+</body>
+</html>

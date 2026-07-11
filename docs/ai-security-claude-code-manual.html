@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claude Code AIセキュリティ管理 手順書</title>
+  <link rel="stylesheet" href="ai-security-docs.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand"><span class="brand-mark">AI</span><span>Claude Code セキュリティ管理</span></div>
+        <nav class="nav" aria-label="主要ナビゲーション">
+          <a href="#steps">手順</a>
+          <a href="#permissions">権限設定</a>
+          <a href="#checklist">チェックリスト</a>
+          <a href="ai-security-claude-code-guide.html">詳細解説書</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-inner">
+          <div>
+            <h1>Claude Codeを職場で<br>安全に使い始める<br>ための手順書</h1>
+            <p>AIにコード作成を任せる前に、<br>情報漏えい、権限過多、<br>危険な自動実行、レビュー不足を<br>防ぐための実務フローです。</p>
+            <div class="hero-actions">
+              <a class="button primary" href="#steps">導入手順を見る</a>
+              <a class="button" href="ai-security-claude-code-guide.html">用語と詳しい解説へ</a>
+            </div>
+          </div>
+          <div class="hero-panel" aria-label="安全原則">
+            <div class="threat-card">
+              <div class="threat-row"><strong>見せる</strong><span>AIに見せてよい情報を先に決める</span></div>
+              <div class="threat-row"><strong>許可する</strong><span>Claude Codeの操作権限を最小化する</span></div>
+              <div class="threat-row"><strong>止める</strong><span>危険コマンドと本番操作を人間承認にする</span></div>
+              <div class="threat-row"><strong>残す</strong><span>差分、実行、レビュー、判断の証拠を残す</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="container">
+        <section class="section" id="overview">
+          <h2>全体像</h2>
+          <p class="lead">Claude Codeは「会話するAI」ではなく、権限を与えるとファイルを読み、編集し、コマンドを実行できる作業者として扱います。導入は、範囲決定、作業場分離、権限設定、日々の承認、レビュー、監査の順で進めます。</p>
+          <div class="flow" aria-label="導入フロー図">
+            <div class="flow-node"><span>1</span><strong>範囲を決める</strong><br>目的、禁止用途、責任者を固定</div>
+            <div class="flow-node"><span>2</span><strong>情報を分ける</strong><br>公開、社内、機密、禁止に分類</div>
+            <div class="flow-node"><span>3</span><strong>権限を絞る</strong><br>Allow / Ask / Denyを設定</div>
+            <div class="flow-node"><span>4</span><strong>人間が止める</strong><br>危険操作、本番、pushを承認制に</div>
+            <div class="flow-node"><span>5</span><strong>証拠を残す</strong><br>差分、テスト、レビューを記録</div>
+          </div>
+        </section>
+
+        <section class="section" id="grill">
+          <h2>grill-me式の確認</h2>
+          <div class="grid two">
+            <div class="callout">
+              <h3>許可前に必ず聞くこと</h3>
+              <ul>
+                <li>これはAIに見せる必要が本当にあるか。</li>
+                <li>その権限は今回の作業に必要か。</li>
+                <li>失敗したとき何が壊れるか。</li>
+                <li>人間はどこで止められるか。</li>
+                <li>証拠はどこに残るか。</li>
+              </ul>
+            </div>
+            <div class="callout warning">
+              <h3>危険な進め方</h3>
+              <p>「便利そうだから全部見せる」「毎回確認が面倒だから自動承認する」「テストが通ったからAIにpushさせる」は避けます。AIの失敗は、広すぎる権限と人間レビュー不足から起きます。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="steps">
+          <h2>導入手順</h2>
+          <div class="step-list">
+            <article class="step">
+              <div class="step-number">1</div>
+              <div>
+                <h3>利用目的を1文で固定する</h3>
+                <p>例: Claude Codeは、社内開発リポジトリにおける調査、設計案作成、テスト作成、実装補助、レビュー補助に使う。本番操作、秘密情報の取得、承認なしのデプロイには使わない。</p>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-number">2</div>
+              <div>
+                <h3>扱ってよいデータを分類する</h3>
+                <table>
+                  <thead><tr><th>区分</th><th>例</th><th>Claude Code利用</th></tr></thead>
+                  <tbody>
+                    <tr><td>公開情報</td><td>OSSコード、公開README</td><td>原則可</td></tr>
+                    <tr><td>社内一般</td><td>非公開設計メモ、一般的な業務コード</td><td>管理者方針に従い可</td></tr>
+                    <tr><td>機密</td><td>顧客データ、セキュリティ設計、脆弱性情報</td><td>必要最小限、承認制</td></tr>
+                    <tr><td>禁止</td><td>APIキー、パスワード、秘密鍵、本番DBダンプ</td><td>原則投入禁止</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-number">3</div>
+              <div>
+                <h3>職場管理のアカウントで使う</h3>
+                <p>個人契約ではなく、Claude for Teams / Enterprise、Claude Console、Amazon Bedrock、Google Vertex AI、Microsoft Foundryなど、組織が管理できる認証経路を選びます。</p>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-number">4</div>
+              <div>
+                <h3>専用の作業ディレクトリから起動する</h3>
+                <pre><code>mkdir -p ~/work/ai-dev
+cd ~/work/ai-dev/your-project
+claude</code></pre>
+                <p>ホームディレクトリや上位フォルダから起動しないでください。AIに見せる必要のないファイルまで作業範囲に入る可能性があります。</p>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-number">5</div>
+              <div>
+                <h3>リポジトリ衛生チェックを行う</h3>
+                <pre><code>git status --short
+git ls-files | rg '(\.env|id_rsa|id_ed25519|\.pem|\.p12|\.key|dump|backup|customer|顧客|個人情報)'</code></pre>
+                <p>秘密情報が見つかった場合は削除だけで終わらせず、キー失効、履歴確認、再発行も検討します。</p>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-number">6</div>
+              <div>
+                <h3>権限モードを保守的に始める</h3>
+                <p>初回調査は <code>plan</code>、通常作業は <code>default</code> を基本にします。<code>bypassPermissions</code> はコンテナやVMなど隔離環境に限定します。</p>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-number">7</div>
+              <div>
+                <h3>日々の作業をチェックポイントで止める</h3>
+                <p>調査結果、実装計画、最小変更、テスト結果、セキュリティレビュー、PRまたは社内レビューの単位で止め、人間が差分とリスクを確認します。</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="permissions">
+          <h2>権限設定の要点</h2>
+          <div class="grid two">
+            <div class="card">
+              <h3>Allow / Ask / Deny</h3>
+              <table>
+                <thead><tr><th>ルール</th><th>使いどころ</th></tr></thead>
+                <tbody>
+                  <tr><td>Allow</td><td>毎回許可してよい安全な操作</td></tr>
+                  <tr><td>Ask</td><td>人間の確認を必ず挟む操作</td></tr>
+                  <tr><td>Deny</td><td>実行させない操作</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card">
+              <h3>危険度マップ</h3>
+              <div class="risk-map">
+                <div class="risk-column green"><h3>低</h3><ul><li>git status</li><li>git diff</li><li>テスト実行</li></ul></div>
+                <div class="risk-column yellow"><h3>確認</h3><ul><li>npm install</li><li>docker</li><li>git commit</li></ul></div>
+                <div class="risk-column red"><h3>原則禁止</h3><ul><li>curl | sh</li><li>git push</li><li>本番CLI</li></ul></div>
+              </div>
+            </div>
+          </div>
+          <h3>設定例</h3>
+          <pre><code>{
+  "permissions": {
+    "allow": [
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(npm test*)",
+      "Bash(pytest*)"
+    ],
+    "ask": [
+      "Bash(npm install*)",
+      "Bash(pip install*)",
+      "Bash(docker*)",
+      "Bash(git commit*)",
+      "Bash(git push*)"
+    ],
+    "deny": [
+      "Bash(rm -rf /*)",
+      "Bash(rm -rf ~*)",
+      "Bash(curl * | sh*)",
+      "Bash(wget * | sh*)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(**/.env)"
+    ]
+  }
+}</code></pre>
+        </section>
+
+        <section class="section" id="daily">
+          <h2>日々の作業開始テンプレート</h2>
+          <pre><code>このリポジトリで作業します。
+最初はplanモード相当で、コード変更はしないでください。
+目的は○○です。
+次を確認してください。
+1. 関連ファイル
+2. 変更が必要な範囲
+3. セキュリティ上の注意点
+4. 実装前に人間が判断すべき点
+
+秘密情報、.env、認証情報、個人情報ファイルは読まないでください。
+危険なコマンド、依存関係追加、外部通信、git pushは必ず事前確認してください。</code></pre>
+        </section>
+
+        <section class="section" id="review">
+          <h2>PR前レビュー</h2>
+          <div class="grid two">
+            <div class="card">
+              <h3>実行する確認</h3>
+              <pre><code>git diff --check
+git status --short
+git diff --stat
+git diff</code></pre>
+              <pre><code>npm test
+npm run lint
+pytest
+ruff check .
+bandit -r .
+semgrep --config auto .</code></pre>
+            </div>
+            <div class="card">
+              <h3>Claude Codeに頼むレビュー文</h3>
+              <pre><code>現在の差分をセキュリティレビューしてください。
+特に、入力検証、認可、秘密情報、ログ、依存関係、CI/CD、外部通信、削除操作を確認してください。
+問題がない場合も、残るリスクと人間が見るべき点を列挙してください。</code></pre>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="checklist">
+          <h2>最小導入チェックリスト</h2>
+          <div class="grid three">
+            <div class="card">
+              <h3>導入前</h3>
+              <ul class="checklist">
+                <li><span class="box"></span><span>利用目的を1文で定義した</span></li>
+                <li><span class="box"></span><span>扱ってよいデータ、禁止データを分類した</span></li>
+                <li><span class="box"></span><span>職場管理アカウントで利用する方針にした</span></li>
+                <li><span class="box"></span><span>作業リポジトリから秘密情報を除外した</span></li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>設定</h3>
+              <ul class="checklist">
+                <li><span class="box"></span><span>初期モードを <code>default</code> または <code>plan</code> にした</span></li>
+                <li><span class="box"></span><span><code>/permissions</code> でAllow/Ask/Denyを設定した</span></li>
+                <li><span class="box"></span><span>MCPサーバーの許可基準を決めた</span></li>
+                <li><span class="box"></span><span>security-guidanceプラグインの利用可否を決めた</span></li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>運用</h3>
+              <ul class="checklist">
+                <li><span class="box"></span><span>危険コマンドは必ず人間が確認する</span></li>
+                <li><span class="box"></span><span>PR前に差分、テスト、セキュリティ確認を行う</span></li>
+                <li><span class="box"></span><span>本番操作、デプロイ、Secret参照は原則禁止にした</span></li>
+                <li><span class="box"></span><span>監査ログまたは作業記録を残す</span></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="training">
+          <h2>30分トレーニング</h2>
+          <table>
+            <thead><tr><th>時間</th><th>内容</th></tr></thead>
+            <tbody>
+              <tr><td>0-5分</td><td>Claude Codeは何ができるか、何が危険か</td></tr>
+              <tr><td>5-10分</td><td>データ分類と禁止情報</td></tr>
+              <tr><td>10-15分</td><td>権限、<code>/permissions</code>、許可判断</td></tr>
+              <tr><td>15-20分</td><td>MCP、プラグイン、外部ツール</td></tr>
+              <tr><td>20-25分</td><td>AI生成コードのレビュー</td></tr>
+              <tr><td>25-30分</td><td>ケース演習</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <p>参考: Anthropic Claude Code Docs、NIST AI RMF、OWASP Top 10 for LLM Applications、CISA Secure by Design。詳細な用語と注意点は <a href="ai-security-claude-code-guide.html">解説書</a> を参照してください。</p>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第12章 模擬案件とポートフォリオ</title>
+  <link rel="stylesheet" href="ai-cloud-security-course.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-mark">12</span><span>模擬案件とポートフォリオ</span></div>
+      <nav aria-label="章ナビゲーション">
+        <a href="ai-cloud-security-learning-plan.html">トップ</a>
+        <a href="#terms">用語</a>
+        <a href="#scenario">演習</a>
+        <a href="#quiz">ミニテスト</a>
+        <a href="ai-cloud-security-chapter-11-reporting-audit.html">前へ</a>
+        
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <h1>第12章 模擬案件とポートフォリオ</h1>
+          <p class="lead">実務経験不足を補うため、模擬案件で判断経験を積み、学習ログ、診断レポート、チェックリストをポートフォリオにします。</p>
+          <a class="button primary" href="#quiz">章末ミニテストへ</a>
+        </div>
+        <aside class="hero-panel">
+          <h3>この章の到達目標</h3>
+          <ul><li>模擬案件で実務判断を練習する</li><li>自分の経験を棚卸しできる</li><li>成果物を公開・販売候補に整える</li><li>次の学習課題を見つける</li></ul>
+        </aside>
+      </div>
+    </section>
+
+    <div class="container">
+      <section class="section" id="overview">
+        <h2>1. この章で身につける視点</h2>
+        <p>実務経験不足を補うため、模擬案件で判断経験を積み、学習ログ、診断レポート、チェックリストをポートフォリオにします。 学習では、まず用語を押さえ、次に構成を読み、最後にセキュリティ、コスト、AI活用、報告の順へ進めます。</p>
+        <div class="callout">
+          <h3>学習の約束</h3>
+          <p>AIの回答は便利ですが、最終判断は人間が行います。公式資料、設定画面、ログ、コマンド結果で裏取りする習慣をこの章でも使います。</p>
+        </div>
+        <div class="diagram" aria-label="模擬案件とポートフォリオの学習フロー図">
+  <svg viewBox="0 0 1180 300" role="img" aria-labelledby="diagram-title">
+    <title id="diagram-title">模擬案件とポートフォリオの学習フロー</title>
+    <rect width="1180" height="300" fill="#fbfdff"/>
+    <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#617083"/></marker></defs>
+    <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+      <g transform="translate(42,92)"><rect width="142" height="86" rx="8" fill="#e4f3f5" stroke="#b7dce2"/><text x="71" y="38" text-anchor="middle" font-size="18" font-weight="800" fill="#142033">用語</text><text x="71" y="62" text-anchor="middle" font-size="13" fill="#617083">理解を深める</text></g><line x1="192" y1="135" x2="220" y2="135" stroke="#617083" stroke-width="2" marker-end="url(#arrow)"/><g transform="translate(232,92)"><rect width="142" height="86" rx="8" fill="#eef4f8" stroke="#d8e0ea"/><text x="71" y="38" text-anchor="middle" font-size="18" font-weight="800" fill="#142033">構成</text><text x="71" y="62" text-anchor="middle" font-size="13" fill="#617083">理解を深める</text></g><line x1="382" y1="135" x2="410" y2="135" stroke="#617083" stroke-width="2" marker-end="url(#arrow)"/><g transform="translate(422,92)"><rect width="142" height="86" rx="8" fill="#fde7e4" stroke="#edb4ae"/><text x="71" y="38" text-anchor="middle" font-size="18" font-weight="800" fill="#142033">危険</text><text x="71" y="62" text-anchor="middle" font-size="13" fill="#617083">理解を深める</text></g><line x1="572" y1="135" x2="600" y2="135" stroke="#617083" stroke-width="2" marker-end="url(#arrow)"/><g transform="translate(612,92)"><rect width="142" height="86" rx="8" fill="#fff1d8" stroke="#e6ca94"/><text x="71" y="38" text-anchor="middle" font-size="18" font-weight="800" fill="#142033">コスト</text><text x="71" y="62" text-anchor="middle" font-size="13" fill="#617083">理解を深める</text></g><line x1="762" y1="135" x2="790" y2="135" stroke="#617083" stroke-width="2" marker-end="url(#arrow)"/><g transform="translate(802,92)"><rect width="142" height="86" rx="8" fill="#eee8f7" stroke="#cfbfeb"/><text x="71" y="38" text-anchor="middle" font-size="18" font-weight="800" fill="#142033">AI確認</text><text x="71" y="62" text-anchor="middle" font-size="13" fill="#617083">理解を深める</text></g><line x1="952" y1="135" x2="980" y2="135" stroke="#617083" stroke-width="2" marker-end="url(#arrow)"/><g transform="translate(992,92)"><rect width="142" height="86" rx="8" fill="#e4f6ec" stroke="#b8dfc8"/><text x="71" y="38" text-anchor="middle" font-size="18" font-weight="800" fill="#142033">報告</text><text x="71" y="62" text-anchor="middle" font-size="13" fill="#617083">理解を深める</text></g>
+      <text x="590" y="238" text-anchor="middle" font-size="18" font-weight="800" fill="#142033">各章で、知識を読んで終わらせず、判断と説明に変換する</text>
+    </g>
+  </svg>
+</div>
+      </section>
+
+      <section class="section" id="terms">
+        <h2>2. 重要用語</h2>
+        <div class="grid three">
+          <div class="term"><h3>模擬案件</h3><p><strong>何か:</strong> 架空の顧客やシステムを題材にした練習です。</p><p><strong>注意:</strong> 許可問題なく判断経験を積めます。</p></div>
+<div class="term"><h3>ポートフォリオ</h3><p><strong>何か:</strong> 自分の理解と成果物を示す資料です。</p><p><strong>注意:</strong> 営業や相談時の信頼材料になります。</p></div>
+<div class="term"><h3>チェックリスト</h3><p><strong>何か:</strong> 確認項目を漏らさないための道具です。</p><p><strong>注意:</strong> 属人的な見落としを減らします。</p></div>
+<div class="term"><h3>学習ログ</h3><p><strong>何か:</strong> 調べたこと、間違えたこと、修正した理解の記録です。</p><p><strong>注意:</strong> 経験不足を補う証拠になります。</p></div>
+<div class="term"><h3>テンプレート</h3><p><strong>何か:</strong> 繰り返し使う報告書や依頼文の型です。</p><p><strong>注意:</strong> 仕事化するときの納品品質を安定させます。</p></div>
+<div class="term"><h3>レビュー履歴</h3><p><strong>何か:</strong> AIや自分の判断を検証した記録です。</p><p><strong>注意:</strong> 考え方の成長を示します。</p></div>
+        </div>
+      </section>
+
+      <section class="section" id="scenario">
+        <h2>3. 実務を想定した見方</h2>
+        <p>架空の小規模事業者サイトに対し、Cloudflare導入、AWS/GCP設定レビュー、コスト削減レポートを作ります。</p>
+        <table>
+          <thead><tr><th>対象</th><th>確認すること</th><th>セキュリティ影響</th><th>コスト・運用影響</th></tr></thead>
+          <tbody><tr><td>GAS/LINEBOT棚卸し</td><td>権限、Secret、ログを見直す</td><td>過去経験を実務視点に変える</td><td>無料枠やAPI制限を理解</td></tr>
+<tr><td>模擬診断</td><td>スコープを決めてレビュー</td><td>安全に練習できる</td><td>提案価値を可視化</td></tr>
+<tr><td>公開資料</td><td>匿名化して成果物化</td><td>秘密情報を出さない</td><td>営業資料として再利用</td></tr></tbody>
+        </table>
+      </section>
+
+      <section class="section" id="ai">
+        <h2>4. AIと一緒に学ぶ</h2>
+        <div class="grid two">
+          <div class="card prompt">
+            <h3>調査プロンプト</h3>
+            <pre><code>私はAI支援型クラウド・セキュリティを学習中です。
+テーマ「模擬案件とポートフォリオ」について、
+1. 重要用語
+2. 実務で見る設定
+3. セキュリティ上の危険
+4. コストや運用への影響
+5. 公式資料で確認すべきキーワード
+に分けて説明してください。</code></pre>
+          </div>
+          <div class="card prompt">
+            <h3>レビュー依頼プロンプト</h3>
+            <pre><code>次の設定や状況をレビューしてください。
+危険な点、コストが増える点、追加で確認すべきログ、
+初心者が誤解しやすい点、修正案を分けてください。
+
+対象:
+（ここに設定、ログ、構成メモを貼る）</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="exercise">
+        <h2>5. 演習</h2>
+        <div class="callout warn">
+          <h3>実務経験を補う課題</h3>
+          <p>模擬案件を1つ選び、現状、リスク、コスト課題、AIに依頼するレビュー、最終レポート目次を作ります。</p>
+        </div>
+        <p>演習後は「自分の判断」「AIからの助言」「公式資料で確認したこと」「まだ曖昧なこと」を4行で記録します。この記録が、経験不足を補う学習ログになります。</p>
+      </section>
+
+      <section class="section" id="quiz">
+        <h2>6. 章末ミニテスト</h2>
+        <p>採点後、間違えた問題は解説を読み、説明課題で自分の言葉に変換します。</p>
+        <form class="grid" data-answers='{&quot;q1&quot;:&quot;a&quot;,&quot;q2&quot;:&quot;a&quot;,&quot;q3&quot;:&quot;a&quot;}' data-explanations='{&quot;q1&quot;:&quot;模擬案件は安全に判断経験を積めます。&quot;,&quot;q2&quot;:&quot;公開可能な成果物を入れます。秘密情報は入れません。&quot;,&quot;q3&quot;:&quot;AIには見落とし確認や説明改善をさせます。&quot;}'>
+    <div class="quiz-card">
+      <h3>Q1. 実務経験不足を補う練習としてよいものはどれですか。</h3>
+      <div class="quiz-options">
+        <label><input type="radio" name="q1" value="a"> 模擬案件で判断とレポート作成を行う</label>
+<label><input type="radio" name="q1" value="b"> 危険な実サイトを無許可で試す</label>
+<label><input type="radio" name="q1" value="c"> 用語だけ暗記して終える</label>
+      </div>
+    </div>
+<div class="quiz-card">
+      <h3>Q2. ポートフォリオに入れるとよいものはどれですか。</h3>
+      <div class="quiz-options">
+        <label><input type="radio" name="q2" value="a"> 診断レポート例、チェックリスト、学習ログ</label>
+<label><input type="radio" name="q2" value="b"> 秘密鍵</label>
+<label><input type="radio" name="q2" value="c"> 顧客情報</label>
+      </div>
+    </div>
+<div class="quiz-card">
+      <h3>Q3. AIを使った振り返りで重要なことはどれですか。</h3>
+      <div class="quiz-options">
+        <label><input type="radio" name="q3" value="a"> 自分の判断の根拠と見落としを確認する</label>
+<label><input type="radio" name="q3" value="b"> AIの回答をすべて成果物にする</label>
+<label><input type="radio" name="q3" value="c"> 間違いを記録しない</label>
+      </div>
+    </div>
+    <div>
+      <button class="primary" type="button" data-grade-quiz>採点する</button>
+      <div class="quiz-result" data-quiz-result aria-live="polite">まだ採点していません。</div>
+    </div>
+  </form>
+      </section>
+
+      <section class="section" id="explain">
+        <h2>7. 説明課題</h2>
+        <p>「模擬案件とポートフォリオ」で学んだ内容を、初心者向けに200字程度で説明してください。次にAIへ添削を依頼し、危険、コスト、確認方法が入っているかを見直します。</p>
+        <textarea class="review-box" aria-label="説明課題の回答欄"></textarea>
+        <div class="callout">
+          <h3>AI添削用プロンプト</h3>
+          <pre><code>以下は私の説明文です。
+1. 技術的に間違っている点
+2. 初心者に伝わりにくい点
+3. セキュリティ観点の不足
+4. コスト・運用観点の不足
+5. よりよい説明例
+に分けて添削してください。
+
+説明文:
+（ここに自分の文章を貼る）</code></pre>
+        </div>
+      </section>
+
+      <p class="footer">トップページの目次から全章へ戻れます。</p>
+    </div>
+  </main>
+  <script src="ai-cloud-security-course.js"></script>
+</body>
+</html>

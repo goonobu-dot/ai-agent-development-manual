@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIエージェント共通運用マニュアル</title>
+  <link rel="stylesheet" href="ai-security-docs.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand"><span class="brand-mark">AI</span><span>AIエージェント共通運用</span></div>
+        <nav class="nav" aria-label="主要ナビゲーション">
+          <a href="index.html">目次</a>
+          <a href="#tools">対応ツール</a>
+          <a href="#routine">基本手順</a>
+          <a href="#permissions">権限</a>
+          <a href="#review">レビュー</a>
+          <a href="#templates">依頼文</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-inner">
+          <div>
+            <h1>Claude Code・Codex・Cursorで使える<br>AIエージェント共通運用</h1>
+            <p>ツール名が変わっても、守るべき原則は変わりません。AIに作業させる前に範囲を決め、Gitで戻れる状態を作り、差分・テスト・権限・秘密情報を人間が確認します。</p>
+            <div class="hero-actions">
+              <a class="button primary" href="#routine">基本手順を見る</a>
+              <a class="button" href="#templates">依頼文を見る</a>
+            </div>
+          </div>
+          <div class="hero-panel">
+            <h2 style="margin-top:0">本章の読み方</h2>
+            <p>この章は特定ツールの操作説明ではなく、AI開発エージェントを使うときの共通ルールです。Claude Code、Codex、Cursor、その他のAI IDEやCLI型エージェントにも応用できます。</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="container">
+        <section class="section" id="tools">
+          <h2>対象となるAI開発エージェント</h2>
+          <p class="lead">代表的なツールは操作画面や設定名が異なりますが、いずれも「コードを読み、変更し、開発作業を支援する存在」として扱います。</p>
+          <div class="grid three">
+            <article class="card">
+              <h3>Claude Code</h3>
+              <p>コードベースを読み、ファイル編集やコマンド実行を行うエージェント型開発ツールです。権限モード、許可・確認・拒否の設計、人間承認点が重要になります。</p>
+            </article>
+            <article class="card">
+              <h3>Codex</h3>
+              <p>ローカルのリポジトリに対して調査、編集、コマンド実行、レビューを行う開発エージェントです。作業ディレクトリ、サンドボックス、承認、Git差分確認を意識します。</p>
+            </article>
+            <article class="card">
+              <h3>Cursor</h3>
+              <p>エディタ内でAIエージェントと開発する環境です。プロジェクトルール、コンテキスト、プライバシー設定、変更レビュー、テストの確認が重要です。</p>
+            </article>
+          </div>
+          <div class="callout">
+            <h3>道具ではなく、作業者として見る</h3>
+            <p>AIエージェントは検索欄ではありません。ファイルを読み、変更し、コマンドを提案・実行できる作業者です。したがって、人間の新人に任せるときと同じように、作業範囲、禁止事項、確認方法、報告形式を先に決めます。</p>
+          </div>
+        </section>
+
+        <section class="section" id="routine">
+          <h2>AIエージェント開発の基本手順</h2>
+          <div class="step-list">
+            <article class="step">
+              <div class="step-number">1</div>
+              <div>
+                <h3>作業目的を1文にする</h3>
+                <p>「問い合わせフォームを追加する」「ログイン後だけ見える管理画面を作る」のように、目的を短く固定します。目的が曖昧なまま始めると、AIは関係の薄い改善を混ぜやすくなります。</p>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-number">2</div>
+              <div>
+                <h3>Gitで安全地点を作る</h3>
+                <p>作業前に <code>git status</code> を見て、必要ならcommitします。AI作業は専用ブランチまたはworktreeで行い、失敗したら戻れる状態にします。</p>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-number">3</div>
+              <div>
+                <h3>AIに触ってよい範囲を渡す</h3>
+                <p>対象ファイル、禁止ファイル、実行してよいコマンド、実行してはいけない操作を明示します。<code>.env</code>、秘密鍵、本番DB、削除コマンド、デプロイ操作は原則として人間確認にします。</p>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-number">4</div>
+              <div>
+                <h3>まず計画を出させる</h3>
+                <p>いきなり実装させず、変更予定、影響範囲、テスト方法を説明させます。説明できない変更は、実装前に小さく分けます。</p>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-number">5</div>
+              <div>
+                <h3>実装後は差分で見る</h3>
+                <p>完成ファイル全体ではなく、<code>git diff</code> やPull Requestで変更点を見ます。目的外の変更、削除、外部送信、権限変更、依存関係追加を重点確認します。</p>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-number">6</div>
+              <div>
+                <h3>テストと手動確認を記録する</h3>
+                <p>「動きました」ではなく、どのコマンドを実行し、どの画面で何を確認し、どのケースが未確認かを書きます。未確認のまま公開しないことが大切です。</p>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-number">7</div>
+              <div>
+                <h3>公開前に戻し方を決める</h3>
+                <p>本番へ出す前に、戻すcommit、ロールバック手順、バックアップ、連絡先を確認します。AIが作ったものでも、公開責任は人間にあります。</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="permissions">
+          <h2>権限設計の考え方</h2>
+          <p class="lead">AIエージェントの安全性は、モデルの賢さだけでは決まりません。何を読めるか、何を編集できるか、何を実行できるかで決まります。</p>
+          <table>
+            <thead><tr><th>操作</th><th>推奨</th><th>理由</th></tr></thead>
+            <tbody>
+              <tr><td>ファイル閲覧</td><td>必要な範囲だけ許可</td><td>秘密情報や顧客情報を余計に渡さないため</td></tr>
+              <tr><td>ファイル編集</td><td>作業ブランチ内で許可</td><td>mainや本番相当の状態を直接壊さないため</td></tr>
+              <tr><td>テスト実行</td><td>原則許可</td><td>AIの作業結果を証拠で確認するため</td></tr>
+              <tr><td>依存関係追加</td><td>人間確認</td><td>脆弱性、ライセンス、保守停止のリスクがあるため</td></tr>
+              <tr><td>削除・破壊的操作</td><td>原則禁止または都度確認</td><td>戻せない変更になりやすいため</td></tr>
+              <tr><td>デプロイ・本番操作</td><td>人間承認必須</td><td>ユーザー、売上、信用に直接影響するため</td></tr>
+              <tr><td>外部ツール連携</td><td>最小権限</td><td>GitHub、Slack、Driveなどには社内情報が集まりやすいため</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="section" id="review">
+          <h2>レビューで必ず見る7項目</h2>
+          <div class="grid two">
+            <div class="card"><h3>1. 目的外の変更</h3><p>依頼していないリファクタ、文言変更、設定変更が混ざっていないかを確認します。</p></div>
+            <div class="card"><h3>2. 秘密情報</h3><p>APIキー、トークン、パスワード、<code>.env</code>、秘密鍵、内部URLが差分やログに出ていないか確認します。</p></div>
+            <div class="card"><h3>3. データの流れ</h3><p>入力、保存、表示、外部送信、削除のどこが変わったかを確認します。</p></div>
+            <div class="card"><h3>4. 認証と認可</h3><p>ログイン確認だけでなく、権限のない人がAPIやURLを直接開いた場合も止まるかを見ます。</p></div>
+            <div class="card"><h3>5. テスト</h3><p>正常系だけでなく、空入力、異常値、権限なし、外部API失敗を確認します。</p></div>
+            <div class="card"><h3>6. 依存関係</h3><p>新しいライブラリや外部Actionを入れた理由、保守状況、バージョン固定を確認します。</p></div>
+            <div class="card"><h3>7. 戻し方</h3><p>失敗したときに、どのcommitへ戻すか、DBや設定はどう戻すかを確認します。</p></div>
+          </div>
+        </section>
+
+        <section class="section" id="templates">
+          <h2>共通で使える依頼文</h2>
+          <div class="grid two">
+            <article class="card">
+              <h3>作業前</h3>
+              <pre><code>これからAIエージェントに作業を依頼します。
+実装前に、次を承認者向けに整理してください。
+
+1. 作業目的
+2. 変更予定ファイル
+3. 触ってはいけないファイル
+4. データ保存・外部送信・削除の有無
+5. 認証・権限への影響
+6. 実行予定コマンド
+7. テスト方法
+8. 失敗時の戻し方</code></pre>
+            </article>
+            <article class="card">
+              <h3>作業後</h3>
+              <pre><code>今回の差分を公開前レビューしてください。
+特に、目的外の変更、秘密情報、個人情報、権限、外部送信、
+依存関係、テスト不足、戻し方の不足を指摘してください。
+
+最後に、承認・保留・差し戻し・専門家確認のどれにすべきか、
+理由つきで提案してください。</code></pre>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="sources">
+          <h2>公式情報</h2>
+          <ul>
+            <li><a href="https://code.claude.com/docs/en/overview">Claude Code Docs: Overview</a></li>
+            <li><a href="https://code.claude.com/docs/en/permissions">Claude Code Docs: Permissions</a></li>
+            <li><a href="https://developers.openai.com/codex/cli">OpenAI Developers: Codex CLI</a></li>
+            <li><a href="https://developers.openai.com/codex/config-reference">OpenAI Developers: Codex Configuration</a></li>
+            <li><a href="https://cursor.com/security">Cursor Security</a></li>
+            <li><a href="https://cursor.com/data-use">Cursor Data Use</a></li>
+          </ul>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

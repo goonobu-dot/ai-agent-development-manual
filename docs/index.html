@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIエージェント開発マニュアル 目次</title>
+  <link rel="stylesheet" href="ai-security-docs.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand"><span class="brand-mark">AI</span><span>AIエージェント開発マニュアル</span></div>
+        <nav class="nav" aria-label="主要ナビゲーション">
+          <a href="#audience">対象読者</a>
+          <a href="#start">読む順番</a>
+          <a href="#practice">実務で使う</a>
+          <a href="#deep">深掘り</a>
+          <a href="#all">全資料</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-inner">
+          <div>
+            <h1>AIエージェントで<br>システムを作る人のための<br>実務学習マニュアル</h1>
+            <p>Claude Code、Codex、CursorなどのAI開発エージェントを使い、<br>非エンジニアや初学者が安全にシステム作りへ参加するための教材です。</p>
+            <div class="hero-actions">
+              <a class="button primary" href="#route">おすすめ順で読む</a>
+              <a class="button" href="ai-agent-common-operations.html">共通運用を見る</a>
+              <a class="button" href="#all">全資料一覧へ</a>
+            </div>
+          </div>
+          <div class="hero-panel">
+            <h2 style="margin-top:0">この本で身につける力</h2>
+            <p>AIに作らせる力だけでなく、目的を決め、差分を読み、危険な変更を止め、テストと公開判断を確認する力を育てます。</p>
+            <p class="muted">コードを完全に書けない人でも、AIやプログラマーと会話し、開発の意思決定に参加できる状態を目指します。</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="container">
+        <section class="section" id="audience">
+          <h2>この教材の対象読者</h2>
+          <div class="grid three">
+            <article class="card">
+              <h3>非エンジニア</h3>
+              <p>業務改善、社内ツール、Webサービスの試作をAIで進めたい人。細かな文法より、目的、データ、権限、公開判断を学びます。</p>
+            </article>
+            <article class="card">
+              <h3>AI開発の初学者</h3>
+              <p>Claude Code、Codex、Cursorなどを使い始めた人。AIに任せる範囲と、人間が見るべき範囲を分けて学びます。</p>
+            </article>
+            <article class="card">
+              <h3>社内教育担当者</h3>
+              <p>AI開発のルール、レビュー、Git/GitHub、セキュリティ教育を整えたい人。研修資料として使える構成にしています。</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="route">
+          <h2>おすすめ学習順</h2>
+          <div class="flow" aria-label="おすすめ学習順">
+            <div class="flow-node"><span>1</span><strong>最低限知識</strong><br>非エンジニアの土台</div>
+            <div class="flow-node"><span>2</span><strong>共通運用</strong><br>AIエージェントの使い方</div>
+            <div class="flow-node"><span>3</span><strong>Git</strong><br>戻れる運用を覚える</div>
+            <div class="flow-node"><span>4</span><strong>承認判断</strong><br>差分と危険サインを見る</div>
+            <div class="flow-node"><span>5</span><strong>追加学習</strong><br>要件・テスト・運用を補う</div>
+            <div class="flow-node"><span>6</span><strong>セキュリティ</strong><br>職場導入とクラウドへ広げる</div>
+          </div>
+        </section>
+
+        <section class="section" id="start">
+          <h2>最初に読む</h2>
+          <div class="grid two">
+            <article class="card">
+              <h3>非エンジニアのためのAI開発 最低限知識</h3>
+              <p>目的、入力、保存、送信、削除、権限、テスト、戻し方など、AIでシステムを作る前に知っておくべき土台です。</p>
+              <p><strong>読む目的:</strong> コードが読めなくても、開発の危険ポイントと確認質問を持つ。</p>
+              <a class="button primary" href="non-engineer-minimum-knowledge.html">開く</a>
+            </article>
+            <article class="card">
+              <h3>AIエージェント共通運用マニュアル</h3>
+              <p>Claude Code、Codex、Cursorなどで共通して使える、作業前準備、権限、差分レビュー、テスト確認の型です。</p>
+              <p><strong>読む目的:</strong> ツールが変わっても通用する安全なAI開発の手順を身につける。</p>
+              <a class="button primary" href="ai-agent-common-operations.html">開く</a>
+            </article>
+            <article class="card">
+              <h3>Git / GitHub 詳細マニュアル</h3>
+              <p>Gitで戻れる状態を作り、GitHubでPull Request、Issue、Actions、保護ルールを使うための資料です。</p>
+              <p><strong>読む目的:</strong> AIに触らせる前に戻れる状態を作り、GitHubでレビューと証跡を残す。</p>
+              <a class="button primary" href="git-github-manual.html">開く</a>
+            </article>
+            <article class="card">
+              <h3>AIエージェント初心者のためのコード承認判断マニュアル</h3>
+              <p>コードを完全に書けない人でも、差分、危険サイン、質問、承認判断ができるようにする資料です。</p>
+              <p><strong>読む目的:</strong> AIやプログラマーの変更を安全に判断する。</p>
+              <a class="button primary" href="ai-agent-beginner-approval-guide.html">開く</a>
+            </article>
+            <article class="card">
+              <h3>AIエージェント実務者のための追加学習ロードマップ</h3>
+              <p>要件定義、設計の見方、テスト、デバッグ、データ保護、リリース、監視など、明示依頼の外側にある実務知識をまとめた資料です。</p>
+              <p><strong>読む目的:</strong> AIに作らせるだけでなく、作る前・作った後・公開後を判断できるようにする。</p>
+              <a class="button primary" href="ai-agent-practical-learning-map.html">開く</a>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="practice">
+          <h2>実務で使う</h2>
+          <div class="grid two">
+            <article class="card">
+              <h3>Claude Code AIセキュリティ管理 手順書</h3>
+              <p>職場でClaude Codeを使う前に、データ分類、権限設定、MCP、レビュー、監査を順番に確認する手順書です。</p>
+              <p><strong>使う場面:</strong> 導入初日、社内ルール作成、作業前チェック。</p>
+              <a class="button primary" href="ai-security-claude-code-manual.html">開く</a>
+            </article>
+            <article class="card">
+              <h3>Claude Code AIセキュリティ管理 詳細解説書</h3>
+              <p>手順書の背景、用語、目的、注意点、ケース演習を詳しく説明した資料です。</p>
+              <p><strong>使う場面:</strong> 社内教育、読み合わせ、管理者説明。</p>
+              <a class="button primary" href="ai-security-claude-code-guide.html">開く</a>
+            </article>
+            <article class="card">
+              <h3>GitHub公開前チェックリスト</h3>
+              <p>教材やプロジェクトを外部公開する前に、README、ライセンス、リンク、秘密情報、GitHub Pages設定を確認する資料です。</p>
+              <p><strong>使う場面:</strong> GitHub公開、GitHub Pages公開、外部共有前の最終確認。</p>
+              <a class="button primary" href="publication-checklist.html">開く</a>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="deep">
+          <h2>深掘りする</h2>
+          <div class="grid two">
+            <article class="card">
+              <h3>AI支援型クラウド・セキュリティエンジニア学習計画書</h3>
+              <p>AIを使いながらクラウド・セキュリティを学ぶための長期学習計画です。</p>
+              <p><strong>使う場面:</strong> 学習ロードマップ作成、社内育成計画。</p>
+              <a class="button primary" href="ai-cloud-security-learning-plan.html">開く</a>
+            </article>
+            <article class="card">
+              <h3>第1章 コンピューター・ネットワーク・Web基礎</h3>
+              <p>クラウド・セキュリティを理解する前提として、コンピューター、ネットワーク、Webの基礎を学ぶ資料です。</p>
+              <p><strong>使う場面:</strong> 完全初心者の基礎固め。</p>
+              <a class="button primary" href="ai-cloud-security-chapter-01-foundations.html">開く</a>
+            </article>
+            <article class="card">
+              <h3>補講 AI時代の実務者ギャップを埋める知識</h3>
+              <p>Secure by Design、SSDF、SRE、FinOps、AIアプリ固有リスクなど、実務者が追加で見る領域を扱います。</p>
+              <p><strong>使う場面:</strong> 教材をより本格的に学びたいとき。</p>
+              <a class="button primary" href="ai-cloud-security-supplement-practitioner-gaps.html">開く</a>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="use-cases">
+          <h2>目的別ショートカット</h2>
+          <table>
+            <thead><tr><th>やりたいこと</th><th>最初に開く資料</th><th>次に見る資料</th></tr></thead>
+            <tbody>
+              <tr><td>AI開発で最低限何を知ればよいか知りたい</td><td><a href="non-engineer-minimum-knowledge.html">非エンジニア最低限知識</a></td><td><a href="ai-agent-common-operations.html">AIエージェント共通運用</a></td></tr>
+              <tr><td>Claude Code / Codex / Cursorで共通する運用を知りたい</td><td><a href="ai-agent-common-operations.html">AIエージェント共通運用</a></td><td><a href="git-github-manual.html">Git / GitHub 詳細マニュアル</a></td></tr>
+              <tr><td>AIにコードを試作させたい</td><td><a href="git-github-manual.html">Git / GitHub 詳細マニュアル</a></td><td><a href="ai-agent-beginner-approval-guide.html">コード承認判断マニュアル</a></td></tr>
+              <tr><td>AIの変更を承認してよいか迷う</td><td><a href="ai-agent-beginner-approval-guide.html">コード承認判断マニュアル</a></td><td><a href="ai-security-claude-code-manual.html">Claude Code手順書</a></td></tr>
+              <tr><td>何を追加で学べばよいか知りたい</td><td><a href="ai-agent-practical-learning-map.html">追加学習ロードマップ</a></td><td><a href="ai-agent-beginner-approval-guide.html">コード承認判断マニュアル</a></td></tr>
+              <tr><td>Claude Codeを職場導入したい</td><td><a href="ai-security-claude-code-manual.html">Claude Code手順書</a></td><td><a href="ai-security-claude-code-guide.html">詳細解説書</a></td></tr>
+              <tr><td>社内教育をしたい</td><td><a href="ai-security-claude-code-guide.html">詳細解説書</a></td><td><a href="ai-agent-beginner-approval-guide.html">コード承認判断マニュアル</a></td></tr>
+              <tr><td>基礎から学び直したい</td><td><a href="ai-cloud-security-chapter-01-foundations.html">第1章 基礎</a></td><td><a href="ai-cloud-security-learning-plan.html">学習計画書</a></td></tr>
+              <tr><td>GitHubで公開したい</td><td><a href="publication-checklist.html">GitHub公開前チェックリスト</a></td><td><a href="git-github-manual.html">Git / GitHub 詳細マニュアル</a></td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="section" id="all">
+          <h2>全資料一覧</h2>
+          <div class="grid two">
+            <article class="term">
+              <dt><a href="non-engineer-minimum-knowledge.html">非エンジニアのためのAI開発 最低限知識</a></dt>
+              <dd>目的、入力、保存、送信、削除、権限、テスト、戻し方など、AI開発に参加するための最小限の知識。</dd>
+            </article>
+            <article class="term">
+              <dt><a href="ai-agent-common-operations.html">AIエージェント共通運用マニュアル</a></dt>
+              <dd>Claude Code、Codex、Cursorなどに共通する、AI開発エージェントの安全な使い方。</dd>
+            </article>
+            <article class="term">
+              <dt><a href="git-github-manual.html">Git / GitHub 詳細マニュアル</a></dt>
+              <dd>Gitで分岐、試作、破棄、履歴確認を行い、GitHubでレビュー、Issue、Actions、保護ルールを使うための資料。</dd>
+            </article>
+            <article class="term">
+              <dt><a href="ai-agent-beginner-approval-guide.html">AIエージェント初心者のためのコード承認判断マニュアル</a></dt>
+              <dd>コード変更の承認判断、見る要点、危険サイン、質問例を学ぶ資料。</dd>
+            </article>
+            <article class="term">
+              <dt><a href="ai-agent-practical-learning-map.html">AIエージェント実務者のための追加学習ロードマップ</a></dt>
+              <dd>要件定義、設計、テスト、デバッグ、データ保護、依存関係、リリース、監視、AIへの指示設計を横断して学ぶ資料。</dd>
+            </article>
+            <article class="term">
+              <dt><a href="ai-security-claude-code-manual.html">Claude Code AIセキュリティ管理 手順書</a></dt>
+              <dd>Claude Codeを安全に使い始めるための具体的手順。</dd>
+            </article>
+            <article class="term">
+              <dt><a href="ai-security-claude-code-guide.html">Claude Code AIセキュリティ管理 詳細解説書</a></dt>
+              <dd>手順書の背景、用語、注意点、ケース演習の詳細解説。</dd>
+            </article>
+            <article class="term">
+              <dt><a href="ai-cloud-security-learning-plan.html">AI支援型クラウド・セキュリティエンジニア学習計画書</a></dt>
+              <dd>クラウド・セキュリティ人材になるための学習ロードマップ。</dd>
+            </article>
+            <article class="term">
+              <dt><a href="ai-cloud-security-chapter-01-foundations.html">第1章 コンピューター・ネットワーク・Web基礎</a></dt>
+              <dd>コンピューター、ネットワーク、Webの初歩を固める資料。</dd>
+            </article>
+            <article class="term">
+              <dt><a href="ai-cloud-security-supplement-practitioner-gaps.html">補講 AI時代の実務者ギャップを埋める知識</a></dt>
+              <dd>Secure by Design、SSDF、SRE、FinOps、AIアプリ固有リスクなど、実務者視点の追加学習。</dd>
+            </article>
+            <article class="term">
+              <dt><a href="publication-checklist.html">GitHub公開前チェックリスト</a></dt>
+              <dd>外部公開前に、README、ライセンス、リンク、秘密情報、GitHub Pages設定を確認する資料。</dd>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="bookmark">
+          <h2>使い方</h2>
+          <div class="callout ok">
+            <h3>このページを入口にしてください</h3>
+            <p>個人学習ではブラウザで <code>docs/index.html</code> を開いてブックマークしてください。GitHubで公開する場合は、GitHub Pagesの公開フォルダを <code>/docs</code> に設定すると、このページを教材の入口として使えます。</p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <p>AIエージェント開発マニュアルの目次ページです。AIに丸投げするためではなく、人間が判断しながら安全に開発へ参加するための教材です。</p>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

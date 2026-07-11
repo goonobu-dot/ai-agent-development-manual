@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>上級別冊 A1 セキュリティ工学と脅威モデリング</title>
+  <link rel="stylesheet" href="ai-cloud-security-course.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-mark">A1</span><span>上級別冊</span></div>
+      <nav aria-label="上級別冊ナビゲーション">
+        <a href="ai-cloud-security-learning-plan.html">トップ</a>
+        <a href="ai-cloud-security-advanced-index.html">上級目次</a>
+        <a href="#concepts">概念</a>
+        <a href="#lab">演習</a>
+        <a href="#quiz">ミニテスト</a>
+        
+        <a href="ai-cloud-security-advanced-a2-identity-crypto-protocols.html">次へ</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <h1>A1 セキュリティ工学と脅威モデリング</h1>
+          <p class="lead">上級者は脆弱性名を知っているだけでは足りません。資産、信頼境界、攻撃面、悪用経路、制御策を設計として読める必要があります。</p>
+          <a class="button primary" href="#lab">上級演習へ</a>
+        </div>
+        <aside class="hero-panel">
+          <h3>到達目標</h3>
+          <ul><li>資産と信頼境界を図にできる</li><li>STRIDE風に脅威を分類できる</li><li>攻撃面と悪用経路を分けて説明できる</li><li>防御策を予防・検知・復旧に分けられる</li></ul>
+        </aside>
+      </div>
+    </section>
+    <div class="container">
+      <section class="section" id="mindset">
+        <h2>1. 上級者としての読み方</h2>
+        <p>設計図を見たら、まず守る資産を赤、信頼境界を線、外部入力を矢印、権限が変わる場所を太線で描きます。次に、入力が資産へ届くまでの経路を追い、予防策、検知策、復旧策がどこにあるかを確認します。</p>
+        <div class="diagram" aria-label="セキュリティ工学と脅威モデリングの深掘り学習図">
+  <svg viewBox="0 0 1180 330" role="img" aria-labelledby="advanced-diagram-title">
+    <title id="advanced-diagram-title">セキュリティ工学と脅威モデリングの学習順序</title>
+    <rect width="1180" height="330" fill="#fbfdff"/>
+    <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#617083"/></marker></defs>
+    <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+      <g transform="translate(54,76)"><rect width="130" height="88" rx="8" fill="#e4f3f5" stroke="#b7dce2"/><text x="65" y="50" text-anchor="middle" font-size="17" font-weight="800" fill="#142033">資産</text></g><line x1="190" y1="120" x2="222" y2="198" stroke="#617083" stroke-width="2" marker-end="url(#arrow)"/><g transform="translate(238,158)"><rect width="130" height="88" rx="8" fill="#eef4f8" stroke="#d8e0ea"/><text x="65" y="50" text-anchor="middle" font-size="17" font-weight="800" fill="#142033">信頼境界</text></g><line x1="374" y1="202" x2="406" y2="116" stroke="#617083" stroke-width="2" marker-end="url(#arrow)"/><g transform="translate(422,76)"><rect width="130" height="88" rx="8" fill="#fde7e4" stroke="#edb4ae"/><text x="65" y="50" text-anchor="middle" font-size="17" font-weight="800" fill="#142033">入口</text></g><line x1="558" y1="120" x2="590" y2="198" stroke="#617083" stroke-width="2" marker-end="url(#arrow)"/><g transform="translate(606,158)"><rect width="130" height="88" rx="8" fill="#fff1d8" stroke="#e6ca94"/><text x="65" y="50" text-anchor="middle" font-size="17" font-weight="800" fill="#142033">悪用経路</text></g><line x1="742" y1="202" x2="774" y2="116" stroke="#617083" stroke-width="2" marker-end="url(#arrow)"/><g transform="translate(790,76)"><rect width="130" height="88" rx="8" fill="#eee8f7" stroke="#cfbfeb"/><text x="65" y="50" text-anchor="middle" font-size="17" font-weight="800" fill="#142033">制御策</text></g><line x1="926" y1="120" x2="958" y2="198" stroke="#617083" stroke-width="2" marker-end="url(#arrow)"/><g transform="translate(974,158)"><rect width="130" height="88" rx="8" fill="#e4f6ec" stroke="#b8dfc8"/><text x="65" y="50" text-anchor="middle" font-size="17" font-weight="800" fill="#142033">残余リスク</text></g>
+      <text x="590" y="292" text-anchor="middle" font-size="18" font-weight="800" fill="#142033">上級編では、知識を「読解 → 判断 → 証拠 → 説明」へ変換する</text>
+    </g>
+  </svg>
+</div>
+      </section>
+      <section class="section" id="concepts">
+        <h2>2. 深掘り概念</h2>
+        <div class="grid three">
+          <div class="term"><h3>Asset</h3><p>守るべきデータ、機能、権限、可用性です。顧客データだけでなく、APIキー、請求権限、ログ、ブランド信用も資産です。</p></div>
+<div class="term"><h3>Trust Boundary</h3><p>信頼の前提が変わる境界です。ブラウザとサーバー、社内とクラウド、アプリとDB、CI/CDと本番の境界を図にします。</p></div>
+<div class="term"><h3>Attack Surface</h3><p>攻撃者が触れられる入口です。公開ポート、API、管理画面、Webhook、ファイルアップロード、認証フローが代表です。</p></div>
+<div class="term"><h3>Threat Scenario</h3><p>誰が、何を、どの入口から、どんな影響を狙うかの短い物語です。実務ではこの形で説明できることが重要です。</p></div>
+<div class="term"><h3>Security Control</h3><p>リスクを下げる手段です。MFA、最小権限、WAF、ログ、暗号化、バックアップ、レビューなどを組み合わせます。</p></div>
+<div class="term"><h3>Residual Risk</h3><p>対策後にも残るリスクです。ゼロにできないものを、受容、移転、軽減、回避に分けて扱います。</p></div>
+        </div>
+      </section>
+      <section class="section" id="reading">
+        <h2>3. 読解とノート化</h2>
+        <div class="grid two">
+          <div class="card prompt">
+            <h3>読み方テンプレート</h3>
+            <pre><code>テーマ: セキュリティ工学と脅威モデリング
+1. この資料が扱うリスクは何か
+2. 守る資産は何か
+3. 前提条件は何か
+4. 実務で確認するログ・設定・証拠は何か
+5. 自分の過去経験に置き換えると何に当たるか
+6. AIの説明で裏取りが必要な点は何か</code></pre>
+          </div>
+          <div class="card prompt">
+            <h3>AIへの反証依頼</h3>
+            <pre><code>以下の私の理解について、
+誤解、抜け漏れ、危険な一般化、公式資料で確認すべき点を指摘してください。
+攻撃の実行手順ではなく、防御、設計、検知、報告の観点でお願いします。
+
+私の理解:
+（ここに学習メモを貼る）</code></pre>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="lab">
+        <h2>4. 上級演習</h2>
+        <div class="callout warn">
+          <h3>模擬実務課題</h3>
+          <p>架空のLINEBOT + Google Cloud + Cloudflare構成を描き、Webhook、Service Account、ログ、外部API、管理者操作の信頼境界を色分けします。</p>
+        </div>
+        <p>成果物は、構成図、判断メモ、証拠リスト、AIへの質問、採用しなかったAI提案、最終説明の6点で残します。実務がなくても、この6点を積み上げることで判断経験に近い学習ログを作れます。</p>
+      </section>
+      <section class="section" id="quiz">
+        <h2>5. 章末ミニテスト</h2>
+        <form class="grid" data-answers='{&quot;q1&quot;:&quot;a&quot;,&quot;q2&quot;:&quot;a&quot;,&quot;q3&quot;:&quot;a&quot;}' data-explanations='{&quot;q1&quot;:&quot;信頼境界は、入力、権限、責任、制御が変わる場所です。&quot;,&quot;q2&quot;:&quot;残余リスクは対策後にも残るリスクです。&quot;,&quot;q3&quot;:&quot;脅威シナリオは攻撃者、入口、資産、影響を結びます。&quot;}'>
+    <div class="quiz-card">
+      <h3>Q1. 信頼境界として最も近いものはどれですか。</h3>
+      <div class="quiz-options">
+        <label><input type="radio" name="q1" value="a"> 権限や信頼の前提が変わる場所</label>
+<label><input type="radio" name="q1" value="b"> 単なる文字の区切り</label>
+<label><input type="radio" name="q1" value="c"> 必ず社内LANだけ</label>
+      </div>
+    </div>
+<div class="quiz-card">
+      <h3>Q2. 残余リスクとは何ですか。</h3>
+      <div class="quiz-options">
+        <label><input type="radio" name="q2" value="a"> 対策後にも残るリスク</label>
+<label><input type="radio" name="q2" value="b"> すべて解消されたリスク</label>
+<label><input type="radio" name="q2" value="c"> ログの保存期間だけ</label>
+      </div>
+    </div>
+<div class="quiz-card">
+      <h3>Q3. 脅威シナリオで重要な要素はどれですか。</h3>
+      <div class="quiz-options">
+        <label><input type="radio" name="q3" value="a"> 誰が、何を、どの入口から、何を狙うか</label>
+<label><input type="radio" name="q3" value="b"> 製品名だけ</label>
+<label><input type="radio" name="q3" value="c"> 攻撃コマンドだけ</label>
+      </div>
+    </div>
+    <div>
+      <button class="primary" type="button" data-grade-quiz>採点する</button>
+      <div class="quiz-result" data-quiz-result aria-live="polite">まだ採点していません。</div>
+    </div>
+  </form>
+      </section>
+      <section class="section" id="explain">
+        <h2>6. 説明課題</h2>
+        <p>セキュリティ工学と脅威モデリングについて、初心者向け、エンジニア向け、経営者向けの3種類で説明を書き分けてください。</p>
+        <textarea class="review-box" aria-label="上級説明課題の回答欄"></textarea>
+      </section>
+      <p class="footer">上級別冊は、深い知識を実務判断へ変換するための教材です。</p>
+    </div>
+  </main>
+  <script src="ai-cloud-security-course.js"></script>
+</body>
+</html>

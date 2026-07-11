@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>補講 AI時代の実務者ギャップを埋める知識</title>
+  <link rel="stylesheet" href="ai-cloud-security-course.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-mark">補</span><span>実務者ギャップ補講</span></div>
+      <nav aria-label="補講ナビゲーション">
+        <a href="ai-cloud-security-learning-plan.html">トップ</a>
+        <a href="ai-cloud-security-advanced-index.html">上級別冊</a>
+        <a href="#map">追加領域</a>
+        <a href="#sources">参照元</a>
+        <a href="#quiz">ミニテスト</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <h1>補講 AI時代の実務者ギャップを埋める知識</h1>
+          <p class="lead">これまでの教材に加え、海外・国内の実務知見から「AI側の感覚では不足しやすい」と判断した領域を追加します。安全な開発、信頼性、FinOps、AIアプリ防御、国内脅威動向、倫理と説明責任まで扱います。</p>
+          <a class="button primary" href="#map">追加領域を見る</a>
+        </div>
+        <aside class="hero-panel">
+          <h3>この補講の狙い</h3>
+          <ul>
+            <li>実務経験がない不利を、標準・運用・説明の知識で補う。</li>
+            <li>AIに任せる前に、人間が見るべき判断軸を固定する。</li>
+            <li>国内外の実務者が重視する観点を教材へ取り込む。</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <div class="container">
+      <section class="section" id="why">
+        <h2>1. なぜ補講が必要か</h2>
+        <p>ホワイトハッカーやクラウドエンジニアの知識は、脆弱性名やクラウドサービス名だけでは完成しません。実務者は、開発プロセス、信頼性、費用責任、サプライチェーン、インシデント、AI固有リスク、国内の脅威動向、法的・倫理的境界を同時に見ています。</p>
+        <div class="callout">
+          <h3>AI側から見た不足しやすい点</h3>
+          <p>AIは質問された範囲には強く反応しますが、質問されていない前提、法的境界、運用コスト、組織責任、ログの保存理由、顧客説明、変更管理の副作用を勝手には十分に補えません。そこで、この補講では「AIに聞く前に人間が持つべき地図」を作ります。</p>
+        </div>
+      </section>
+
+      <section class="section" id="map">
+        <h2>2. 追加すべき8つの領域</h2>
+        <div class="diagram" aria-label="追加領域の全体図">
+          <svg viewBox="0 0 1180 360" role="img" aria-labelledby="gap-map-title">
+            <title id="gap-map-title">実務者ギャップを埋める8領域</title>
+            <rect width="1180" height="360" fill="#fbfdff"/>
+            <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+              <text x="590" y="46" text-anchor="middle" font-size="24" font-weight="900" fill="#142033">AI支援型実務者に必要な追加地図</text>
+              <g transform="translate(66,88)"><rect width="230" height="72" rx="8" fill="#e4f3f5" stroke="#b7dce2"/><text x="115" y="42" text-anchor="middle" font-size="16" font-weight="800">Secure by Design</text></g>
+              <g transform="translate(332,88)"><rect width="230" height="72" rx="8" fill="#eef4f8" stroke="#d8e0ea"/><text x="115" y="42" text-anchor="middle" font-size="16" font-weight="800">SSDF / SAMM</text></g>
+              <g transform="translate(598,88)"><rect width="230" height="72" rx="8" fill="#fff1d8" stroke="#e6ca94"/><text x="115" y="42" text-anchor="middle" font-size="16" font-weight="800">SRE / Reliability</text></g>
+              <g transform="translate(864,88)"><rect width="230" height="72" rx="8" fill="#e4f6ec" stroke="#b8dfc8"/><text x="115" y="42" text-anchor="middle" font-size="16" font-weight="800">FinOps</text></g>
+              <g transform="translate(66,204)"><rect width="230" height="72" rx="8" fill="#eee8f7" stroke="#cfbfeb"/><text x="115" y="42" text-anchor="middle" font-size="16" font-weight="800">AI App Security</text></g>
+              <g transform="translate(332,204)"><rect width="230" height="72" rx="8" fill="#fde7e4" stroke="#edb4ae"/><text x="115" y="42" text-anchor="middle" font-size="16" font-weight="800">国内脅威動向</text></g>
+              <g transform="translate(598,204)"><rect width="230" height="72" rx="8" fill="#e4f3f5" stroke="#b7dce2"/><text x="115" y="42" text-anchor="middle" font-size="16" font-weight="800">倫理・法的境界</text></g>
+              <g transform="translate(864,204)"><rect width="230" height="72" rx="8" fill="#eef4f8" stroke="#d8e0ea"/><text x="115" y="42" text-anchor="middle" font-size="16" font-weight="800">学習ログ設計</text></g>
+            </g>
+          </svg>
+        </div>
+        <div class="grid two">
+          <div class="card">
+            <h3>Secure by Design</h3>
+            <p>安全性を後付け機能ではなく、設計、初期設定、責任、透明性として扱います。CISAのSecure by Designは、開発者だけでなく製品を作る側の責任を強調します。</p>
+          </div>
+          <div class="card">
+            <h3>SSDF / SAMM</h3>
+            <p>NIST SSDFとOWASP SAMMは、安全な開発プロセスを測る地図です。コードだけでなく、要件、設計、実装、検証、脆弱性対応、教育を扱います。</p>
+          </div>
+          <div class="card">
+            <h3>SRE / Reliability</h3>
+            <p>セキュリティは可用性と切り離せません。Google SREのように、SLO、監視、インシデント管理、トイル削減を学ぶと、運用の現実に近づきます。</p>
+          </div>
+          <div class="card">
+            <h3>FinOps</h3>
+            <p>クラウド費用は技術だけでなく、エンジニア、ビジネス、財務の共同責任です。コスト削減ではなく、価値最大化として学びます。</p>
+          </div>
+          <div class="card">
+            <h3>AIアプリ固有のリスク</h3>
+            <p>Prompt Injection、過剰なエージェント権限、機密情報漏えい、AI出力の不適切な処理を学びます。AIを使う側だけでなく、AIを組み込む側の安全性も扱います。</p>
+          </div>
+          <div class="card">
+            <h3>国内脅威動向</h3>
+            <p>IPAの10大脅威や安全なウェブサイトの作り方を読み、日本の中小企業、委託先、ランサム、AIリスクの文脈で説明できるようにします。</p>
+          </div>
+          <div class="card">
+            <h3>倫理・法的境界</h3>
+            <p>許可、スコープ、証拠、報告、秘密情報の扱いを固定します。ホワイトハッカーは「できること」ではなく「許可された範囲で守ること」を重視します。</p>
+          </div>
+          <div class="card">
+            <h3>学習ログ設計</h3>
+            <p>実務がない分、模擬監査ログ、AIへの質問、採用しなかった提案、間違えた理解、修正後の説明を残し、判断経験に近い証跡を作ります。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="study-order">
+        <h2>3. 追加学習の順番</h2>
+        <table>
+          <thead><tr><th>順番</th><th>学ぶこと</th><th>成果物</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Secure by DesignとSSDF/SAMM</td><td>安全な開発プロセスのチェックリスト</td></tr>
+            <tr><td>2</td><td>SREとインシデント管理</td><td>SLO、アラート、障害対応メモ</td></tr>
+            <tr><td>3</td><td>FinOps</td><td>クラウド費用レビュー表</td></tr>
+            <tr><td>4</td><td>AIアプリセキュリティ</td><td>AIエージェント安全設計チェック</td></tr>
+            <tr><td>5</td><td>国内脅威動向</td><td>日本向け説明資料と優先度表</td></tr>
+            <tr><td>6</td><td>倫理・法的境界</td><td>診断前確認テンプレート</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section" id="ai-sense">
+        <h2>4. AI側の感覚として学んでほしいこと</h2>
+        <div class="callout warn">
+          <h3>AIは「次の一手」を出すのは得意だが、「責任の境界」を自動では守れない</h3>
+          <p>AIは文脈からもっともらしい手順を作れます。しかし、その手順が許可範囲内か、顧客情報を含むか、コストを増やすか、ログを消すか、法的に問題ないかまでは、人間が明示しないと抜けることがあります。</p>
+        </div>
+        <div class="grid three">
+          <div class="term"><h3>Context Limit</h3><p>AIはすべてを見ているわけではありません。見えていない設定、組織事情、契約、法的条件を前提にできません。</p></div>
+          <div class="term"><h3>Confident Error</h3><p>AIは間違っていても自然に断言します。公式資料、ログ、実行結果で裏取りする習慣が必須です。</p></div>
+          <div class="term"><h3>Excessive Agency</h3><p>AIエージェントに広い権限を与えると、便利さと同時に事故範囲も広がります。承認ゲートが必要です。</p></div>
+          <div class="term"><h3>Prompt Injection</h3><p>外部入力がAIの指示を乗っ取る可能性があります。AI出力をそのままコマンドや本番操作に接続しない設計が必要です。</p></div>
+          <div class="term"><h3>Data Boundary</h3><p>秘密情報、顧客情報、未公開脆弱性、内部URLは、AIへ渡す前に伏せるか、ローカル環境で扱います。</p></div>
+          <div class="term"><h3>Human Explanation</h3><p>最終成果物は、人間が説明できる状態でなければいけません。説明できない改善案は採用しません。</p></div>
+        </div>
+      </section>
+
+      <section class="section" id="templates">
+        <h2>5. 追加テンプレート</h2>
+        <div class="grid two">
+          <div class="card prompt">
+            <h3>実務者ギャップ確認プロンプト</h3>
+            <pre><code>次の学習メモについて、実務者なら追加で見る観点を指摘してください。
+観点は、Secure by Design、SSDF/SAMM、SRE、FinOps、
+AIアプリ固有リスク、国内脅威動向、倫理・法的境界に分けてください。
+
+学習メモ:
+（ここに貼る）</code></pre>
+          </div>
+          <div class="card prompt">
+            <h3>AI回答の監査プロンプト</h3>
+            <pre><code>以下のAI回答を監査してください。
+1. 根拠が弱い主張
+2. 公式資料で確認すべき点
+3. 秘密情報・法的リスク
+4. コストや運用副作用
+5. 人間承認が必要な操作
+6. 採用してよい提案と捨てる提案
+に分けてください。</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="sources">
+        <h2>6. 参照元と教材への取り込み方</h2>
+        <table>
+          <thead><tr><th>参照元</th><th>教材へ取り込む内容</th><th>リンク</th></tr></thead>
+          <tbody>
+            <tr><td>NIST SSDF</td><td>安全な開発プロセス、脆弱性を減らす開発習慣、根本原因への対処。</td><td><a href="https://csrc.nist.gov/pubs/sp/800/218/final">SP 800-218</a></td></tr>
+            <tr><td>CISA Secure by Design</td><td>安全性を製品設計と責任として扱う考え方。</td><td><a href="https://www.cisa.gov/securebydesign">Secure by Design</a></td></tr>
+            <tr><td>OWASP SAMM</td><td>組織のソフトウェアセキュリティ成熟度を測る観点。</td><td><a href="https://owasp.org/www-project-samm/">OWASP SAMM</a></td></tr>
+            <tr><td>OpenSSF SLSA</td><td>ソフトウェアサプライチェーンと成果物の完全性。</td><td><a href="https://slsa.dev/">SLSA</a></td></tr>
+            <tr><td>Google SRE</td><td>SLO、監視、インシデント管理、トイル削減。</td><td><a href="https://sre.google/sre-book/table-of-contents/">SRE Book</a></td></tr>
+            <tr><td>FinOps Foundation</td><td>クラウド費用を技術価値と共同責任で扱う考え方。</td><td><a href="https://www.finops.org/framework/">FinOps Framework</a></td></tr>
+            <tr><td>OWASP LLM Top 10</td><td>Prompt Injection、過剰権限、AIアプリ固有リスク。</td><td><a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/">OWASP LLM Top 10</a></td></tr>
+            <tr><td>NIST AI RMF</td><td>AIリスクをGovern、Map、Measure、Manageで扱う考え方。</td><td><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST AI RMF</a></td></tr>
+            <tr><td>IPA 安全なウェブサイトの作り方</td><td>日本語でのWeb脆弱性説明、チェックリスト、運用対策。</td><td><a href="https://www.ipa.go.jp/security/vuln/websecurity/about.html">IPA資料</a></td></tr>
+            <tr><td>IPA 10大脅威 2026</td><td>国内の脅威優先度、ランサム、サプライチェーン、AIリスク。</td><td><a href="https://www.ipa.go.jp/security/10threats/10threats2026.html">10大脅威 2026</a></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section" id="quiz">
+        <h2>7. ミニテスト</h2>
+        <form class="grid" data-answers='{"q1":"a","q2":"a","q3":"a","q4":"a"}' data-explanations='{"q1":"Secure by Designは安全性を後付けではなく設計と責任として扱います。","q2":"SREは信頼性、監視、インシデント対応、トイル削減などを扱います。","q3":"FinOpsはクラウド費用を技術価値と共同責任で扱います。","q4":"AI回答は根拠、秘密情報、コスト副作用、人間承認の観点で監査します。"}'>
+          <div class="quiz-card">
+            <h3>Q1. Secure by Designの考え方として近いものはどれですか。</h3>
+            <div class="quiz-options">
+              <label><input type="radio" name="q1" value="a"> 安全性を設計と責任として最初から組み込む</label>
+              <label><input type="radio" name="q1" value="b"> 事故後にだけ対策する</label>
+              <label><input type="radio" name="q1" value="c"> ユーザーにすべて責任を渡す</label>
+            </div>
+          </div>
+          <div class="quiz-card">
+            <h3>Q2. SREの学習がセキュリティにも役立つ理由はどれですか。</h3>
+            <div class="quiz-options">
+              <label><input type="radio" name="q2" value="a"> 可用性、監視、インシデント対応を扱うため</label>
+              <label><input type="radio" name="q2" value="b"> ログを不要にするため</label>
+              <label><input type="radio" name="q2" value="c"> 費用を必ずゼロにするため</label>
+            </div>
+          </div>
+          <div class="quiz-card">
+            <h3>Q3. FinOpsの理解として近いものはどれですか。</h3>
+            <div class="quiz-options">
+              <label><input type="radio" name="q3" value="a"> クラウド費用を価値と共同責任で管理する</label>
+              <label><input type="radio" name="q3" value="b"> とにかく全サーバーを止める</label>
+              <label><input type="radio" name="q3" value="c"> セキュリティとは無関係なので無視する</label>
+            </div>
+          </div>
+          <div class="quiz-card">
+            <h3>Q4. AI回答を採用する前に見るべきものはどれですか。</h3>
+            <div class="quiz-options">
+              <label><input type="radio" name="q4" value="a"> 根拠、秘密情報、コスト副作用、人間承認の必要性</label>
+              <label><input type="radio" name="q4" value="b"> 文章が長いかどうかだけ</label>
+              <label><input type="radio" name="q4" value="c"> 自信ありそうな口調だけ</label>
+            </div>
+          </div>
+          <div>
+            <button class="primary" type="button" data-grade-quiz>採点する</button>
+            <div class="quiz-result" data-quiz-result aria-live="polite">まだ採点していません。</div>
+          </div>
+        </form>
+      </section>
+
+      <p class="footer">この補講は、AI支援型クラウド・セキュリティ教材の不足領域を補う追加教材です。</p>
+    </div>
+  </main>
+  <script src="ai-cloud-security-course.js"></script>
+</body>
+</html>

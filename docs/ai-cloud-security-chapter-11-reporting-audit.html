@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第11章 診断・監査・レポート作成</title>
+  <link rel="stylesheet" href="ai-cloud-security-course.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-mark">11</span><span>診断・監査・レポート作成</span></div>
+      <nav aria-label="章ナビゲーション">
+        <a href="ai-cloud-security-learning-plan.html">トップ</a>
+        <a href="#terms">用語</a>
+        <a href="#scenario">演習</a>
+        <a href="#quiz">ミニテスト</a>
+        <a href="ai-cloud-security-chapter-10-iac-config-review.html">前へ</a>
+        <a href="ai-cloud-security-chapter-12-portfolio-simulations.html">次へ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <h1>第11章 診断・監査・レポート作成</h1>
+          <p class="lead">実務価値は発見だけでなく、根拠、影響、修正案、優先度、関係者別の説明に落とし込むところにあります。</p>
+          <a class="button primary" href="#quiz">章末ミニテストへ</a>
+        </div>
+        <aside class="hero-panel">
+          <h3>この章の到達目標</h3>
+          <ul><li>診断スコープを確認できる</li><li>証拠と再現手順を残せる</li><li>経営者向けと技術者向けに書き分ける</li><li>改善提案を優先度付きで出せる</li></ul>
+        </aside>
+      </div>
+    </section>
+
+    <div class="container">
+      <section class="section" id="overview">
+        <h2>1. この章で身につける視点</h2>
+        <p>実務価値は発見だけでなく、根拠、影響、修正案、優先度、関係者別の説明に落とし込むところにあります。 学習では、まず用語を押さえ、次に構成を読み、最後にセキュリティ、コスト、AI活用、報告の順へ進めます。</p>
+        <div class="callout">
+          <h3>学習の約束</h3>
+          <p>AIの回答は便利ですが、最終判断は人間が行います。公式資料、設定画面、ログ、コマンド結果で裏取りする習慣をこの章でも使います。</p>
+        </div>
+        <div class="diagram" aria-label="診断・監査・レポート作成の学習フロー図">
+  <svg viewBox="0 0 1180 300" role="img" aria-labelledby="diagram-title">
+    <title id="diagram-title">診断・監査・レポート作成の学習フロー</title>
+    <rect width="1180" height="300" fill="#fbfdff"/>
+    <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#617083"/></marker></defs>
+    <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+      <g transform="translate(42,92)"><rect width="142" height="86" rx="8" fill="#e4f3f5" stroke="#b7dce2"/><text x="71" y="38" text-anchor="middle" font-size="18" font-weight="800" fill="#142033">用語</text><text x="71" y="62" text-anchor="middle" font-size="13" fill="#617083">理解を深める</text></g><line x1="192" y1="135" x2="220" y2="135" stroke="#617083" stroke-width="2" marker-end="url(#arrow)"/><g transform="translate(232,92)"><rect width="142" height="86" rx="8" fill="#eef4f8" stroke="#d8e0ea"/><text x="71" y="38" text-anchor="middle" font-size="18" font-weight="800" fill="#142033">構成</text><text x="71" y="62" text-anchor="middle" font-size="13" fill="#617083">理解を深める</text></g><line x1="382" y1="135" x2="410" y2="135" stroke="#617083" stroke-width="2" marker-end="url(#arrow)"/><g transform="translate(422,92)"><rect width="142" height="86" rx="8" fill="#fde7e4" stroke="#edb4ae"/><text x="71" y="38" text-anchor="middle" font-size="18" font-weight="800" fill="#142033">危険</text><text x="71" y="62" text-anchor="middle" font-size="13" fill="#617083">理解を深める</text></g><line x1="572" y1="135" x2="600" y2="135" stroke="#617083" stroke-width="2" marker-end="url(#arrow)"/><g transform="translate(612,92)"><rect width="142" height="86" rx="8" fill="#fff1d8" stroke="#e6ca94"/><text x="71" y="38" text-anchor="middle" font-size="18" font-weight="800" fill="#142033">コスト</text><text x="71" y="62" text-anchor="middle" font-size="13" fill="#617083">理解を深める</text></g><line x1="762" y1="135" x2="790" y2="135" stroke="#617083" stroke-width="2" marker-end="url(#arrow)"/><g transform="translate(802,92)"><rect width="142" height="86" rx="8" fill="#eee8f7" stroke="#cfbfeb"/><text x="71" y="38" text-anchor="middle" font-size="18" font-weight="800" fill="#142033">AI確認</text><text x="71" y="62" text-anchor="middle" font-size="13" fill="#617083">理解を深める</text></g><line x1="952" y1="135" x2="980" y2="135" stroke="#617083" stroke-width="2" marker-end="url(#arrow)"/><g transform="translate(992,92)"><rect width="142" height="86" rx="8" fill="#e4f6ec" stroke="#b8dfc8"/><text x="71" y="38" text-anchor="middle" font-size="18" font-weight="800" fill="#142033">報告</text><text x="71" y="62" text-anchor="middle" font-size="13" fill="#617083">理解を深める</text></g>
+      <text x="590" y="238" text-anchor="middle" font-size="18" font-weight="800" fill="#142033">各章で、知識を読んで終わらせず、判断と説明に変換する</text>
+    </g>
+  </svg>
+</div>
+      </section>
+
+      <section class="section" id="terms">
+        <h2>2. 重要用語</h2>
+        <div class="grid three">
+          <div class="term"><h3>Scope</h3><p><strong>何か:</strong> 診断してよい範囲です。</p><p><strong>注意:</strong> 範囲外の確認は行いません。</p></div>
+<div class="term"><h3>Evidence</h3><p><strong>何か:</strong> ログ、画面、設定、コマンド結果などの根拠です。</p><p><strong>注意:</strong> 再現性と説明責任に必要です。</p></div>
+<div class="term"><h3>Impact</h3><p><strong>何か:</strong> 問題が起きたときの影響です。</p><p><strong>注意:</strong> 技術的影響と事業影響を分けます。</p></div>
+<div class="term"><h3>Recommendation</h3><p><strong>何か:</strong> 修正案です。</p><p><strong>注意:</strong> 現実的な手順と副作用も書きます。</p></div>
+<div class="term"><h3>Priority</h3><p><strong>何か:</strong> 対応順です。</p><p><strong>注意:</strong> 危険度、発生可能性、修正容易性で判断します。</p></div>
+<div class="term"><h3>Executive Summary</h3><p><strong>何か:</strong> 非技術者向け要約です。</p><p><strong>注意:</strong> 怖がらせず、意思決定できる形にします。</p></div>
+        </div>
+      </section>
+
+      <section class="section" id="scenario">
+        <h2>3. 実務を想定した見方</h2>
+        <p>架空のクラウド設定レビュー結果を、経営者向け1ページ要約とエンジニア向け詳細に分けて書きます。</p>
+        <table>
+          <thead><tr><th>対象</th><th>確認すること</th><th>セキュリティ影響</th><th>コスト・運用影響</th></tr></thead>
+          <tbody><tr><td>証拠</td><td>設定値、ログ、日時を残す</td><td>主張だけでは信頼されない</td><td>調査時間を減らす</td></tr>
+<tr><td>影響</td><td>何が起きるかを説明</td><td>リスクを過小評価しない</td><td>対応優先度に関係</td></tr>
+<tr><td>修正案</td><td>手順と副作用を書く</td><td>誤修正を防ぐ</td><td>無駄な作業を減らす</td></tr></tbody>
+        </table>
+      </section>
+
+      <section class="section" id="ai">
+        <h2>4. AIと一緒に学ぶ</h2>
+        <div class="grid two">
+          <div class="card prompt">
+            <h3>調査プロンプト</h3>
+            <pre><code>私はAI支援型クラウド・セキュリティを学習中です。
+テーマ「診断・監査・レポート作成」について、
+1. 重要用語
+2. 実務で見る設定
+3. セキュリティ上の危険
+4. コストや運用への影響
+5. 公式資料で確認すべきキーワード
+に分けて説明してください。</code></pre>
+          </div>
+          <div class="card prompt">
+            <h3>レビュー依頼プロンプト</h3>
+            <pre><code>次の設定や状況をレビューしてください。
+危険な点、コストが増える点、追加で確認すべきログ、
+初心者が誤解しやすい点、修正案を分けてください。
+
+対象:
+（ここに設定、ログ、構成メモを貼る）</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="exercise">
+        <h2>5. 演習</h2>
+        <div class="callout warn">
+          <h3>実務経験を補う課題</h3>
+          <p>公開ポート、過剰IAM、ログ過多の3件について、影響、証拠、修正案、優先度を書きます。</p>
+        </div>
+        <p>演習後は「自分の判断」「AIからの助言」「公式資料で確認したこと」「まだ曖昧なこと」を4行で記録します。この記録が、経験不足を補う学習ログになります。</p>
+      </section>
+
+      <section class="section" id="quiz">
+        <h2>6. 章末ミニテスト</h2>
+        <p>採点後、間違えた問題は解説を読み、説明課題で自分の言葉に変換します。</p>
+        <form class="grid" data-answers='{&quot;q1&quot;:&quot;a&quot;,&quot;q2&quot;:&quot;a&quot;,&quot;q3&quot;:&quot;a&quot;}' data-explanations='{&quot;q1&quot;:&quot;許可されたスコープ確認は必須です。&quot;,&quot;q2&quot;:&quot;証拠は設定値、ログ、再現条件などです。&quot;,&quot;q3&quot;:&quot;経営者向けには事業影響、優先度、必要な判断を示します。&quot;}'>
+    <div class="quiz-card">
+      <h3>Q1. 診断前に必ず確認すべきことはどれですか。</h3>
+      <div class="quiz-options">
+        <label><input type="radio" name="q1" value="a"> 許可されたスコープ</label>
+<label><input type="radio" name="q1" value="b"> 攻撃できるだけ攻撃する</label>
+<label><input type="radio" name="q1" value="c"> ログを消す</label>
+      </div>
+    </div>
+<div class="quiz-card">
+      <h3>Q2. レポートの証拠として重要なものはどれですか。</h3>
+      <div class="quiz-options">
+        <label><input type="radio" name="q2" value="a"> 設定値、ログ、再現条件</label>
+<label><input type="radio" name="q2" value="b"> 印象だけ</label>
+<label><input type="radio" name="q2" value="c"> 怖い表現だけ</label>
+      </div>
+    </div>
+<div class="quiz-card">
+      <h3>Q3. 経営者向け要約で重要なことはどれですか。</h3>
+      <div class="quiz-options">
+        <label><input type="radio" name="q3" value="a"> 事業影響と意思決定に必要な情報</label>
+<label><input type="radio" name="q3" value="b"> 専門用語だけを並べる</label>
+<label><input type="radio" name="q3" value="c"> 詳細コマンドだけを書く</label>
+      </div>
+    </div>
+    <div>
+      <button class="primary" type="button" data-grade-quiz>採点する</button>
+      <div class="quiz-result" data-quiz-result aria-live="polite">まだ採点していません。</div>
+    </div>
+  </form>
+      </section>
+
+      <section class="section" id="explain">
+        <h2>7. 説明課題</h2>
+        <p>「診断・監査・レポート作成」で学んだ内容を、初心者向けに200字程度で説明してください。次にAIへ添削を依頼し、危険、コスト、確認方法が入っているかを見直します。</p>
+        <textarea class="review-box" aria-label="説明課題の回答欄"></textarea>
+        <div class="callout">
+          <h3>AI添削用プロンプト</h3>
+          <pre><code>以下は私の説明文です。
+1. 技術的に間違っている点
+2. 初心者に伝わりにくい点
+3. セキュリティ観点の不足
+4. コスト・運用観点の不足
+5. よりよい説明例
+に分けて添削してください。
+
+説明文:
+（ここに自分の文章を貼る）</code></pre>
+        </div>
+      </section>
+
+      <p class="footer">トップページの目次から全章へ戻れます。</p>
+    </div>
+  </main>
+  <script src="ai-cloud-security-course.js"></script>
+</body>
+</html>

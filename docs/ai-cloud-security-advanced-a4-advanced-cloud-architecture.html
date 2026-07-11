@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>上級別冊 A4 高度なクラウド防御アーキテクチャ</title>
+  <link rel="stylesheet" href="ai-cloud-security-course.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-mark">A4</span><span>上級別冊</span></div>
+      <nav aria-label="上級別冊ナビゲーション">
+        <a href="ai-cloud-security-learning-plan.html">トップ</a>
+        <a href="ai-cloud-security-advanced-index.html">上級目次</a>
+        <a href="#concepts">概念</a>
+        <a href="#lab">演習</a>
+        <a href="#quiz">ミニテスト</a>
+        <a href="ai-cloud-security-advanced-a3-advanced-appsec.html">前へ</a>
+        <a href="ai-cloud-security-advanced-a5-detection-incident-response.html">次へ</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <h1>A4 高度なクラウド防御アーキテクチャ</h1>
+          <p class="lead">AWS、Google Cloud、Cloudflareを横断し、ID中心、ネットワーク最小化、ログ設計、ゼロトラスト、コスト制御をアーキテクチャとして読みます。</p>
+          <a class="button primary" href="#lab">上級演習へ</a>
+        </div>
+        <aside class="hero-panel">
+          <h3>到達目標</h3>
+          <ul><li>クラウドの信頼境界を描ける</li><li>IAMとネットワークを分けて評価できる</li><li>ログ設計を目的から逆算できる</li><li>コストと防御を同時に設計できる</li></ul>
+        </aside>
+      </div>
+    </section>
+    <div class="container">
+      <section class="section" id="mindset">
+        <h2>1. 上級者としての読み方</h2>
+        <p>クラウド上級では、公開IPを減らすだけでは不十分です。IDが強いか、権限が分離されているか、操作ログが残るか、データが分類されているか、障害時に復旧できるか、費用が暴走しないかを一つの設計として見ます。</p>
+        <div class="diagram" aria-label="高度なクラウド防御アーキテクチャの深掘り学習図">
+  <svg viewBox="0 0 1180 330" role="img" aria-labelledby="advanced-diagram-title">
+    <title id="advanced-diagram-title">高度なクラウド防御アーキテクチャの学習順序</title>
+    <rect width="1180" height="330" fill="#fbfdff"/>
+    <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#617083"/></marker></defs>
+    <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+      <g transform="translate(54,76)"><rect width="130" height="88" rx="8" fill="#e4f3f5" stroke="#b7dce2"/><text x="65" y="50" text-anchor="middle" font-size="17" font-weight="800" fill="#142033">ID</text></g><line x1="190" y1="120" x2="222" y2="198" stroke="#617083" stroke-width="2" marker-end="url(#arrow)"/><g transform="translate(238,158)"><rect width="130" height="88" rx="8" fill="#eef4f8" stroke="#d8e0ea"/><text x="65" y="50" text-anchor="middle" font-size="17" font-weight="800" fill="#142033">Network</text></g><line x1="374" y1="202" x2="406" y2="116" stroke="#617083" stroke-width="2" marker-end="url(#arrow)"/><g transform="translate(422,76)"><rect width="130" height="88" rx="8" fill="#fde7e4" stroke="#edb4ae"/><text x="65" y="50" text-anchor="middle" font-size="17" font-weight="800" fill="#142033">Data</text></g><line x1="558" y1="120" x2="590" y2="198" stroke="#617083" stroke-width="2" marker-end="url(#arrow)"/><g transform="translate(606,158)"><rect width="130" height="88" rx="8" fill="#fff1d8" stroke="#e6ca94"/><text x="65" y="50" text-anchor="middle" font-size="17" font-weight="800" fill="#142033">Control</text></g><line x1="742" y1="202" x2="774" y2="116" stroke="#617083" stroke-width="2" marker-end="url(#arrow)"/><g transform="translate(790,76)"><rect width="130" height="88" rx="8" fill="#eee8f7" stroke="#cfbfeb"/><text x="65" y="50" text-anchor="middle" font-size="17" font-weight="800" fill="#142033">Log</text></g><line x1="926" y1="120" x2="958" y2="198" stroke="#617083" stroke-width="2" marker-end="url(#arrow)"/><g transform="translate(974,158)"><rect width="130" height="88" rx="8" fill="#e4f6ec" stroke="#b8dfc8"/><text x="65" y="50" text-anchor="middle" font-size="17" font-weight="800" fill="#142033">Cost</text></g>
+      <text x="590" y="292" text-anchor="middle" font-size="18" font-weight="800" fill="#142033">上級編では、知識を「読解 → 判断 → 証拠 → 説明」へ変換する</text>
+    </g>
+  </svg>
+</div>
+      </section>
+      <section class="section" id="concepts">
+        <h2>2. 深掘り概念</h2>
+        <div class="grid three">
+          <div class="term"><h3>Identity Plane</h3><p>人間とサービスのID、権限、MFA、ロールを管理する面です。</p></div>
+<div class="term"><h3>Network Plane</h3><p>VPC、Subnet、Firewall、Security Group、Tunnel、Private Accessの面です。</p></div>
+<div class="term"><h3>Data Plane</h3><p>データの保存、暗号化、分類、バックアップ、削除を扱う面です。</p></div>
+<div class="term"><h3>Control Plane</h3><p>リソース作成や設定変更の操作面です。監査ログが重要です。</p></div>
+<div class="term"><h3>Observability</h3><p>ログ、メトリクス、トレース、アラートで状態を把握する仕組みです。</p></div>
+<div class="term"><h3>Cost Guardrail</h3><p>予算、上限、アラート、タグ、停止ルールなどの費用制御です。</p></div>
+        </div>
+      </section>
+      <section class="section" id="reading">
+        <h2>3. 読解とノート化</h2>
+        <div class="grid two">
+          <div class="card prompt">
+            <h3>読み方テンプレート</h3>
+            <pre><code>テーマ: 高度なクラウド防御アーキテクチャ
+1. この資料が扱うリスクは何か
+2. 守る資産は何か
+3. 前提条件は何か
+4. 実務で確認するログ・設定・証拠は何か
+5. 自分の過去経験に置き換えると何に当たるか
+6. AIの説明で裏取りが必要な点は何か</code></pre>
+          </div>
+          <div class="card prompt">
+            <h3>AIへの反証依頼</h3>
+            <pre><code>以下の私の理解について、
+誤解、抜け漏れ、危険な一般化、公式資料で確認すべき点を指摘してください。
+攻撃の実行手順ではなく、防御、設計、検知、報告の観点でお願いします。
+
+私の理解:
+（ここに学習メモを貼る）</code></pre>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="lab">
+        <h2>4. 上級演習</h2>
+        <div class="callout warn">
+          <h3>模擬実務課題</h3>
+          <p>AWS/GCP/Cloudflare混在の架空構成を、Identity Plane、Network Plane、Data Plane、Control Planeに分解してレビューします。</p>
+        </div>
+        <p>成果物は、構成図、判断メモ、証拠リスト、AIへの質問、採用しなかったAI提案、最終説明の6点で残します。実務がなくても、この6点を積み上げることで判断経験に近い学習ログを作れます。</p>
+      </section>
+      <section class="section" id="quiz">
+        <h2>5. 章末ミニテスト</h2>
+        <form class="grid" data-answers='{&quot;q1&quot;:&quot;a&quot;,&quot;q2&quot;:&quot;a&quot;,&quot;q3&quot;:&quot;a&quot;}' data-explanations='{&quot;q1&quot;:&quot;Control Planeでは設定変更やリソース操作の監査が重要です。&quot;,&quot;q2&quot;:&quot;予算アラートなどで費用暴走を抑えます。&quot;,&quot;q3&quot;:&quot;クラウドは複数の面に分けて見ると抜け漏れが減ります。&quot;}'>
+    <div class="quiz-card">
+      <h3>Q1. Control Planeで重視するものはどれですか。</h3>
+      <div class="quiz-options">
+        <label><input type="radio" name="q1" value="a"> 誰が設定変更したかの監査</label>
+<label><input type="radio" name="q1" value="b"> 画像の彩度</label>
+<label><input type="radio" name="q1" value="c"> HTML見出し</label>
+      </div>
+    </div>
+<div class="quiz-card">
+      <h3>Q2. Cost Guardrailの例はどれですか。</h3>
+      <div class="quiz-options">
+        <label><input type="radio" name="q2" value="a"> 予算アラートと高額リソース検知</label>
+<label><input type="radio" name="q2" value="b"> 全ログ削除</label>
+<label><input type="radio" name="q2" value="c"> 全ポート公開</label>
+      </div>
+    </div>
+<div class="quiz-card">
+      <h3>Q3. クラウド設計レビューで重要な分解はどれですか。</h3>
+      <div class="quiz-options">
+        <label><input type="radio" name="q3" value="a"> ID、Network、Data、Control、Log、Cost</label>
+<label><input type="radio" name="q3" value="b"> 色、音、文字</label>
+<label><input type="radio" name="q3" value="c"> ブラウザ履歴だけ</label>
+      </div>
+    </div>
+    <div>
+      <button class="primary" type="button" data-grade-quiz>採点する</button>
+      <div class="quiz-result" data-quiz-result aria-live="polite">まだ採点していません。</div>
+    </div>
+  </form>
+      </section>
+      <section class="section" id="explain">
+        <h2>6. 説明課題</h2>
+        <p>高度なクラウド防御アーキテクチャについて、初心者向け、エンジニア向け、経営者向けの3種類で説明を書き分けてください。</p>
+        <textarea class="review-box" aria-label="上級説明課題の回答欄"></textarea>
+      </section>
+      <p class="footer">上級別冊は、深い知識を実務判断へ変換するための教材です。</p>
+    </div>
+  </main>
+  <script src="ai-cloud-security-course.js"></script>
+</body>
+</html>

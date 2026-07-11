@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第10章 IaCと設定レビュー</title>
+  <link rel="stylesheet" href="ai-cloud-security-course.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-mark">10</span><span>IaCと設定レビュー</span></div>
+      <nav aria-label="章ナビゲーション">
+        <a href="ai-cloud-security-learning-plan.html">トップ</a>
+        <a href="#terms">用語</a>
+        <a href="#scenario">演習</a>
+        <a href="#quiz">ミニテスト</a>
+        <a href="ai-cloud-security-chapter-09-cloud-cost.html">前へ</a>
+        <a href="ai-cloud-security-chapter-11-reporting-audit.html">次へ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <h1>第10章 IaCと設定レビュー</h1>
+          <p class="lead">Terraform、Dockerfile、nginx、GitHub Actions、環境変数をAIと一緒に読み、危険な設定と高コストな設定を見つけます。</p>
+          <a class="button primary" href="#quiz">章末ミニテストへ</a>
+        </div>
+        <aside class="hero-panel">
+          <h3>この章の到達目標</h3>
+          <ul><li>設定ファイルを読む型を持つ</li><li>AIレビューの依頼文を作れる</li><li>差分レビューの観点を知る</li><li>修正案を安全に提案できる</li></ul>
+        </aside>
+      </div>
+    </section>
+
+    <div class="container">
+      <section class="section" id="overview">
+        <h2>1. この章で身につける視点</h2>
+        <p>Terraform、Dockerfile、nginx、GitHub Actions、環境変数をAIと一緒に読み、危険な設定と高コストな設定を見つけます。 学習では、まず用語を押さえ、次に構成を読み、最後にセキュリティ、コスト、AI活用、報告の順へ進めます。</p>
+        <div class="callout">
+          <h3>学習の約束</h3>
+          <p>AIの回答は便利ですが、最終判断は人間が行います。公式資料、設定画面、ログ、コマンド結果で裏取りする習慣をこの章でも使います。</p>
+        </div>
+        <div class="diagram" aria-label="IaCと設定レビューの学習フロー図">
+  <svg viewBox="0 0 1180 300" role="img" aria-labelledby="diagram-title">
+    <title id="diagram-title">IaCと設定レビューの学習フロー</title>
+    <rect width="1180" height="300" fill="#fbfdff"/>
+    <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#617083"/></marker></defs>
+    <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+      <g transform="translate(42,92)"><rect width="142" height="86" rx="8" fill="#e4f3f5" stroke="#b7dce2"/><text x="71" y="38" text-anchor="middle" font-size="18" font-weight="800" fill="#142033">用語</text><text x="71" y="62" text-anchor="middle" font-size="13" fill="#617083">理解を深める</text></g><line x1="192" y1="135" x2="220" y2="135" stroke="#617083" stroke-width="2" marker-end="url(#arrow)"/><g transform="translate(232,92)"><rect width="142" height="86" rx="8" fill="#eef4f8" stroke="#d8e0ea"/><text x="71" y="38" text-anchor="middle" font-size="18" font-weight="800" fill="#142033">構成</text><text x="71" y="62" text-anchor="middle" font-size="13" fill="#617083">理解を深める</text></g><line x1="382" y1="135" x2="410" y2="135" stroke="#617083" stroke-width="2" marker-end="url(#arrow)"/><g transform="translate(422,92)"><rect width="142" height="86" rx="8" fill="#fde7e4" stroke="#edb4ae"/><text x="71" y="38" text-anchor="middle" font-size="18" font-weight="800" fill="#142033">危険</text><text x="71" y="62" text-anchor="middle" font-size="13" fill="#617083">理解を深める</text></g><line x1="572" y1="135" x2="600" y2="135" stroke="#617083" stroke-width="2" marker-end="url(#arrow)"/><g transform="translate(612,92)"><rect width="142" height="86" rx="8" fill="#fff1d8" stroke="#e6ca94"/><text x="71" y="38" text-anchor="middle" font-size="18" font-weight="800" fill="#142033">コスト</text><text x="71" y="62" text-anchor="middle" font-size="13" fill="#617083">理解を深める</text></g><line x1="762" y1="135" x2="790" y2="135" stroke="#617083" stroke-width="2" marker-end="url(#arrow)"/><g transform="translate(802,92)"><rect width="142" height="86" rx="8" fill="#eee8f7" stroke="#cfbfeb"/><text x="71" y="38" text-anchor="middle" font-size="18" font-weight="800" fill="#142033">AI確認</text><text x="71" y="62" text-anchor="middle" font-size="13" fill="#617083">理解を深める</text></g><line x1="952" y1="135" x2="980" y2="135" stroke="#617083" stroke-width="2" marker-end="url(#arrow)"/><g transform="translate(992,92)"><rect width="142" height="86" rx="8" fill="#e4f6ec" stroke="#b8dfc8"/><text x="71" y="38" text-anchor="middle" font-size="18" font-weight="800" fill="#142033">報告</text><text x="71" y="62" text-anchor="middle" font-size="13" fill="#617083">理解を深める</text></g>
+      <text x="590" y="238" text-anchor="middle" font-size="18" font-weight="800" fill="#142033">各章で、知識を読んで終わらせず、判断と説明に変換する</text>
+    </g>
+  </svg>
+</div>
+      </section>
+
+      <section class="section" id="terms">
+        <h2>2. 重要用語</h2>
+        <div class="grid three">
+          <div class="term"><h3>Terraform</h3><p><strong>何か:</strong> クラウド構成をコードで管理します。</p><p><strong>注意:</strong> 差分と権限、公開範囲のレビューが重要です。</p></div>
+<div class="term"><h3>Dockerfile</h3><p><strong>何か:</strong> コンテナイメージの作り方です。</p><p><strong>注意:</strong> Secret混入、root実行、古いベースに注意します。</p></div>
+<div class="term"><h3>nginx</h3><p><strong>何か:</strong> Webサーバーやリバースプロキシです。</p><p><strong>注意:</strong> TLS、Header、Proxy設定を確認します。</p></div>
+<div class="term"><h3>GitHub Actions</h3><p><strong>何か:</strong> CI/CDを自動化します。</p><p><strong>注意:</strong> Token権限、Secret、外部Actionに注意します。</p></div>
+<div class="term"><h3>Environment Variables</h3><p><strong>何か:</strong> 設定値やSecretを渡す方法です。</p><p><strong>注意:</strong> ログ出力や公開に混ざらないようにします。</p></div>
+<div class="term"><h3>Diff Review</h3><p><strong>何か:</strong> 変更差分だけを見てリスクを判断します。</p><p><strong>注意:</strong> 小さな変更でも公開範囲が変わることがあります。</p></div>
+        </div>
+      </section>
+
+      <section class="section" id="scenario">
+        <h2>3. 実務を想定した見方</h2>
+        <p>TerraformでSecurity Groupが変更されたPull Requestを想定し、どの通信が新しく許可されたかをレビューします。</p>
+        <table>
+          <thead><tr><th>対象</th><th>確認すること</th><th>セキュリティ影響</th><th>コスト・運用影響</th></tr></thead>
+          <tbody><tr><td>Terraform</td><td>public ingress、IAM、storageを確認</td><td>公開ミス、過剰権限</td><td>高額リソース追加</td></tr>
+<tr><td>Dockerfile</td><td>root、Secret、更新状況を確認</td><td>権限過多、脆弱パッケージ</td><td>巨大イメージで転送増</td></tr>
+<tr><td>CI/CD</td><td>SecretとToken権限を確認</td><td>供給網リスク</td><td>誤デプロイや無駄な実行</td></tr></tbody>
+        </table>
+      </section>
+
+      <section class="section" id="ai">
+        <h2>4. AIと一緒に学ぶ</h2>
+        <div class="grid two">
+          <div class="card prompt">
+            <h3>調査プロンプト</h3>
+            <pre><code>私はAI支援型クラウド・セキュリティを学習中です。
+テーマ「IaCと設定レビュー」について、
+1. 重要用語
+2. 実務で見る設定
+3. セキュリティ上の危険
+4. コストや運用への影響
+5. 公式資料で確認すべきキーワード
+に分けて説明してください。</code></pre>
+          </div>
+          <div class="card prompt">
+            <h3>レビュー依頼プロンプト</h3>
+            <pre><code>次の設定や状況をレビューしてください。
+危険な点、コストが増える点、追加で確認すべきログ、
+初心者が誤解しやすい点、修正案を分けてください。
+
+対象:
+（ここに設定、ログ、構成メモを貼る）</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="exercise">
+        <h2>5. 演習</h2>
+        <div class="callout warn">
+          <h3>実務経験を補う課題</h3>
+          <p>架空のTerraform差分をAIにレビューさせる依頼文を作り、返答を公式資料で確認する手順を書きます。</p>
+        </div>
+        <p>演習後は「自分の判断」「AIからの助言」「公式資料で確認したこと」「まだ曖昧なこと」を4行で記録します。この記録が、経験不足を補う学習ログになります。</p>
+      </section>
+
+      <section class="section" id="quiz">
+        <h2>6. 章末ミニテスト</h2>
+        <p>採点後、間違えた問題は解説を読み、説明課題で自分の言葉に変換します。</p>
+        <form class="grid" data-answers='{&quot;q1&quot;:&quot;a&quot;,&quot;q2&quot;:&quot;a&quot;,&quot;q3&quot;:&quot;a&quot;}' data-explanations='{&quot;q1&quot;:&quot;Terraformでは公開範囲、権限、リソース差分を見ます。&quot;,&quot;q2&quot;:&quot;SecretをDockerfileやイメージに残すのは危険です。&quot;,&quot;q3&quot;:&quot;AIレビューは人間の検証とセットです。&quot;}'>
+    <div class="quiz-card">
+      <h3>Q1. Terraformレビューで重要な観点はどれですか。</h3>
+      <div class="quiz-options">
+        <label><input type="radio" name="q1" value="a"> 公開範囲、IAM、作成リソースの差分</label>
+<label><input type="radio" name="q1" value="b"> 文字色だけ</label>
+<label><input type="radio" name="q1" value="c"> コメントの長さだけ</label>
+      </div>
+    </div>
+<div class="quiz-card">
+      <h3>Q2. DockerfileにSecretを書く問題はどれですか。</h3>
+      <div class="quiz-options">
+        <label><input type="radio" name="q2" value="a"> イメージに秘密情報が残る可能性がある</label>
+<label><input type="radio" name="q2" value="b"> 必ず高速化する</label>
+<label><input type="radio" name="q2" value="c"> DNSが改善する</label>
+      </div>
+    </div>
+<div class="quiz-card">
+      <h3>Q3. AIレビューで重要な姿勢はどれですか。</h3>
+      <div class="quiz-options">
+        <label><input type="radio" name="q3" value="a"> 提案を差分と公式資料で確認する</label>
+<label><input type="radio" name="q3" value="b"> 提案をすべて自動適用する</label>
+<label><input type="radio" name="q3" value="c"> 危険なコマンドをすぐ実行する</label>
+      </div>
+    </div>
+    <div>
+      <button class="primary" type="button" data-grade-quiz>採点する</button>
+      <div class="quiz-result" data-quiz-result aria-live="polite">まだ採点していません。</div>
+    </div>
+  </form>
+      </section>
+
+      <section class="section" id="explain">
+        <h2>7. 説明課題</h2>
+        <p>「IaCと設定レビュー」で学んだ内容を、初心者向けに200字程度で説明してください。次にAIへ添削を依頼し、危険、コスト、確認方法が入っているかを見直します。</p>
+        <textarea class="review-box" aria-label="説明課題の回答欄"></textarea>
+        <div class="callout">
+          <h3>AI添削用プロンプト</h3>
+          <pre><code>以下は私の説明文です。
+1. 技術的に間違っている点
+2. 初心者に伝わりにくい点
+3. セキュリティ観点の不足
+4. コスト・運用観点の不足
+5. よりよい説明例
+に分けて添削してください。
+
+説明文:
+（ここに自分の文章を貼る）</code></pre>
+        </div>
+      </section>
+
+      <p class="footer">トップページの目次から全章へ戻れます。</p>
+    </div>
+  </main>
+  <script src="ai-cloud-security-course.js"></script>
+</body>
+</html>

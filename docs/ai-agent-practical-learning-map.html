@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIエージェント開発 実務学習ロードマップ</title>
+  <link rel="stylesheet" href="ai-security-docs.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand"><span class="brand-mark">道</span><span>AIエージェント実務学習ロードマップ</span></div>
+        <nav class="nav" aria-label="主要ナビゲーション">
+          <a href="index.html">目次</a>
+          <a href="#priority">優先順位</a>
+          <a href="#skills">学ぶ事項</a>
+          <a href="#plan">30日計画</a>
+          <a href="#templates">依頼文</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-inner">
+          <div>
+            <h1>AIエージェントで<br>システムを作る人の<br>実務学習ロードマップ</h1>
+            <p>Claude Code、Codex、CursorなどのAI開発エージェントを使う人が、<br>要件定義、設計、テスト、データ保護、公開判断まで学ぶための章です。</p>
+            <div class="hero-actions">
+              <a class="button primary" href="#priority">最優先から読む</a>
+              <a class="button" href="#templates">AIへの依頼文を見る</a>
+            </div>
+          </div>
+          <div class="hero-panel">
+            <h2 style="margin-top:0">この章の位置づけ</h2>
+            <p>AI開発では、プロンプトを書く力だけでは足りません。作る前に決める力、作った後に確かめる力、公開後に守る力が必要です。</p>
+            <p class="muted">本章では、非エンジニアや初学者がプログラマーと会話するための実務語彙と判断軸を身につけます。</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="container">
+        <section class="section" id="already">
+          <h2>この教材全体で学ぶこと</h2>
+          <div class="grid two">
+            <article class="card">
+              <h3>Git / GitHub</h3>
+              <p>分岐して試す、戻す、Pull Requestでレビューする、Actionsで自動チェックする流れを学びます。</p>
+              <a class="button" href="git-github-manual.html">Git / GitHub資料へ</a>
+            </article>
+            <article class="card">
+              <h3>コード承認</h3>
+              <p>差分、危険サイン、承認レベル、AIへの質問を学びます。初心者が最初に身につけるべき防御力です。</p>
+              <a class="button" href="ai-agent-beginner-approval-guide.html">承認判断資料へ</a>
+            </article>
+            <article class="card">
+              <h3>AIエージェント共通運用</h3>
+              <p>Claude Code、Codex、Cursorなどに共通する、権限、差分、テスト、人間承認点を学びます。</p>
+              <a class="button" href="ai-agent-common-operations.html">共通運用へ</a>
+            </article>
+            <article class="card">
+              <h3>クラウド・Web・セキュリティ基礎</h3>
+              <p>Web、Linux、クラウド、設定レビュー、監査報告までを広く学びます。</p>
+              <a class="button" href="ai-cloud-security-learning-plan.html">学習計画へ</a>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="priority">
+          <h2>学ぶべき優先順位</h2>
+          <p class="lead">全部を一気に覚える必要はありません。AIエージェント開発では、まず「作る前に決める力」「壊れた時に戻る力」「外へ出す前に確認する力」を優先します。</p>
+          <div class="flow" aria-label="追加学習の優先順位">
+            <div class="flow-node"><span>1</span><strong>要件定義</strong><br>何を作るかを固定する</div>
+            <div class="flow-node"><span>2</span><strong>設計の見方</strong><br>全体構造を把握する</div>
+            <div class="flow-node"><span>3</span><strong>テスト</strong><br>動いた証拠を残す</div>
+            <div class="flow-node"><span>4</span><strong>デバッグ</strong><br>原因を切り分ける</div>
+            <div class="flow-node"><span>5</span><strong>運用</strong><br>公開後に壊さない</div>
+          </div>
+          <div class="callout ok">
+            <h3>最短ルート</h3>
+            <p>初心者が最初に強くなるルートは、コードを大量に覚えることではありません。目的、入力、出力、保存先、失敗時、戻し方、テスト結果を毎回確認する習慣を作ることです。</p>
+          </div>
+        </section>
+
+        <section class="section" id="skills">
+          <h2>学ぶべき事項と実務で見るポイント</h2>
+          <p class="lead">ここからが追加カリキュラムです。各項目は「なぜ必要か」「実務で見る場所」「AIに頼むこと」「承認前の問い」で整理しています。</p>
+
+          <div class="grid two">
+            <article class="card">
+              <h3>1. 要件定義と受け入れ条件</h3>
+              <p><strong>なぜ必要か:</strong> AIは曖昧な依頼でもそれっぽく作れます。だから最初に「完成とは何か」を人間が固定します。</p>
+              <p><strong>見る場所:</strong> README、Issue、仕様メモ、PR説明、画面一覧、入力項目、業務フロー。</p>
+              <p><strong>見るポイント:</strong> 誰が使うか、何を入力するか、何が表示・保存・送信されるか、できないことは何か。</p>
+              <p><strong>承認前の問い:</strong> この変更は最初の目的に直接関係していますか。関係ない改善が混ざっていませんか。</p>
+            </article>
+
+            <article class="card">
+              <h3>2. システム全体像の読み方</h3>
+              <p><strong>なぜ必要か:</strong> 画面だけ直したつもりでも、API、DB、認証、外部サービスに影響することがあります。</p>
+              <p><strong>見る場所:</strong> フォルダ構成、ルーティング、API一覧、DBスキーマ、設定ファイル、環境変数。</p>
+              <p><strong>見るポイント:</strong> フロントエンド、バックエンド、DB、外部API、認証の境界を分けて説明できるか。</p>
+              <p><strong>承認前の問い:</strong> この変更はどの層に影響しますか。画面だけですか、保存や権限にも触れますか。</p>
+            </article>
+
+            <article class="card">
+              <h3>3. テストの種類と使い分け</h3>
+              <p><strong>なぜ必要か:</strong> AIの「動くはずです」は証拠ではありません。テスト結果、手動確認、再現手順が証拠です。</p>
+              <p><strong>見る場所:</strong> <code>test</code>、<code>spec</code>、<code>__tests__</code>、CI結果、PRの確認手順。</p>
+              <p><strong>見るポイント:</strong> 正常系、異常系、権限なし、空入力、重複、削除、外部API失敗を確認しているか。</p>
+              <p><strong>承認前の問い:</strong> どのテストを実行し、何が成功しましたか。手動確認だけなら、何を確認しましたか。</p>
+            </article>
+
+            <article class="card">
+              <h3>4. デバッグの基本</h3>
+              <p><strong>なぜ必要か:</strong> 壊れた時に闇雲に直すと、別の場所が壊れます。再現、切り分け、仮説、検証の順にします。</p>
+              <p><strong>見る場所:</strong> エラーメッセージ、ログ、スタックトレース、直前の差分、失敗した入力、実行コマンド。</p>
+              <p><strong>見るポイント:</strong> いつから壊れたか、毎回再現するか、1つ前の正常状態に戻せるか。</p>
+              <p><strong>承認前の問い:</strong> 原因は特定できていますか。それとも症状を隠しただけですか。</p>
+            </article>
+
+            <article class="card">
+              <h3>5. データ設計と個人情報</h3>
+              <p><strong>なぜ必要か:</strong> データは後から消しにくく、漏れると信用問題になります。最初から最小化して扱います。</p>
+              <p><strong>見る場所:</strong> DBテーブル、フォーム項目、CSV、ログ、エクスポート機能、バックアップ。</p>
+              <p><strong>見るポイント:</strong> 個人情報、機密情報、保存期間、削除方法、閲覧権限、ログ出力の有無。</p>
+              <p><strong>承認前の問い:</strong> この情報は本当に保存が必要ですか。ログやエラー画面に出ませんか。</p>
+            </article>
+
+            <article class="card">
+              <h3>6. 認証と認可</h3>
+              <p><strong>なぜ必要か:</strong> ログインできることと、見てよい情報だけ見えることは別です。特に管理画面は危険度が高いです。</p>
+              <p><strong>見る場所:</strong> ログイン処理、セッション、権限チェック、管理画面ルート、API middleware。</p>
+              <p><strong>見るポイント:</strong> 未ログイン、一般ユーザー、管理者で見える内容が分かれているか。</p>
+              <p><strong>承認前の問い:</strong> URLを直接開いた場合も権限チェックされますか。画面だけでなくAPI側でも止めていますか。</p>
+            </article>
+
+            <article class="card">
+              <h3>7. 依存関係とサプライチェーン</h3>
+              <p><strong>なぜ必要か:</strong> ライブラリ追加は便利ですが、外部コードを自社システムに入れる行為です。</p>
+              <p><strong>見る場所:</strong> <code>package.json</code>、<code>package-lock.json</code>、<code>requirements.txt</code>、<code>Gemfile</code>、Actions。</p>
+              <p><strong>見るポイント:</strong> 追加理由、保守状況、ライセンス、脆弱性、代替できる標準機能の有無。</p>
+              <p><strong>承認前の問い:</strong> このライブラリを入れない方法はありますか。バージョンは固定されていますか。</p>
+            </article>
+
+            <article class="card">
+              <h3>8. 環境変数と設定管理</h3>
+              <p><strong>なぜ必要か:</strong> ローカル、検証、本番で設定が混ざると、誤送信、誤削除、秘密情報漏えいが起きます。</p>
+              <p><strong>見る場所:</strong> <code>.env.example</code>、設定ファイル、CI/CD secrets、デプロイ設定。</p>
+              <p><strong>見るポイント:</strong> 本物の秘密情報が入っていないか、環境ごとに値が分かれているか。</p>
+              <p><strong>承認前の問い:</strong> 本番のキーやDB接続先を誤って使う可能性はありませんか。</p>
+            </article>
+
+            <article class="card">
+              <h3>9. リリースとロールバック</h3>
+              <p><strong>なぜ必要か:</strong> 作った後に安全に公開し、問題があれば戻せることまでが開発です。</p>
+              <p><strong>見る場所:</strong> release notes、deploy設定、タグ、mainブランチ、変更履歴、バックアップ。</p>
+              <p><strong>見るポイント:</strong> 何を公開するか、誰が承認するか、失敗時に何分で戻せるか。</p>
+              <p><strong>承認前の問い:</strong> 公開前チェックは終わっていますか。戻す手順は書かれていますか。</p>
+            </article>
+
+            <article class="card">
+              <h3>10. ログ、監視、障害対応</h3>
+              <p><strong>なぜ必要か:</strong> 公開後は「壊れない」より「壊れた時に早く気づき、戻せる」ことが重要です。</p>
+              <p><strong>見る場所:</strong> アプリログ、エラートラッキング、アクセスログ、通知、監視ダッシュボード。</p>
+              <p><strong>見るポイント:</strong> 何を記録するか、誰が見るか、個人情報を記録していないか。</p>
+              <p><strong>承認前の問い:</strong> エラーが起きたら誰が気づきますか。ログに秘密情報は出ませんか。</p>
+            </article>
+
+            <article class="card">
+              <h3>11. ドキュメントと引き継ぎ</h3>
+              <p><strong>なぜ必要か:</strong> AIとの会話だけに知識が残ると、後で再現できません。プロジェクト内に残します。</p>
+              <p><strong>見る場所:</strong> README、設計メモ、運用手順、ADR、Issue、PR説明、チェックリスト。</p>
+              <p><strong>見るポイント:</strong> 初めて見る人が起動、テスト、設定、戻し方を理解できるか。</p>
+              <p><strong>承認前の問い:</strong> この変更を知らない人が、1か月後に理由を追えますか。</p>
+            </article>
+
+            <article class="card">
+              <h3>12. AIエージェントへの指示設計</h3>
+              <p><strong>なぜ必要か:</strong> AIは指示が広いほど余計な変更を混ぜます。範囲、禁止事項、確認方法を先に渡します。</p>
+              <p><strong>見る場所:</strong> プロンプト、AGENTS.md、作業ログ、PR説明、権限設定。</p>
+              <p><strong>見るポイント:</strong> 触ってよいファイル、触ってはいけないファイル、実行してよいコマンド、人間承認点。</p>
+              <p><strong>承認前の問い:</strong> AIは目的外の変更をしていませんか。危険操作を勝手に進めていませんか。</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="review-map">
+          <h2>実務での確認マップ</h2>
+          <table>
+            <thead><tr><th>変更の種類</th><th>最初に見る場所</th><th>追加で見るポイント</th><th>判断</th></tr></thead>
+            <tbody>
+              <tr><td>画面の文言・見た目</td><td>変更ファイル、画面表示</td><td>他画面への影響、スマホ表示</td><td>比較的承認しやすい</td></tr>
+              <tr><td>フォーム追加</td><td>入力項目、保存先、バリデーション</td><td>空入力、長文、特殊文字、個人情報</td><td>テスト確認後に承認</td></tr>
+              <tr><td>DB変更</td><td>schema、migration、seed</td><td>既存データ、戻し方、バックアップ</td><td>慎重に確認</td></tr>
+              <tr><td>認証・権限</td><td>middleware、API、管理画面</td><td>一般ユーザーで直接URL/APIを叩いた場合</td><td>専門家確認推奨</td></tr>
+              <tr><td>外部API送信</td><td>送信先、送信データ、APIキー</td><td>同意、個人情報、失敗時、再送</td><td>慎重に確認</td></tr>
+              <tr><td>依存関係追加</td><td>パッケージ管理ファイル</td><td>ライセンス、脆弱性、保守状況</td><td>理由が弱ければ差し戻し</td></tr>
+              <tr><td>CI/CD・デプロイ</td><td>GitHub Actions、Secrets、権限</td><td>本番影響、トークン権限、外部Action</td><td>専門家確認推奨</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="section" id="plan">
+          <h2>30日学習計画</h2>
+          <div class="step-list">
+            <article class="step">
+              <div class="step-number">1</div>
+              <div>
+                <h3>1週目: Gitと差分を見る習慣</h3>
+                <p>毎日 <code>git status</code>、<code>git diff</code>、<code>git log --oneline</code> を見ます。AIに作業させる前後で、何が変わったかを説明させます。</p>
+                <p><strong>到達目標:</strong> 「この変更はどのファイルに、何行くらい入り、何のためか」を説明できる。</p>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-number">2</div>
+              <div>
+                <h3>2週目: 要件とテストをセットで書く</h3>
+                <p>作りたい機能ごとに、目的、利用者、入力、出力、失敗時、受け入れ条件を書きます。AIには必ずテスト観点も出させます。</p>
+                <p><strong>到達目標:</strong> 「何を作るか」と「何ができたら完成か」を分けて話せる。</p>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-number">3</div>
+              <div>
+                <h3>3週目: セキュリティとデータを見る</h3>
+                <p>フォーム、DB、ログ、API、環境変数を中心に見ます。個人情報、秘密情報、権限、外部送信の4点を重点確認します。</p>
+                <p><strong>到達目標:</strong> 危険な変更を「なんとなく怖い」ではなく、理由つきで止められる。</p>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-number">4</div>
+              <div>
+                <h3>4週目: リリース、監視、引き継ぎ</h3>
+                <p>公開前チェック、戻し方、ログ、README、運用手順を整えます。AIとの会話で決まったことをプロジェクト内の文書に残します。</p>
+                <p><strong>到達目標:</strong> 作ったものを公開・維持するための最低限の確認ができる。</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="conversation">
+          <h2>プログラマーと会話するための質問集</h2>
+          <div class="grid two">
+            <div class="card">
+              <h3>要件について</h3>
+              <ul>
+                <li>この機能の利用者は誰ですか。</li>
+                <li>成功時と失敗時の画面や処理はどうなりますか。</li>
+                <li>今回やらないことは何ですか。</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>設計について</h3>
+              <ul>
+                <li>フロントエンド、バックエンド、DBのどこを変えましたか。</li>
+                <li>既存機能への影響はどこですか。</li>
+                <li>この設計にした理由と、捨てた案は何ですか。</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>安全性について</h3>
+              <ul>
+                <li>個人情報や秘密情報は扱いますか。</li>
+                <li>権限がないユーザーはどこで止まりますか。</li>
+                <li>外部に送信されるデータはありますか。</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>公開判断について</h3>
+              <ul>
+                <li>何をテストしましたか。</li>
+                <li>問題が起きたらどう戻しますか。</li>
+                <li>公開後に誰がどう気づきますか。</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="templates">
+          <h2>AIにそのまま渡せる依頼文</h2>
+          <div class="grid two">
+            <article class="card">
+              <h3>作業開始前</h3>
+              <pre><code>これから実装する前に、以下を整理してください。
+1. 目的
+2. 利用者
+3. 入力
+4. 出力
+5. 保存されるデータ
+6. 失敗時の挙動
+7. 今回やらないこと
+8. 受け入れ条件
+9. セキュリティ上の注意点
+10. 触る予定のファイル</code></pre>
+            </article>
+
+            <article class="card">
+              <h3>実装後レビュー</h3>
+              <pre><code>今回の差分を承認者向けに説明してください。
+専門用語を使う場合は、初心者向けの説明も添えてください。
+
+1. 変更目的
+2. 変更ファイル
+3. 主要な処理の流れ
+4. データ保存・外部送信・削除の有無
+5. 認証・権限への影響
+6. テスト結果
+7. 失敗時の挙動
+8. 戻し方
+9. 承認前に人間が見るべき点</code></pre>
+            </article>
+
+            <article class="card">
+              <h3>セキュリティ確認</h3>
+              <pre><code>この変更をセキュリティ観点でレビューしてください。
+特に以下を確認してください。
+
+- 秘密情報がコード、ログ、エラーに出ていないか
+- 個人情報を不要に保存・送信していないか
+- 入力値検証があるか
+- 認証と認可が適切か
+- 依存関係追加のリスク
+- 本番環境への影響
+- 追加で人間確認すべき点</code></pre>
+            </article>
+
+            <article class="card">
+              <h3>デバッグ時</h3>
+              <pre><code>この不具合について、闇雲に修正せず、次の順で整理してください。
+
+1. 現象
+2. 再現手順
+3. 期待される動作
+4. 実際の動作
+5. 直前の変更
+6. 関係しそうなファイル
+7. 原因仮説
+8. 確認コマンド
+9. 最小修正案
+10. 修正後のテスト</code></pre>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="rubric">
+          <h2>理解度チェック</h2>
+          <table>
+            <thead><tr><th>レベル</th><th>できること</th><th>次の課題</th></tr></thead>
+            <tbody>
+              <tr><td>入門</td><td>AIの変更に対して、目的と差分を確認できる</td><td>ファイル種類ごとの危険度を覚える</td></tr>
+              <tr><td>初級</td><td>テスト、戻し方、秘密情報、個人情報を質問できる</td><td>認証、DB、外部APIの影響を見分ける</td></tr>
+              <tr><td>実務</td><td>PR説明を読み、承認・保留・差し戻しを理由つきで判断できる</td><td>チームの標準チェックリストを作る</td></tr>
+              <tr><td>会話可能</td><td>要件、設計、テスト、セキュリティ、運用を分けて議論できる</td><td>小さな設計レビューを主導する</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="section" id="sources">
+          <h2>参考にした外部資料</h2>
+          <p class="lead">このページは、以下の公式・定番資料の考え方を、AIエージェント利用者向けに実務化したものです。</p>
+          <ul>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development">MDN Learn web development</a>: Web開発の基礎。</li>
+            <li><a href="https://owasp.org/www-project-top-ten/">OWASP Top 10</a>: Webアプリケーションの主要リスク。</li>
+            <li><a href="https://owasp.org/www-project-code-review-guide/">OWASP Code Review Guide</a>: コードレビュー観点。</li>
+            <li><a href="https://csrc.nist.gov/Projects/ssdf">NIST Secure Software Development Framework</a>: 安全なソフトウェア開発の枠組み。</li>
+            <li><a href="https://docs.github.com/en/get-started">GitHub Docs Get started</a>: GitHub利用の公式導入資料。</li>
+            <li><a href="https://12factor.net/">The Twelve-Factor App</a>: 設定、依存関係、ログなどアプリ運用設計の基本。</li>
+            <li><a href="https://code.claude.com/docs/en/overview">Claude Code Docs</a>: エージェント型開発ツールの考え方。</li>
+            <li><a href="https://developers.openai.com/codex/cli">OpenAI Codex CLI Docs</a>: ローカルリポジトリで作業するAI開発エージェントの考え方。</li>
+            <li><a href="https://cursor.com/security">Cursor Security</a>: AIエディタ利用時のセキュリティとデータ保護。</li>
+          </ul>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <p>AIエージェント開発では、AIに作らせる力と同じくらい、人間が目的、差分、データ、テスト、公開判断を見る力が重要です。</p>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

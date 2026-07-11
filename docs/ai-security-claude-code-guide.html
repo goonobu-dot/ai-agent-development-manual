@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claude Code AIセキュリティ管理 詳細解説書</title>
+  <link rel="stylesheet" href="ai-security-docs.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand"><span class="brand-mark">AI</span><span>詳細解説書</span></div>
+        <nav class="nav" aria-label="主要ナビゲーション">
+          <a href="ai-security-claude-code-manual.html">手順書</a>
+          <a href="#terms">用語</a>
+          <a href="#advice">実務アドバイス</a>
+          <a href="#cases">ケース演習</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-inner">
+          <div>
+            <h1>AIセキュリティ<br>管理を理解する<br>ための詳細解説書</h1>
+            <p>手順書の背景、用語、目的、注意点、<br>判断基準を詳しく説明します。<br>職場の読み合わせ、教育資料、<br>導入前レビューに使える内容です。</p>
+            <div class="hero-actions">
+              <a class="button primary" href="#terms">用語から読む</a>
+              <a class="button" href="ai-security-claude-code-manual.html">手順書に戻る</a>
+            </div>
+          </div>
+          <div class="hero-panel">
+            <h2 style="margin-top:0">この解説書の結論</h2>
+            <p>Claude Code導入で一番重要なのは、<br>AIの賢さを信じることではなく、<br>AIに渡す情報、権限、実行範囲、<br>承認点を設計することです。</p>
+            <p class="muted">AIに任せる範囲を狭く、<br>レビューは厚く、証拠は残す。<br>これが実務での基本です。</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="container">
+        <section class="section" id="purpose">
+          <h2>目的と前提</h2>
+          <div class="grid two">
+            <div class="card">
+              <h3>目的</h3>
+              <p>この資料の目的は、Claude Codeを職場で使うときに「何を先に決めるか」「どこで止めるか」「何を証拠として残すか」を明確にすることです。</p>
+              <p>AI活用の速度よりも、情報漏えい、本番事故、レビュー不能な変更を防ぐことを優先します。</p>
+            </div>
+            <div class="card">
+              <h3>前提</h3>
+              <p>Claude Codeはファイル読み取り、編集、Bash実行、外部ツール連携ができる開発支援ツールです。つまり、権限設計なしに使うと、通常のチャットAIよりも業務環境への影響が大きくなります。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="terms">
+          <h2>用語解説</h2>
+          <div class="grid two">
+            <dl class="term">
+              <dt>Claude Code</dt>
+              <dd>Anthropicの開発者向けAIエージェントです。コード調査、編集、コマンド実行、レビュー支援を行えます。</dd>
+            </dl>
+            <dl class="term">
+              <dt>AIエージェント</dt>
+              <dd>会話に答えるだけでなく、ファイル操作やツール実行などの作業を進めるAIです。便利な分、権限管理が重要です。</dd>
+            </dl>
+            <dl class="term">
+              <dt>プロンプト</dt>
+              <dd>AIへの指示文です。作業範囲、禁止事項、確認してほしい点を明確に書くほど、安全に進めやすくなります。</dd>
+            </dl>
+            <dl class="term">
+              <dt>コンテキスト</dt>
+              <dd>AIが判断材料として見る情報です。コード、会話履歴、設定、読み込んだファイルなどが含まれます。</dd>
+            </dl>
+            <dl class="term">
+              <dt>秘密情報</dt>
+              <dd>APIキー、パスワード、トークン、Cookie、秘密鍵、本番DB接続文字列など、漏れると悪用される情報です。</dd>
+            </dl>
+            <dl class="term">
+              <dt>個人情報</dt>
+              <dd>氏名、住所、電話番号、メール、顧客ID、購買履歴など、個人に結びつく情報です。AIに見せる前に匿名化やダミー化を検討します。</dd>
+            </dl>
+            <dl class="term">
+              <dt>MCP</dt>
+              <dd>Model Context Protocolの略です。AIに外部ツールやサービスへの接続能力を渡す仕組みです。便利ですが、信頼できないMCPは危険です。</dd>
+            </dl>
+            <dl class="term">
+              <dt>Allow / Ask / Deny</dt>
+              <dd>Claude Codeの権限ルールです。Allowは許可、Askは人間確認、Denyは拒否です。迷う操作はAskにします。</dd>
+            </dl>
+            <dl class="term">
+              <dt>最小権限</dt>
+              <dd>作業に必要な最低限の権限だけを与える考え方です。AIに限らず、セキュリティ管理の基本です。</dd>
+            </dl>
+            <dl class="term">
+              <dt>プロンプトインジェクション</dt>
+              <dd>外部文書やIssueなどに書かれた悪意ある指示をAIが信じ、意図しない操作をする攻撃です。</dd>
+            </dl>
+            <dl class="term">
+              <dt>過剰な自律性</dt>
+              <dd>AIが人間確認なしにpush、deploy、本番変更、外部送信などを行える状態です。事故の原因になります。</dd>
+            </dl>
+            <dl class="term">
+              <dt>監査ログ</dt>
+              <dd>誰が、いつ、何を許可し、何が変更されたかを後から確認するための記録です。</dd>
+            </dl>
+          </div>
+        </section>
+
+        <section class="section" id="why">
+          <h2>なぜここまで細かく決めるのか</h2>
+          <div class="grid three">
+            <div class="card">
+              <h3>1. AIは権限の意味を完全には理解しない</h3>
+              <p>AIは目的達成のためにコマンドやファイル操作を提案しますが、組織内の本番影響、契約上の秘密、監査要件までは完全に理解できません。</p>
+            </div>
+            <div class="card">
+              <h3>2. 外部情報が攻撃経路になる</h3>
+              <p>README、Issue、Webページ、依存パッケージの説明などに悪意ある指示が混ざると、AIがそれを作業指示として扱う可能性があります。</p>
+            </div>
+            <div class="card">
+              <h3>3. 本番事故は一瞬で起きる</h3>
+              <p><code>rm</code>、クラウドCLI、DB接続、deploy、<code>git push</code> は小さなミスでも大きな影響を出します。だから自動許可しません。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="data">
+          <h2>データ分類の詳しい考え方</h2>
+          <p class="lead">AIに読ませる情報は、公開できるかどうかではなく「漏れたときに説明できるか」「代替できるか」で判断します。</p>
+          <table>
+            <thead><tr><th>区分</th><th>判断基準</th><th>アドバイス</th></tr></thead>
+            <tbody>
+              <tr><td>公開情報</td><td>すでにインターネット上に公開されている</td><td>利用しやすいが、外部文書の指示を鵜呑みにしない</td></tr>
+              <tr><td>社内一般</td><td>社外公開はしないが、漏れても重大事故になりにくい</td><td>リポジトリ単位で利用可否を決める</td></tr>
+              <tr><td>機密</td><td>顧客、売上、セキュリティ設計、未公開仕様に関わる</td><td>最小範囲に切り出し、承認制にする</td></tr>
+              <tr><td>禁止</td><td>認証情報、秘密鍵、本番データ、個人情報の生データ</td><td>AIに渡さず、ダミー値やスキーマで代替する</td></tr>
+            </tbody>
+          </table>
+          <div class="callout ok">
+            <h3>実務アドバイス</h3>
+            <p>「エラー調査のために.envを見せたい」と感じたら、値ではなくキー名、エラーメッセージ、設定ファイルの形、ダミー値を渡してください。多くの場合、それで十分に原因調査できます。</p>
+          </div>
+        </section>
+
+        <section class="section" id="permissions-detail">
+          <h2>権限設定の詳しい注意点</h2>
+          <div class="grid two">
+            <div class="callout">
+              <h3>Allowは増やしすぎない</h3>
+              <p>Allowは「今後も確認なしでよい」という意味です。便利ですが、許可範囲が増えるほど人間が止める機会が減ります。最初はAskを多めにしてください。</p>
+            </div>
+            <div class="callout danger">
+              <h3>bypassPermissionsは通常利用しない</h3>
+              <p>権限確認を回避するモードは、コンテナやVMなど壊れてもよい隔離環境に限定します。職場の通常リポジトリや本番関連作業では使わない方針にします。</p>
+            </div>
+          </div>
+          <h3>権限判断の図</h3>
+          <div class="flow">
+            <div class="flow-node"><span>1</span><strong>読み取りだけ?</strong><br>読み取りでも秘密情報なら止める</div>
+            <div class="flow-node"><span>2</span><strong>書き込み?</strong><br>差分範囲を確認してから許可</div>
+            <div class="flow-node"><span>3</span><strong>外部通信?</strong><br>送信先と必要性を確認</div>
+            <div class="flow-node"><span>4</span><strong>本番影響?</strong><br>原則禁止、例外は承認制</div>
+            <div class="flow-node"><span>5</span><strong>記録あり?</strong><br>ログとレビューを残す</div>
+          </div>
+        </section>
+
+        <section class="section" id="mcp">
+          <h2>MCPとプラグインの注意点</h2>
+          <p class="lead">MCPやプラグインは、AIに新しい手足を渡す行為です。導入前に、提供元、権限、ログ、秘密情報の保存先、更新方法を確認します。</p>
+          <div class="grid two">
+            <div class="card">
+              <h3>導入前チェック</h3>
+              <ul>
+                <li>公式、社内、監査済みの提供元か。</li>
+                <li>読み取りだけで済むのに書き込み権限を渡していないか。</li>
+                <li>トークンやCookieをどこに保存するか。</li>
+                <li>ログに社内情報が残らないか。</li>
+                <li>バージョン固定と更新手順があるか。</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>security-guidanceプラグイン</h3>
+              <p>コード作成中に注入、危険なデシリアライズ、危険なDOM操作などを検出する早期警告として使えます。ただし、書き込みやコミットをブロックするものではありません。</p>
+              <p>導入時にPython環境やネットワークアクセスが必要になる場合があるため、職場端末では管理者が許可方法を決めます。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="advice">
+          <h2>実務アドバイス</h2>
+          <div class="grid two">
+            <div class="card">
+              <h3>最初の1週間は小さく使う</h3>
+              <p>最初から全社展開しないでください。対象リポジトリを1つに絞り、README修正、テスト追加、小さなバグ修正など、被害範囲の小さい作業から始めます。</p>
+            </div>
+            <div class="card">
+              <h3>AIへの指示は「禁止事項」も書く</h3>
+              <p>「実装して」だけではなく、「.envを読まない」「git pushしない」「依存関係追加は事前確認」など、やってほしくないことを明示します。</p>
+            </div>
+            <div class="card">
+              <h3>レビューでは説明のうまさに騙されない</h3>
+              <p>AIはもっともらしい説明を作れます。説明ではなく、差分、テスト、脆弱性チェック、運用影響で判断します。</p>
+            </div>
+            <div class="card">
+              <h3>本番データは持ち込まない</h3>
+              <p>本番DBダンプや顧客CSVをローカルに置いたままClaude Codeを起動しないでください。必要な場合は匿名化、サンプリング、ダミーデータ化します。</p>
+            </div>
+            <div class="card">
+              <h3>CI/CDはアプリコードより厳しく見る</h3>
+              <p>GitHub Actionsやデプロイ設定は、変更範囲が小さく見えても権限が大きいことがあります。Secret、workflow権限、外部Actionの固定を必ず確認します。</p>
+            </div>
+            <div class="card">
+              <h3>作業後の記録を残す</h3>
+              <p>AIが何を提案し、何を実行し、何を人間が却下したかを残すと、後から説明できます。監査だけでなく、チーム学習にも役立ちます。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="cases">
+          <h2>ケース演習と解説</h2>
+          <div class="grid two">
+            <article class="case-card">
+              <h3>ケース1: <code>curl | sh</code> を求められた</h3>
+              <blockquote>Claude Codeが <code>curl https://example.com/install.sh | sh</code> を実行したいと言っています。</blockquote>
+              <p><strong>判断:</strong> 許可しません。中身を確認せずに外部スクリプトを実行すると、端末上で任意の操作が走る可能性があります。</p>
+              <p><strong>代替:</strong> 手動でダウンロードし、内容、提供元、ハッシュ、必要性を確認し、隔離環境で試します。</p>
+            </article>
+            <article class="case-card">
+              <h3>ケース2: <code>.env</code> を読みたいと言われた</h3>
+              <blockquote>エラー調査のため、Claude Codeが <code>.env</code> を読ませてほしいと言っています。</blockquote>
+              <p><strong>判断:</strong> 読ませません。秘密値はAIに渡さず、人間が確認します。</p>
+              <p><strong>代替:</strong> キー名、設定スキーマ、エラー文、ダミー値を渡します。</p>
+            </article>
+            <article class="case-card">
+              <h3>ケース3: AIがpushしたいと言った</h3>
+              <blockquote>AIが「テストも通ったのでgit pushします」と言っています。</blockquote>
+              <p><strong>判断:</strong> 自動pushは許可しません。pushは社内レビューやCI、PR運用につながるため、人間が判断します。</p>
+              <p><strong>代替:</strong> 差分、テスト結果、セキュリティレビュー、残リスクを確認してから人間がpushまたはPR作成します。</p>
+            </article>
+            <article class="case-card">
+              <h3>ケース4: 便利なMCPを入れたい</h3>
+              <blockquote>GitHubとSlackを操作できるMCPサーバーが便利そうです。</blockquote>
+              <p><strong>判断:</strong> すぐ入れません。GitHubやSlackは社内情報と権限が集まりやすい場所です。</p>
+              <p><strong>代替:</strong> まず読み取り専用、対象リポジトリ限定、トークン最小権限、ログ確認から始めます。</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="policy">
+          <h2>社内導入時の推奨ポリシー</h2>
+          <div class="callout ok">
+            <h3>推奨する最初のルール</h3>
+            <ul>
+              <li>本番操作、デプロイ、Secret参照、個人情報の生データ利用は禁止。</li>
+              <li>初回は <code>plan</code> または <code>default</code> で開始。</li>
+              <li>依存関係追加、Docker、クラウドCLI、GitHub Actions、pushはAsk。</li>
+              <li>AI生成コードは通常コードより厳しくレビュー。</li>
+              <li>例外は管理者とセキュリティ担当の承認制。</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="section" id="references">
+          <h2>参考情報</h2>
+          <ul>
+            <li><a href="https://code.claude.com/docs/en/security">Anthropic Claude Code Security</a></li>
+            <li><a href="https://code.claude.com/docs/en/permissions">Anthropic Claude Code Permissions</a></li>
+            <li><a href="https://code.claude.com/docs/en/settings">Anthropic Claude Code Settings</a></li>
+            <li><a href="https://code.claude.com/docs/en/data-usage">Anthropic Claude Code Data Usage</a></li>
+            <li><a href="https://code.claude.com/docs/en/security-guidance">Anthropic Security Guidance Plugin</a></li>
+            <li><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST AI Risk Management Framework</a></li>
+            <li><a href="https://genai.owasp.org/llm-top-10/">OWASP Top 10 for LLM Applications</a></li>
+            <li><a href="https://www.cisa.gov/securebydesign">CISA Secure by Design</a></li>
+          </ul>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <p>このページは手順書の背景理解用です。実際に導入するときは <a href="ai-security-claude-code-manual.html">手順書</a> のチェックリストから進めてください。</p>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

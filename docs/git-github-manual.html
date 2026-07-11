@@ -1,0 +1,914 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Git / GitHub 詳細マニュアル</title>
+  <link rel="stylesheet" href="ai-security-docs.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand"><span class="brand-mark">Git</span><span>Git / GitHub 詳細マニュアル</span></div>
+        <nav class="nav" aria-label="主要ナビゲーション">
+          <a href="#git-only">Gitだけ運用</a>
+          <a href="#branch">ブランチ</a>
+          <a href="#worktree">worktree</a>
+          <a href="#github">GitHub</a>
+          <a href="#github-adoption">導入手順</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-inner">
+          <div>
+            <h1>Gitで戻れる状態を作り<br>GitHubでレビューと共有を<br>強くするマニュアル</h1>
+            <p>まずGitで「分岐して試す」を覚え、<br>次にGitHubでPull Request、Issue、Actions、<br>保護ルールを使える状態を目指します。</p>
+            <div class="hero-actions">
+              <a class="button primary" href="#quick-start">最短手順を見る</a>
+              <a class="button" href="#github">GitHubの仕組みを見る</a>
+            </div>
+          </div>
+          <div class="hero-panel" aria-label="Git運用の目的">
+            <div class="threat-card">
+              <div class="threat-row"><strong>保存</strong><span>戻れる地点をcommitで作る</span></div>
+              <div class="threat-row"><strong>分岐</strong><span>試作用branchで安全に変更する</span></div>
+              <div class="threat-row"><strong>比較</strong><span>diffで何が変わったか確認する</span></div>
+              <div class="threat-row"><strong>採否</strong><span>良ければmerge、ダメならbranchを削除する</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="container">
+        <section class="section" id="summary">
+          <h2>まず結論</h2>
+          <div class="callout ok">
+            <h3>GitとGitHubは役割が違います</h3>
+            <p>Gitは履歴と分岐を作る道具です。GitHubは、その履歴をチームで見て、レビューし、自動テストし、証跡を残す場所です。1人の実験はGitだけでもできますが、職場で品質と安全性を上げるならGitHubの価値は大きいです。</p>
+          </div>
+          <div class="flow" aria-label="Git実験フロー図">
+            <div class="flow-node"><span>1</span><strong>現在地を保存</strong><br><code>git commit</code></div>
+            <div class="flow-node"><span>2</span><strong>枝を作る</strong><br><code>git switch -c</code></div>
+            <div class="flow-node"><span>3</span><strong>試作する</strong><br>Claude Codeや人間が変更</div>
+            <div class="flow-node"><span>4</span><strong>差分を見る</strong><br><code>git diff</code></div>
+            <div class="flow-node"><span>5</span><strong>採否を決める</strong><br>mergeまたは削除</div>
+          </div>
+        </section>
+
+        <section class="section" id="terms">
+          <h2>用語を先に理解する</h2>
+          <div class="grid two">
+            <dl class="term">
+              <dt>Git</dt>
+              <dd>ファイルの変更履歴をローカルで管理する道具です。いつ、何を、なぜ変えたかを記録できます。</dd>
+            </dl>
+            <dl class="term">
+              <dt>GitHub</dt>
+              <dd>Gitリポジトリをクラウドで共有し、Pull Request、Issue、Actions、セキュリティ機能などを使える開発プラットフォームです。Gitそのものとは別物ですが、Gitを職場運用に乗せるための強力な土台です。</dd>
+            </dl>
+            <dl class="term">
+              <dt>repository / リポジトリ</dt>
+              <dd>Gitで管理されているプロジェクトフォルダです。中に <code>.git</code> という履歴管理用フォルダがあります。</dd>
+            </dl>
+            <dl class="term">
+              <dt>commit / コミット</dt>
+              <dd>その時点の変更を履歴として保存することです。「戻れる地点」を作る操作だと考えるとわかりやすいです。</dd>
+            </dl>
+            <dl class="term">
+              <dt>branch / ブランチ</dt>
+              <dd>作業の枝です。元の安定版を残したまま、試作用の別ルートで変更できます。</dd>
+            </dl>
+            <dl class="term">
+              <dt>main</dt>
+              <dd>多くのプロジェクトで使われる標準ブランチ名です。安定版、基準線、本線として扱います。</dd>
+            </dl>
+            <dl class="term">
+              <dt>diff</dt>
+              <dd>変更前と変更後の差分です。AIが何を変えたかを確認する最重要コマンドです。</dd>
+            </dl>
+            <dl class="term">
+              <dt>merge</dt>
+              <dd>試作用ブランチの変更を本線に取り込むことです。良い変更だけを採用するときに使います。</dd>
+            </dl>
+            <dl class="term">
+              <dt>worktree</dt>
+              <dd>同じGit履歴から、別ブランチを別フォルダとして取り出す機能です。AIに元フォルダを触らせたくない場合に便利です。</dd>
+            </dl>
+            <dl class="term">
+              <dt>remote</dt>
+              <dd>GitHubや社内サーバーなど、外部にあるGit置き場です。共有が不要なら最初はなくて構いません。</dd>
+            </dl>
+            <dl class="term">
+              <dt>Pull Request / PR</dt>
+              <dd>変更を本線へ取り込む前に、差分、説明、コメント、承認、CI結果をまとめて確認するGitHubのレビュー単位です。</dd>
+            </dl>
+            <dl class="term">
+              <dt>Issue</dt>
+              <dd>バグ、要望、作業メモ、調査事項を管理するチケットです。コード変更の前に「何を直すか」を整理できます。</dd>
+            </dl>
+            <dl class="term">
+              <dt>GitHub Actions</dt>
+              <dd>pushやPull Requestをきっかけに、テスト、ビルド、チェック、デプロイなどを自動実行する仕組みです。</dd>
+            </dl>
+            <dl class="term">
+              <dt>Branch protection / Rulesets</dt>
+              <dd>mainへ直接pushさせない、PRレビュー必須、テスト成功必須などのルールを設定する仕組みです。</dd>
+            </dl>
+          </div>
+        </section>
+
+        <section class="section" id="git-only">
+          <h2>Gitだけでできること</h2>
+          <div class="grid two">
+            <div class="card">
+              <h3>できること</h3>
+              <ul>
+                <li>変更履歴を残す</li>
+                <li>過去の状態に戻る</li>
+                <li>試作用ブランチを作る</li>
+                <li>AIが変更した差分を見る</li>
+                <li>良い変更だけ本線に取り込む</li>
+                <li>失敗した実験ブランチを捨てる</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>GitHubがないと弱いこと</h3>
+              <ul>
+                <li>複数人でのクラウド共有</li>
+                <li>ブラウザ上のPull Requestレビュー</li>
+                <li>Issue管理</li>
+                <li>GitHub Actionsによる自動テスト</li>
+                <li>クラウド上のバックアップ</li>
+              </ul>
+            </div>
+          </div>
+          <div class="callout">
+            <h3>現実的な判断</h3>
+            <p>社内でGitHubに慣れている人が少ないなら、最初はGitHubを覚えるよりも、Gitの「commit」「branch」「diff」「merge」「捨てる」を覚える方が効果があります。目的に対して道具を小さく保つのがコツです。</p>
+          </div>
+        </section>
+
+        <section class="section" id="quick-start">
+          <h2>最短手順: AI実験用ブランチを作る</h2>
+          <p class="lead">既存プロジェクトで、Claude Codeや人間が試作する前に使う基本手順です。</p>
+          <div class="step-list">
+            <article class="step">
+              <div class="step-number">1</div>
+              <div>
+                <h3>Git管理を始める</h3>
+                <p>まだGit管理していないプロジェクトなら、プロジェクトフォルダで最初に実行します。</p>
+                <pre><code>git init
+git status</code></pre>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-number">2</div>
+              <div>
+                <h3>戻れる地点を作る</h3>
+                <p>AIに触らせる前に、現在の安定状態をcommitします。</p>
+                <pre><code>git add .
+git commit -m "baseline before AI experiment"</code></pre>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-number">3</div>
+              <div>
+                <h3>試作用ブランチを作る</h3>
+                <pre><code>git switch -c experiment/claude-test-001</code></pre>
+                <p><code>experiment/</code> を付けると、あとで試作用だとわかりやすくなります。</p>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-number">4</div>
+              <div>
+                <h3>Claude Codeに作業させる</h3>
+                <p>このブランチ上で変更します。作業後は、必ず差分を見ます。</p>
+                <pre><code>git status --short
+git diff</code></pre>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-number">5</div>
+              <div>
+                <h3>良ければ採用する</h3>
+                <pre><code>git add .
+git commit -m "experiment: test claude change"
+git switch main
+git merge experiment/claude-test-001</code></pre>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-number">6</div>
+              <div>
+                <h3>ダメなら捨てる</h3>
+                <pre><code>git switch main
+git branch -D experiment/claude-test-001</code></pre>
+                <p>本線の <code>main</code> は残り、試作用ブランチだけ消えます。</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="branch">
+          <h2>ブランチ運用を詳しく理解する</h2>
+          <div class="grid two">
+            <div class="card">
+              <h3>基本コマンド</h3>
+              <pre><code># 今いるブランチを見る
+git branch
+
+# ブランチ一覧を詳しく見る
+git branch -vv
+
+# 新しいブランチを作って移動
+git switch -c experiment/name
+
+# 既存ブランチへ移動
+git switch main
+
+# ブランチを削除
+git branch -D experiment/name</code></pre>
+            </div>
+            <div class="card">
+              <h3>命名ルール例</h3>
+              <table>
+                <thead><tr><th>名前</th><th>用途</th></tr></thead>
+                <tbody>
+                  <tr><td><code>experiment/claude-001</code></td><td>AI試作</td></tr>
+                  <tr><td><code>fix/login-error</code></td><td>バグ修正</td></tr>
+                  <tr><td><code>feature/customer-report</code></td><td>新機能</td></tr>
+                  <tr><td><code>backup/before-refactor</code></td><td>大きな変更前の退避</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="callout warning">
+            <h3>注意: commitしていない変更はブランチ移動時に付いてくることがあります</h3>
+            <p>Gitは、未commitの変更を作業中の荷物として扱います。ブランチを切る前、移動する前は <code>git status</code> で確認してください。不安なら先にcommitするのが安全です。</p>
+          </div>
+        </section>
+
+        <section class="section" id="worktree">
+          <h2>おすすめ: worktreeでAI用フォルダを分ける</h2>
+          <p class="lead">AIに元の安定フォルダを触らせたくない場合は、<code>git worktree</code> がかなり使いやすいです。同じ履歴から、試作用ブランチを別フォルダとして作れます。</p>
+          <div class="grid two">
+            <div class="card">
+              <h3>作成</h3>
+              <pre><code># 元プロジェクトで実行
+git status
+git add .
+git commit -m "safe point before AI work"
+
+# 1つ上の階層にAI実験用フォルダを作る
+git worktree add ../my-project-ai-test -b experiment/claude-001</code></pre>
+            </div>
+            <div class="card">
+              <h3>削除</h3>
+              <pre><code># ダメだった場合
+git worktree remove ../my-project-ai-test --force
+git branch -D experiment/claude-001</code></pre>
+            </div>
+          </div>
+          <div class="flow" aria-label="worktree運用図">
+            <div class="flow-node"><span>1</span><strong>元フォルダ</strong><br><code>my-project/</code><br>安定版</div>
+            <div class="flow-node"><span>2</span><strong>別フォルダ</strong><br><code>my-project-ai-test/</code><br>AI実験用</div>
+            <div class="flow-node"><span>3</span><strong>AI作業</strong><br>試作用だけ変更</div>
+            <div class="flow-node"><span>4</span><strong>確認</strong><br>差分とテストを見る</div>
+            <div class="flow-node"><span>5</span><strong>採否</strong><br>mergeまたは削除</div>
+          </div>
+          <div class="callout ok">
+            <h3>実務アドバイス</h3>
+            <p>Claude Codeに作業させるなら、通常ブランチよりworktreeの方が心理的に安全です。元フォルダを開かず、AI実験用フォルダだけをClaude Codeに渡せば、作業範囲を自然に分けられます。</p>
+          </div>
+        </section>
+
+        <section class="section" id="diff-log">
+          <h2>履歴と差分を見る</h2>
+          <div class="grid two">
+            <div class="card">
+              <h3>履歴を見る</h3>
+              <pre><code># 1行で履歴を見る
+git log --oneline
+
+# 変更ファイル数も見る
+git log --stat
+
+# グラフでブランチを見る
+git log --oneline --graph --decorate --all</code></pre>
+            </div>
+            <div class="card">
+              <h3>差分を見る</h3>
+              <pre><code># 未commitの差分
+git diff
+
+# staged済みの差分
+git diff --staged
+
+# mainとの差分
+git diff main...experiment/claude-001
+
+# 特定commitの中身
+git show &lt;commit-id&gt;</code></pre>
+            </div>
+          </div>
+          <div class="callout">
+            <h3>AI作業後の確認ポイント</h3>
+            <ul>
+              <li>不要なファイルが増えていないか。</li>
+              <li>設定ファイルや認証情報を触っていないか。</li>
+              <li>テストやREADMEだけのつもりが、アプリ本体を大きく変えていないか。</li>
+              <li>削除されたファイルが意図通りか。</li>
+              <li>依存関係が勝手に追加されていないか。</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="section" id="undo">
+          <h2>戻し方の整理</h2>
+          <table>
+            <thead><tr><th>状況</th><th>使う操作</th><th>例</th><th>注意</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>試作用ブランチを丸ごと捨てたい</td>
+                <td>ブランチ削除</td>
+                <td><code>git branch -D experiment/name</code></td>
+                <td>mainへ戻ってから削除する</td>
+              </tr>
+              <tr>
+                <td>未commitの変更を全部捨てたい</td>
+                <td>restore</td>
+                <td><code>git restore .</code></td>
+                <td>戻せないので実行前に <code>git diff</code></td>
+              </tr>
+              <tr>
+                <td>特定ファイルだけ戻したい</td>
+                <td>restore file</td>
+                <td><code>git restore path/to/file</code></td>
+                <td>対象ファイルを間違えない</td>
+              </tr>
+              <tr>
+                <td>commit済みの変更を打ち消したい</td>
+                <td>revert</td>
+                <td><code>git revert &lt;commit-id&gt;</code></td>
+                <td>履歴を残したまま打ち消す</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="callout danger">
+            <h3><code>reset --hard</code> は最初は封印でよい</h3>
+            <p><code>git reset --hard</code> は強力ですが、未保存の変更を消します。慣れるまでは、実験ブランチやworktreeを捨てる運用の方が安全です。どうしても使う場合は、事前に <code>git status</code> と <code>git diff</code> を確認してください。</p>
+          </div>
+        </section>
+
+        <section class="section" id="ai-workflow">
+          <h2>Claude Codeと組み合わせる運用</h2>
+          <div class="step-list">
+            <article class="step">
+              <div class="step-number">1</div>
+              <div>
+                <h3>AIに渡す前にsafe pointを作る</h3>
+                <pre><code>git status
+git add .
+git commit -m "safe point before claude work"</code></pre>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-number">2</div>
+              <div>
+                <h3>worktreeでAI専用フォルダを作る</h3>
+                <pre><code>git worktree add ../project-ai-test -b experiment/claude-001</code></pre>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-number">3</div>
+              <div>
+                <h3>Claude Codeに依頼する</h3>
+                <pre><code>このフォルダはAI実験用です。
+まず変更せずに調査し、変更案を説明してください。
+秘密情報、.env、認証情報は読まないでください。
+依存関係追加、削除、git操作は事前確認してください。</code></pre>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-number">4</div>
+              <div>
+                <h3>差分とテストを見る</h3>
+                <pre><code>git status --short
+git diff
+# プロジェクトに応じて
+npm test
+pytest</code></pre>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-number">5</div>
+              <div>
+                <h3>採用か破棄を決める</h3>
+                <p>良ければcommitしてmainへmergeします。ダメならworktreeとbranchを削除します。</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="github">
+          <h2>GitHubは何をするものか</h2>
+          <p class="lead">GitHubはGitの代わりではありません。Gitで作った履歴とブランチを、チームで扱いやすくする開発プラットフォームです。</p>
+          <div class="grid three">
+            <div class="card">
+              <h3>共有</h3>
+              <p>リポジトリをGitHub上に置き、複数人がclone、push、pullできます。</p>
+            </div>
+            <div class="card">
+              <h3>レビュー</h3>
+              <p>Pull Requestで差分を見ながら、コメント、承認、修正依頼ができます。</p>
+            </div>
+            <div class="card">
+              <h3>自動化</h3>
+              <p>GitHub Actionsでテスト、ビルド、デプロイなどを自動化できます。</p>
+            </div>
+            <div class="card">
+              <h3>証跡</h3>
+              <p>誰が、いつ、何を提案し、誰がレビューし、どのチェックを通ったかが残ります。</p>
+            </div>
+            <div class="card">
+              <h3>課題管理</h3>
+              <p>Issueでバグ、要望、調査、AIに頼む作業を整理できます。</p>
+            </div>
+            <div class="card">
+              <h3>保護</h3>
+              <p>mainへの直接push禁止、レビュー必須、テスト必須などのルールを設定できます。</p>
+            </div>
+          </div>
+          <h3>GitHubを使うべきタイミング</h3>
+          <table>
+            <thead><tr><th>状況</th><th>判断</th></tr></thead>
+            <tbody>
+              <tr><td>1人で試作し、戻すだけ</td><td>Gitだけでよい</td></tr>
+              <tr><td>社内の複数人が同じコードを見る</td><td>GitHubまたは社内Gitサーバーを検討</td></tr>
+              <tr><td>レビュー承認フローが必要</td><td>GitHub Pull Requestが便利</td></tr>
+              <tr><td>自動テストや自動デプロイが必要</td><td>GitHub Actionsを検討</td></tr>
+              <tr><td>技術者が少なく、運用を増やしたくない</td><td>まずGit + GUIで十分</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="section" id="github-map">
+          <h2>GitHubの全体像</h2>
+          <div class="flow" aria-label="GitHub全体像">
+            <div class="flow-node"><span>1</span><strong>Issue</strong><br>やることを整理</div>
+            <div class="flow-node"><span>2</span><strong>Branch</strong><br>作業を分ける</div>
+            <div class="flow-node"><span>3</span><strong>Pull Request</strong><br>差分をレビュー</div>
+            <div class="flow-node"><span>4</span><strong>Actions</strong><br>自動テスト</div>
+            <div class="flow-node"><span>5</span><strong>Merge</strong><br>mainへ反映</div>
+          </div>
+          <div class="callout">
+            <h3>GitHubは「コード置き場」以上のものです</h3>
+            <p>GitHubの強さは、コード、会話、レビュー、テスト結果、作業履歴が1つの場所にまとまることです。AIエージェントを使う場合も、AIの変更をPull Requestに閉じ込めれば、人間が差分を見てから採用できます。</p>
+          </div>
+        </section>
+
+        <section class="section" id="github-flow">
+          <h2>GitHub Flow: 基本の仕事の流れ</h2>
+          <p class="lead">GitHubを使うなら、まずこの流れだけ覚えれば十分です。mainを安定版にして、変更は必ずブランチとPull Requestで確認します。</p>
+          <div class="step-list">
+            <article class="step">
+              <div class="step-number">1</div>
+              <div>
+                <h3>Issueを作る</h3>
+                <p>何を直すか、なぜ必要か、完了条件は何かを書きます。AIに頼む作業でも、まずIssueに目的を書くと迷子になりません。</p>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-number">2</div>
+              <div>
+                <h3>ブランチを作る</h3>
+                <pre><code>git switch -c feature/login-error-fix</code></pre>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-number">3</div>
+              <div>
+                <h3>変更してpushする</h3>
+                <pre><code>git add .
+git commit -m "fix: handle login error"
+git push -u origin feature/login-error-fix</code></pre>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-number">4</div>
+              <div>
+                <h3>Pull Requestを作る</h3>
+                <p>GitHub上で、変更の目的、差分、確認方法、注意点を書きます。ここが人間の承認場所です。</p>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-number">5</div>
+              <div>
+                <h3>レビューと自動テストを通す</h3>
+                <p>コメント修正、承認、GitHub Actionsの成功を確認します。main保護ルールがあれば、この条件を満たすまでmergeできません。</p>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-number">6</div>
+              <div>
+                <h3>mergeする</h3>
+                <p>承認後にmainへ取り込みます。merge後、不要な作業ブランチは削除します。</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="pull-request">
+          <h2>Pull Requestで見るべき要点</h2>
+          <div class="grid two">
+            <div class="card">
+              <h3>PR本文に書くこと</h3>
+              <ul>
+                <li>目的: 何を解決する変更か</li>
+                <li>変更内容: どのファイルをどう変えたか</li>
+                <li>確認方法: 実行したテスト、手動確認</li>
+                <li>影響範囲: 画面、API、DB、設定、CI/CD</li>
+                <li>リスク: 秘密情報、権限、外部送信、削除</li>
+                <li>戻し方: 問題が出たらどう戻すか</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>レビュー時に見るタブ</h3>
+              <ul>
+                <li><strong>Conversation:</strong> 説明、議論、チェック結果</li>
+                <li><strong>Files changed:</strong> 実際の差分</li>
+                <li><strong>Commits:</strong> 作業履歴</li>
+                <li><strong>Checks:</strong> Actionsなどの自動テスト結果</li>
+              </ul>
+            </div>
+          </div>
+          <h3>PRテンプレート例</h3>
+          <pre><code>## 目的
+
+## 変更内容
+
+## 確認方法
+- [ ] 自動テストを実行した
+- [ ] 手動確認した
+
+## セキュリティ確認
+- [ ] 秘密情報を含まない
+- [ ] 個人情報をログに出していない
+- [ ] 認証・認可を弱めていない
+- [ ] 外部送信先を確認した
+- [ ] DB削除・本番操作がない、または承認済み
+
+## 戻し方
+</code></pre>
+        </section>
+
+        <section class="section" id="issues-projects">
+          <h2>IssueとProjectsの使い方</h2>
+          <div class="grid two">
+            <div class="card">
+              <h3>Issueは作業の入口</h3>
+              <p>Issueには「何をするか」だけでなく、「なぜ必要か」「完了条件」「注意点」を書きます。AIに頼む場合も、Issueがあると作業範囲がぶれにくくなります。</p>
+              <pre><code>## 背景
+
+## やること
+
+## 完了条件
+
+## 注意点
+
+## AIに任せてよい範囲
+</code></pre>
+            </div>
+            <div class="card">
+              <h3>Projectsは見える化</h3>
+              <p>GitHub Projectsを使うと、IssueやPull Requestを「未着手」「作業中」「レビュー中」「完了」のように整理できます。社内でGitHubに不慣れな人が多い場合、一覧で見えること自体がかなり助けになります。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="actions">
+          <h2>GitHub Actions: 自動チェックの仕組み</h2>
+          <p class="lead">GitHub Actionsは、pushやPull Requestをきっかけに自動でコマンドを実行する仕組みです。まずは自動テストとリンクチェック程度から始めるのが安全です。</p>
+          <div class="grid two">
+            <div class="card">
+              <h3>最小のテスト例</h3>
+              <pre><code>name: test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - run: npm test</code></pre>
+            </div>
+            <div class="card">
+              <h3>Actionsで注意すること</h3>
+              <ul>
+                <li>Secretsをログに出さない</li>
+                <li>外部Actionの提供元を確認する</li>
+                <li>権限を広げすぎない</li>
+                <li>いきなり自動デプロイしない</li>
+                <li>PRから危険なコマンドを実行しない</li>
+              </ul>
+            </div>
+          </div>
+          <div class="callout warning">
+            <h3>Actionsは便利ですが強力です</h3>
+            <p>Actionsは社内のCI担当者の代わりになりますが、設定を間違えるとSecrets漏えい、意図しないデプロイ、権限拡大につながります。最初は「テストだけ」に限定するのが良い始め方です。</p>
+          </div>
+        </section>
+
+        <section class="section" id="protection">
+          <h2>mainを守る: Branch protection / Rulesets</h2>
+          <p class="lead">GitHubを使う最大の価値の1つは、mainを直接壊せないようにできることです。</p>
+          <table>
+            <thead><tr><th>ルール</th><th>意味</th><th>おすすめ</th></tr></thead>
+            <tbody>
+              <tr><td>Require pull request</td><td>mainへ直接pushせず、PR経由にする</td><td>有効</td></tr>
+              <tr><td>Require approvals</td><td>レビュー承認がないとmergeできない</td><td>最低1名</td></tr>
+              <tr><td>Require status checks</td><td>テスト成功が必要</td><td>有効</td></tr>
+              <tr><td>Require conversation resolution</td><td>未解決コメントを残したままmergeできない</td><td>有効</td></tr>
+              <tr><td>Restrict force pushes</td><td>履歴を壊すforce pushを制限</td><td>有効</td></tr>
+              <tr><td>Restrict deletions</td><td>重要ブランチ削除を制限</td><td>有効</td></tr>
+            </tbody>
+          </table>
+          <div class="callout ok">
+            <h3>初心者が多い職場ほど保護ルールが効きます</h3>
+            <p>人間の注意力で事故を防ぐより、GitHub上で「直接mainに入れられない」仕組みにする方が安定します。AIエージェントを使う場合も、PRと保護ルールで最後の門を作れます。</p>
+          </div>
+        </section>
+
+        <section class="section" id="github-security">
+          <h2>GitHubで最低限やるセキュリティ設定</h2>
+          <div class="grid two">
+            <div class="card">
+              <h3>Secrets管理</h3>
+              <p>APIキーやトークンはコードに書かず、GitHub ActionsのSecretsや環境ごとのSecretsに保存します。</p>
+              <p><strong>注意:</strong> Secretsをログに出すコマンドを書かないこと。</p>
+            </div>
+            <div class="card">
+              <h3>Secret scanning</h3>
+              <p>誤ってトークンやキーをpushしたときに検出する機能です。検出されたら、削除だけでなくキーの失効と再発行が必要です。</p>
+            </div>
+            <div class="card">
+              <h3>Dependabot</h3>
+              <p>依存関係の脆弱性や更新を知らせる機能です。AIがライブラリを追加した場合も、後からリスクを見つけやすくなります。</p>
+            </div>
+            <div class="card">
+              <h3>権限管理</h3>
+              <p>メンバー全員を管理者にしないでください。読み取り、書き込み、管理者を分け、退職・異動時の削除手順を決めます。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="github-ai">
+          <h2>AIエージェントとGitHubを組み合わせる</h2>
+          <p class="lead">AIに直接mainへ反映させるのではなく、AIの作業をPull Requestに閉じ込めるのが基本です。</p>
+          <div class="step-list">
+            <article class="step">
+              <div class="step-number">1</div>
+              <div>
+                <h3>Issueに目的を書く</h3>
+                <p>AIに何をさせるか、触ってよい範囲、触ってはいけない範囲を書きます。</p>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-number">2</div>
+              <div>
+                <h3>AI用ブランチで作業する</h3>
+                <pre><code>git switch -c experiment/ai-issue-12</code></pre>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-number">3</div>
+              <div>
+                <h3>Pull Requestを作る</h3>
+                <p>AIが作った変更をPRにして、人間がFiles changedとChecksを見るようにします。</p>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-number">4</div>
+              <div>
+                <h3>Actionsで自動チェックする</h3>
+                <p>最低限、テスト、lint、秘密情報スキャン、リンクチェックなどを通します。</p>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-number">5</div>
+              <div>
+                <h3>人間が承認してmergeする</h3>
+                <p>AIにmerge権限を持たせない運用から始めます。最後の判断は人間が行います。</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="github-basic">
+          <h2>GitHubを使う場合の基本コマンド</h2>
+          <div class="grid two">
+            <div class="card">
+              <h3>最初の流れ</h3>
+              <pre><code># GitHub上で空リポジトリを作った後
+git remote add origin https://github.com/USER/REPO.git
+git branch -M main
+git push -u origin main</code></pre>
+            </div>
+            <div class="card">
+              <h3>日々の流れ</h3>
+              <pre><code># 最新を取る
+git pull
+
+# ブランチを作る
+git switch -c feature/name
+
+# 変更後
+git add .
+git commit -m "feat: add something"
+git push -u origin feature/name</code></pre>
+            </div>
+          </div>
+          <div class="callout warning">
+            <h3>GitHubを使うなら秘密情報に注意</h3>
+            <p>一度GitHubへpushした秘密情報は、削除commitだけでは不十分なことがあります。キーを失効し、履歴削除やGitHub Secret Scanningの対応を検討します。最初から <code>.env</code> や秘密鍵をcommitしない運用が重要です。</p>
+          </div>
+        </section>
+
+        <section class="section" id="github-adoption">
+          <h2>GitHub導入の現実的な順番</h2>
+          <p class="lead">いきなりGitHubの全機能を使う必要はありません。小さく始めて、レビューと自動チェックを少しずつ足します。</p>
+          <div class="step-list">
+            <article class="step">
+              <div class="step-number">1</div>
+              <div>
+                <h3>リポジトリを1つだけGitHubに置く</h3>
+                <p>最初は重要すぎないプロジェクト、または学習用プロジェクトで始めます。private repositoryを使い、アクセスできる人を限定します。</p>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-number">2</div>
+              <div>
+                <h3>mainを保護する</h3>
+                <p>mainへ直接pushせず、Pull Request経由にします。レビュー1名、Actions成功必須から始めます。</p>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-number">3</div>
+              <div>
+                <h3>Pull Requestテンプレートを入れる</h3>
+                <p>承認者が見るべき項目を固定します。初心者が多い組織ほどテンプレートが効きます。</p>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-number">4</div>
+              <div>
+                <h3>Actionsでテストだけ自動化する</h3>
+                <p>最初からデプロイまで自動化しません。まずはテスト、lint、リンクチェックなど、失敗しても本番に影響しない確認から始めます。</p>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-number">5</div>
+              <div>
+                <h3>IssueでAI作業を管理する</h3>
+                <p>AIに頼む前にIssueへ目的、範囲、禁止事項、完了条件を書きます。AIの作業もPRにして人間が確認します。</p>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-number">6</div>
+              <div>
+                <h3>社内ルール化する</h3>
+                <p>main保護、PR必須、Secrets禁止、AIの自動merge禁止など、最低限のルールを明文化します。</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="gui">
+          <h2>CLIが苦手な人向けのGUI</h2>
+          <div class="grid two">
+            <div class="card">
+              <h3>おすすめ候補</h3>
+              <ul>
+                <li>VS Code Source Control</li>
+                <li>Fork</li>
+                <li>Sourcetree</li>
+                <li>GitKraken</li>
+                <li>TortoiseGit Windows向け</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>GUIで見るべきもの</h3>
+              <ul>
+                <li>変更ファイル一覧</li>
+                <li>差分</li>
+                <li>コミット履歴</li>
+                <li>現在のブランチ</li>
+                <li>未commit変更の有無</li>
+              </ul>
+            </div>
+          </div>
+          <p class="lead">社内教育では、最初から全員にコマンドを覚えさせるより、「履歴を見る」「差分を見る」「今どの枝かを見る」をGUIで理解してもらう方が早いです。</p>
+        </section>
+
+        <section class="section" id="rules">
+          <h2>社内ルール案</h2>
+          <pre><code># Git運用ルール
+
+## 目的
+Gitは、AI実験や開発変更の履歴を残し、失敗時に元の状態へ戻すために使う。
+GitHubは、変更を共有し、Pull Requestでレビューし、自動テストと証跡を残すために使う。
+
+## 基本
+- mainは安定版として扱う。
+- AIに作業させる前に必ずcommitでsafe pointを作る。
+- AI実験は experiment/ で始まるブランチで行う。
+- 可能なら git worktree でAI実験用フォルダを分ける。
+- 変更後は git diff で差分を見る。
+- 良い変更だけmainにmergeする。
+- ダメな実験ブランチは削除する。
+
+## GitHub運用
+- mainへの直接pushは禁止する。
+- 変更はPull Requestで確認する。
+- Pull Requestには目的、変更内容、確認方法、リスク、戻し方を書く。
+- 最低1名のレビュー承認を必要にする。
+- 自動テストが失敗しているPull Requestはmergeしない。
+- Issueに作業目的と完了条件を書く。
+
+## 禁止
+- 秘密情報、.env、秘密鍵、本番DBダンプをcommitしない。
+- 理由がわからないまま git reset --hard を使わない。
+- AIにgit pushや本番デプロイを自動実行させない。
+- AIにPull Requestのmerge権限を渡さない。
+
+## 推奨
+- commit messageには変更理由を書く。
+- 大きな変更は小さく分けてcommitする。
+- 重要な実験は日付や目的がわかるbranch名にする。</code></pre>
+        </section>
+
+        <section class="section" id="trouble">
+          <h2>よくあるトラブル</h2>
+          <div class="grid two">
+            <div class="case-card">
+              <h3>どのブランチにいるかわからない</h3>
+              <pre><code>git branch
+git status</code></pre>
+              <p><code>*</code> が付いているものが現在のブランチです。</p>
+            </div>
+            <div class="case-card">
+              <h3>変更したファイルが多すぎて怖い</h3>
+              <pre><code>git status --short
+git diff --stat
+git diff</code></pre>
+              <p>まず全体量を見て、次に差分本文を確認します。不要なら実験ブランチごと捨てます。</p>
+            </div>
+            <div class="case-card">
+              <h3>mainに戻れない</h3>
+              <pre><code>git status</code></pre>
+              <p>未commit変更がある可能性があります。残すならcommit、捨てるならrestore、判断できないなら作業を止めて確認します。</p>
+            </div>
+            <div class="case-card">
+              <h3>AIが変えた内容だけ見たい</h3>
+              <pre><code>git diff main...HEAD</code></pre>
+              <p>現在のブランチがmainからどれだけ変わったかを確認できます。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="references">
+          <h2>参考情報</h2>
+          <ul>
+            <li><a href="https://git-scm.com/doc">Git公式ドキュメント</a></li>
+            <li><a href="https://git-scm.com/book/en/v2">Pro Git Book</a></li>
+            <li><a href="https://docs.github.com/en/repositories">GitHub Docs: Repositories</a></li>
+            <li><a href="https://docs.github.com/en/pull-requests">GitHub Docs: Pull requests</a></li>
+            <li><a href="https://docs.github.com/en/issues">GitHub Docs: Issues</a></li>
+            <li><a href="https://docs.github.com/en/actions">GitHub Docs: GitHub Actions</a></li>
+            <li><a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets">GitHub Docs: Rulesets</a></li>
+            <li><a href="https://docs.github.com/en/code-security/secret-scanning">GitHub Docs: Secret scanning</a></li>
+          </ul>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <p>この資料は、GitHub導入より先に「Gitで戻れる運用」を社内に定着させるためのマニュアルです。AI実験では、まずsafe point、次にbranchまたはworktree、最後にdiff確認、という順番を守ってください。</p>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
