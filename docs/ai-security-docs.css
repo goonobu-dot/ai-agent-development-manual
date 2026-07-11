@@ -609,6 +609,59 @@ code {
   }
 }
 
+.learning-nav {
+  border-top: 1px solid var(--line);
+  background: #fff;
+}
+
+.learning-nav .container {
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+
+.learning-nav-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  align-items: center;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: 0 8px 22px rgba(20, 32, 51, 0.04);
+}
+
+.learning-nav-card h2 {
+  margin: 0 0 4px;
+  font-size: 22px;
+}
+
+.learning-nav-card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.learning-nav-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+@media (max-width: 720px) {
+  .learning-nav-card {
+    grid-template-columns: 1fr;
+  }
+
+  .learning-nav-actions {
+    justify-content: stretch;
+  }
+
+  .learning-nav-actions .button {
+    width: 100%;
+  }
+}
+
 @media print {
   body {
     background: #fff;
