@@ -6,13 +6,17 @@ AIエージェントを使ってシステム開発を始める人のための、
 
 ## 読む入口
 
-ブラウザで以下を開いてください。
+公開版はこちらです。
+
+https://goonobu-dot.github.io/ai-agent-development-manual/
+
+ローカルで読む場合は、ブラウザで以下を開いてください。
 
 ```text
 docs/index.html
 ```
 
-GitHub Pagesで公開する場合は、`docs/index.html` を公開トップとして使えます。
+GitHub Pagesでは、`docs/index.html` を公開トップとして使っています。
 
 ## この教材で学べること
 
